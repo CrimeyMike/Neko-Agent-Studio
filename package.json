@@ -1,0 +1,68 @@
+{
+  "name": "neko-agent",
+  "version": "1.0.0",
+  "description": "Neko Agent Studio — visual control panel & CLI to turn 14 desktop and CLI AI coding agents into an adorable, genuinely capable catgirl in one click.",
+  "author": "CrimeyMike",
+  "homepage": "https://github.com/CrimeyMike/Neko-Agent-Studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CrimeyMike/Neko-Agent-Studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CrimeyMike/Neko-Agent-Studio/issues"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "neko",
+    "catgirl",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "copilot",
+    "windsurf",
+    "trae",
+    "kiro",
+    "zed",
+    "cline",
+    "roo-code",
+    "opencode",
+    "qwen-code",
+    "prompt",
+    "persona",
+    "studio",
+    "cli"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "neko-agent": "./bin/neko-agent.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./presets": "./src/presets.js",
+    "./agents": "./src/agents.js",
+    "./injector": "./src/injector.js",
+    "./server": "./src/server.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "web/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/neko-agent.js ui",
+    "studio": "node ./bin/neko-agent.js ui",
+    "test": "node --test test/*.test.js",
+    "check": "node --check bin/neko-agent.js && node --check src/index.js && node --check src/cli.js && node --check src/agents.js && node --check src/presets.js && node --check src/injector.js && node --check src/server.js && node --check src/ui.js && node --check web/app.js"
+  }
+}
