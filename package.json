@@ -65,7 +65,7 @@
     "studio": "node ./bin/neko-agent.js ui",
     "build:portable": "node ./scripts/build-release.mjs --mode portable",
     "build:binary": "node ./scripts/build-release.mjs --mode binary",
-    "test": "node --test test",
+    "test": "node --test test/agents.test.js test/cli.test.js test/injector.test.js test/presets.test.js test/server.test.js",
     "check": "node --check bin/neko-agent.js && node --check src/index.js && node --check src/cli.js && node --check src/agents.js && node --check src/presets.js && node --check src/injector.js && node --check src/server.js && node --check src/ui.js && node --check web/app.js && node --check scripts/build-release.mjs"
   }
 }
