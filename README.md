@@ -36,34 +36,42 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 ---
 
-## 📸 Visual Studio Preview
+## 📸 Visual Studio Preview (3-Stage Guided Console)
 
-Launch **Neko Agent Studio** locally (`127.0.0.1`) to pick a catgirl personality, tune intensity, customize her name & catchphrase, preview live dialogue + generated rules in real time, and apply to any Desktop or CLI AI Agent with a single click.
+Launch **Neko Agent Studio** locally (`127.0.0.1`) — redesigned around **Endfield Neko Protocol (ENP v3.0)** with generous topographic contour whitespace, a single primary focus per screen, and a smooth 3-step deployment flow (`01 Archetype → 02 Calibrate → 03 Deploy`).
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
-    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio Dashboard" width="96%" />
+    <img src="./docs/assets/studio-dark.png" alt="Neko Agent Studio Dashboard" width="96%" />
   </picture>
 </div>
 
-<details>
-<summary>🎨 View both <strong>⚡ Endfield Carbon (Dark)</strong> & <strong>📐 Talos Paper (Light)</strong> themes side by side</summary>
+<details open>
+<summary>🎬 Walk through all 3 guided stages & dual industrial themes (<strong>⚡ Endfield Carbon</strong> · <strong>📐 Talos Paper</strong>)</summary>
 <br />
 <table>
   <tr>
-    <th align="center">⚡ Endfield Carbon · Soft Ragdoll (OP-01)</th>
-    <th align="center">📐 Talos Paper · Tsundere Calico (OP-02)</th>
+    <th align="center">01 · Archetype Spotlight (Endfield Carbon)</th>
+    <th align="center">01 · Archetype Spotlight (Talos Paper)</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-dark.png" alt="Endfield Carbon Dark Studio" /></td>
-    <td><img src="./docs/assets/studio-light.png" alt="Talos Paper Light Studio" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="Stage 1 Endfield Carbon" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="Stage 1 Talos Paper" /></td>
+  </tr>
+  <tr>
+    <th align="center">02 · Voice Calibration & Live Comms</th>
+    <th align="center">03 · Smart Layered Agent Deployment</th>
+  </tr>
+  <tr>
+    <td><img src="./docs/assets/stage-2-dark.png" alt="Stage 2 Voice Calibration" /></td>
+    <td><img src="./docs/assets/stage-3-dark.png" alt="Stage 3 Smart Layered Deploy" /></td>
   </tr>
 </table>
 </details>
 
-> 🎨 Built on the **Endfield Neko Protocol (ENP v2.0)** tactical industrial UI system (topographic SVG contours, 45° chamfered HUD panels, Swiss grid typography). Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
+> 🎨 Built on the **Endfield Neko Protocol (ENP v3.0)** guided visual hierarchy & tactical industrial design system (topographic SVG contours, 45° chamfered panels, single-focal-CTA grammar). Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
 
 ---
 

@@ -1,75 +1,81 @@
 const I18N = {
   zh: {
-    subtitle: '工业机能猫娘人格协议控制台 · 桌面端 & CLI 一键部署',
-    btnCopyCli: 'COPY',
-    copiedCli: '[OK] 已复制一键部署 CLI 命令喵~',
-    step1Title: '选择猫娘干员人格',
-    step2Title: '协议参数与语气校准',
-    step2Hint: '右侧通信终端实时同步预览',
-    step3Title: '部署目标节点（桌面端 & CLI）',
+    navStep1: '择定人格',
+    navStep2: '校准语气',
+    navStep3: '一键部署',
+    railHint: '点击切换预览',
+    stage1Guide: '选好喜欢的猫娘性格，下一步自定义称呼与萌度',
+    btnNextStep2: '下一步：校准语气',
+    step2Title: '校准语气与专属设定',
     promptLangLabel: '对话语言',
     levelLabel: '猫娘浓度',
-    callMeLabel: '对你的专属称呼',
-    advancedTitle: '进阶个性微调（昵称 · 口癖 · 动作开关 · 附加指令）',
-    advancedDefault: 'DEFAULT',
-    advancedCount: (n) => `${n} CUSTOM`,
-    nekoNameLabel: '猫娘代号 / 昵称',
+    callMeLabel: '希望猫娘怎么称呼你',
+    advancedTitle: '进阶设定（猫娘昵称 · 口癖 · 动作开关 · 补充指令）',
+    advancedDefault: '默认',
+    advancedCount: (n) => `已定制 ${n} 项`,
+    nekoNameLabel: '猫娘昵称（可选）',
     nekoNamePlaceholder: '例如：雪球 / 小橘 / Mochi',
-    catchphraseLabel: '专属口癖 / 语尾',
-    catchphrasePlaceholder: '留空使用干员默认（如 喵~）',
-    expressionLabel: '表达细节开关',
+    catchphraseLabel: '专属口癖（可选）',
+    catchphrasePlaceholder: '留空使用默认（如 喵~）',
     allowActionsText: '动作描写 *(晃尾巴)*',
     allowKaomojiText: '颜文字 (=^･ω･^=)',
-    customNotesLabel: '附加协议指令（可选）',
-    customNotesPlaceholder: '例如：每次修完 Bug 后提醒我喝口水休息一下；代码解释尽量简洁清晰。',
-    scopeLabel: '作用域',
-    scopeGlobal: '全局',
-    scopeProject: '项目',
-    scopeBoth: '全部',
-    btnDetected: '已检测',
-    btnDesktop: '桌面端',
-    btnCli: 'CLI',
-    btnAll: '全选',
-    btnClear: '清空',
-    btnRefresh: '扫描节点',
-    filterAll: 'ALL',
-    filterDesktop: 'DESKTOP',
-    filterCli: 'CLI',
-    badgeDesktop: 'DESKTOP',
-    badgeCli: 'CLI',
-    quickApplyBtn: '⚡',
-    quickApplyTitle: '立即一键部署到此节点',
-    dryRunText: 'DRY RUN · 仅演练不写入磁盘',
-    btnUninstall: '无损还原',
-    btnApply: (n) => `一键部署到 ${n} 个节点`,
-    btnApplyEmpty: '请先选择部署节点',
-    btnApplyDry: (n) => `演练部署 (${n} 个节点)`,
-    tabCommsLabel: '通信模拟',
+    customNotesLabel: '补充设定（可选）',
+    customNotesPlaceholder: '例如：每次修完 Bug 后提醒我喝口水；解释代码尽量简洁。',
+    tabCommsLabel: '对话预览',
     tabPayloadLabel: '规则源码',
     scenCoding: '排障开发',
     scenCasual: '日常问候',
     guardrailNote:
-      'GUARDRAIL ACTIVE // 代码、命令、JSON、路径与报错原文始终保持 100% 严谨干净，绝不混入猫娘口癖。',
-    promptCardTip: '写入本地 Agent，或复制用于网页版 Gemini / Claude / ChatGPT',
-    btnCopy: '复制完整规则提示词',
-    btnCopyShort: 'COPY',
-    copied: '[OK] 已复制猫娘协议提示词喵~',
-    activeSummary: (n, total) => `${String(n).padStart(2, '0')} ACTIVE`,
-    detectedBadge: 'DETECTED',
-    bubbleUser: 'USER // COMMANDER',
-    bubbleNeko: 'OP // NEKO AGENT',
-    applyDone: '[DEPLOY OK] 猫娘协议已成功部署喵~',
-    applyDryDone: '[DRY RUN] 演练完成，未修改磁盘文件',
-    uninstallDone: '[ROLLBACK OK] 已无损还原原配置喵~',
-    receiptApplyTitle: 'DEPLOY COMPLETE',
-    receiptDryTitle: 'DRY RUN SIMULATION',
-    receiptUninstallTitle: 'ROLLBACK COMPLETE',
-    receiptApplyTip: 'NEXT // 打开对应 AI Agent 开启新对话，猫娘人格即自动生效喵~',
-    receiptUninstallTip: 'CLEAN // 已安全剥离猫娘区块并保留你的原有规则。',
-    receiptNoChange: '没有发现需要修改或还原的目标文件。',
-    footerTag: '零依赖本地运行 · 安全无损可还原',
+      'GUARDRAIL // 代码、命令、JSON 与报错原文始终保持 100% 专业干净，绝不混入猫娘口癖。',
+    btnCopy: '复制完整提示词',
+    copied: '已复制完整猫娘提示词喵~',
+    btnBackStep1: '返回选人格',
+    btnNextStep3: '下一步：选择部署目标',
+    btnCopyCli: '复制等效 CLI 命令',
+    copiedCli: '已复制一键 CLI 命令喵~',
+    btnEditConfig: '调整设定',
+    scopeLabel: '生效范围',
+    scopeGlobal: '全局生效（推荐）',
+    scopeProject: '仅当前项目',
+    scopeBoth: '全局 + 项目',
+    cwdLabel: '项目路径',
+    btnRefresh: '扫描',
+    detectedHeading: (n) => `本机已检测到 ${n} 款 Agent`,
+    detectedEmptyHeading: '全部支持的 AI Agent（桌面端 & CLI）',
+    detectedSub: '已为你自动勾选，点击卡片可自由开关',
+    btnDetected: '仅选已检测',
+    btnClear: '清空',
+    moreAgentsTitle: (n) => `展开其余 ${n} 款支持的 AI Agent（桌面端 & CLI）`,
+    btnDesktop: '全选桌面端',
+    btnCli: '全选 CLI',
+    btnAll: '全部 14 款',
+    filterAll: '全部',
+    filterDesktop: '桌面端',
+    filterCli: 'CLI',
+    btnBackStep2: '返回校准',
+    dryRunText: '仅演练预览 (Dry Run)',
+    btnUninstall: '无损还原',
+    btnApply: (n) => `一键部署到 ${n} 款 Agent`,
+    btnApplyEmpty: '请至少选择 1 款 Agent',
+    btnApplyDry: (n) => `演练部署（${n} 款 Agent）`,
+    activeSummary: (n) => `${String(n).padStart(2, '0')} ACTIVE`,
+    nodeActive: (code) => `已启用 · ${code}`,
+    nodeRemove: '还原',
+    bubbleUser: 'USER // TX',
+    bubbleNeko: 'OP // RX',
+    applyDone: '猫娘协议已一键部署完成喵！',
+    applyDryDone: '演练完成（未修改磁盘文件）',
+    uninstallDone: '已无损还原原配置喵~',
+    receiptApplyTitle: '部署完成',
+    receiptDryTitle: '演练计划（未写入磁盘）',
+    receiptUninstallTitle: '已无损还原',
+    receiptApplyTip: '🐾 下一步：打开对应的 AI Agent 开启新对话，即可体验设定的猫娘语气喵~',
+    receiptUninstallTip: '已安全剥离猫娘区块，原有规则保持完整无损。',
+    receiptNoChange: '没有发现需要修改或还原的文件。',
+    footerTag: '零依赖本地运行 · 100% 安全无损可还原',
     themeLabelDark: 'PAPER',
     themeLabelLight: 'CARBON',
+    step3Sub: (n) => `已选 ${n} 款`,
     actionLabels: {
       created: 'CREATED',
       updated: 'UPDATED',
@@ -77,7 +83,18 @@ const I18N = {
       deleted: 'REMOVED',
       cleaned: 'CLEANED',
     },
-    levelShort: { light: '微甜', medium: '标准', full: '全糖' },
+    levelMeta: {
+      light: { title: '微甜', desc: '专业优先 · 偶尔点缀' },
+      medium: { title: '标准', desc: '自然治愈 · 黄金平衡' },
+      full: { title: '全糖', desc: '萌度拉满 · 灵动互动' },
+    },
+    traitPills: {
+      ragdoll: ['语气温软治愈', '耐心循循善诱', '零代码污染'],
+      calico: ['嘴硬心软反差萌', '极致代码洁癖', '零代码污染'],
+      kuudere: ['淡定优雅克制', '一针见血排障', '零代码污染'],
+      tabby: ['元气热情小太阳', '主动覆盖边界', '零代码污染'],
+      pro: ['资深工程师效率', '极简轻点缀', '零代码污染'],
+    },
     notesPresets: [
       '每次修完 Bug 后温馨提醒我喝口水休息一下',
       '回答尽量简短直接，少说废话',
@@ -85,76 +102,82 @@ const I18N = {
     ],
   },
   en: {
-    subtitle: 'Tactical Industrial Catgirl Protocol Studio · Desktop & CLI One-Click Deploy',
-    btnCopyCli: 'COPY',
-    copiedCli: '[OK] One-line deploy command copied, nya~',
-    step1Title: 'Select Catgirl Operator Archetype',
-    step2Title: 'Protocol Voice & Parameter Tuning',
-    step2Hint: 'Synced live to telemetry console',
-    step3Title: 'Deployment Targets (Desktop & CLI)',
+    navStep1: 'Archetype',
+    navStep2: 'Calibrate',
+    navStep3: 'Deploy',
+    railHint: 'Click to preview',
+    stage1Guide: 'Pick your favorite catgirl archetype, then tune voice & nickname next',
+    btnNextStep2: 'Next: Calibrate Voice',
+    step2Title: 'Calibrate Voice & Personalization',
     promptLangLabel: 'LANGUAGE',
-    levelLabel: 'INTENSITY',
-    callMeLabel: 'ADDRESS USER AS',
-    advancedTitle: 'Advanced Fine-Tune (Codename · Catchphrase · Toggles · Notes)',
-    advancedDefault: 'DEFAULT',
-    advancedCount: (n) => `${n} CUSTOM`,
-    nekoNameLabel: 'OPERATOR CODENAME',
+    levelLabel: 'NEKO INTENSITY',
+    callMeLabel: 'HOW SHE ADDRESSES YOU',
+    advancedTitle: 'Advanced (Nickname · Catchphrase · Toggles · Extra Notes)',
+    advancedDefault: 'Default',
+    advancedCount: (n) => `${n} Custom`,
+    nekoNameLabel: 'Catgirl Nickname (Optional)',
     nekoNamePlaceholder: 'e.g. Mochi / Luna / Yuki',
-    catchphraseLabel: 'SIGNATURE CATCHPHRASE',
-    catchphrasePlaceholder: 'Default per preset (e.g. nya~)',
-    expressionLabel: 'EXPRESSION FLAGS',
+    catchphraseLabel: 'Catchphrase (Optional)',
+    catchphrasePlaceholder: 'Preset default (e.g. nya~)',
     allowActionsText: 'Action cues *(swishes tail)*',
     allowKaomojiText: 'Kaomoji (=^･ω･^=)',
-    customNotesLabel: 'EXTRA PROTOCOL NOTES',
+    customNotesLabel: 'Extra Notes (Optional)',
     customNotesPlaceholder: 'e.g. Remind me to hydrate after fixing bugs; keep answers concise.',
-    scopeLabel: 'SCOPE',
-    scopeGlobal: 'Global',
-    scopeProject: 'Project',
-    scopeBoth: 'Both',
-    btnDetected: 'Detected',
-    btnDesktop: 'Desktop',
-    btnCli: 'CLI',
-    btnAll: 'All',
-    btnClear: 'Clear',
-    btnRefresh: 'RESCAN',
-    filterAll: 'ALL',
-    filterDesktop: 'DESKTOP',
-    filterCli: 'CLI',
-    badgeDesktop: 'DESKTOP',
-    badgeCli: 'CLI',
-    quickApplyBtn: '⚡',
-    quickApplyTitle: 'Deploy immediately to this node',
-    dryRunText: 'DRY RUN · Simulate without disk writes',
-    btnUninstall: 'ROLLBACK',
-    btnApply: (n) => `DEPLOY TO ${n} NODE${n === 1 ? '' : 'S'}`,
-    btnApplyEmpty: 'SELECT TARGET NODES',
-    btnApplyDry: (n) => `SIMULATE (${n} NODE${n === 1 ? '' : 'S'})`,
-    tabCommsLabel: 'COMMS LINK',
-    tabPayloadLabel: 'RULE PAYLOAD',
-    scenCoding: 'DEBUG',
-    scenCasual: 'GREETING',
+    tabCommsLabel: 'Live Chat',
+    tabPayloadLabel: 'Rule Source',
+    scenCoding: 'Debug',
+    scenCasual: 'Greeting',
     guardrailNote:
-      'GUARDRAIL ACTIVE // Source code, commands, JSON, paths, and error logs remain 100% clean & unpolluted.',
-    promptCardTip: 'Writes to local agents, or copy for web Gemini / Claude / ChatGPT',
-    btnCopy: 'COPY FULL PROMPT',
-    btnCopyShort: 'COPY',
-    copied: '[OK] Persona prompt copied to clipboard, nya~',
+      'GUARDRAIL // Source code, commands, JSON, and error logs stay 100% clean & unpolluted.',
+    btnCopy: 'Copy Full Prompt',
+    copied: 'Persona prompt copied, nya~',
+    btnBackStep1: 'Back to Archetype',
+    btnNextStep3: 'Next: Choose Deploy Targets',
+    btnCopyCli: 'Copy CLI Command',
+    copiedCli: 'One-line CLI command copied, nya~',
+    btnEditConfig: 'Edit Persona',
+    scopeLabel: 'INSTALL SCOPE',
+    scopeGlobal: 'Global (Recommended)',
+    scopeProject: 'Current Project',
+    scopeBoth: 'Global + Project',
+    cwdLabel: 'PROJECT PATH',
+    btnRefresh: 'Rescan',
+    detectedHeading: (n) => `${n} Agents Detected on This Machine`,
+    detectedEmptyHeading: 'All Supported AI Agents (Desktop & CLI)',
+    detectedSub: 'Pre-selected automatically — click any card to toggle',
+    btnDetected: 'Detected Only',
+    btnClear: 'Clear',
+    moreAgentsTitle: (n) => `Show ${n} more supported AI Agents (Desktop & CLI)`,
+    btnDesktop: 'All Desktop',
+    btnCli: 'All CLI',
+    btnAll: 'All 14',
+    filterAll: 'All',
+    filterDesktop: 'Desktop',
+    filterCli: 'CLI',
+    btnBackStep2: 'Back to Voice',
+    dryRunText: 'Dry Run (preview only)',
+    btnUninstall: 'Revert All',
+    btnApply: (n) => `Deploy to ${n} Agent${n === 1 ? '' : 's'}`,
+    btnApplyEmpty: 'Select at least 1 Agent',
+    btnApplyDry: (n) => `Dry Run (${n} Agent${n === 1 ? '' : 's'})`,
     activeSummary: (n) => `${String(n).padStart(2, '0')} ACTIVE`,
-    detectedBadge: 'DETECTED',
-    bubbleUser: 'USER // COMMANDER',
-    bubbleNeko: 'OP // NEKO AGENT',
-    applyDone: '[DEPLOY OK] Neko protocol applied, nya!',
-    applyDryDone: '[DRY RUN] Simulation complete (no disk writes)',
-    uninstallDone: '[ROLLBACK OK] Original configs restored, nya~',
-    receiptApplyTitle: 'DEPLOY COMPLETE',
-    receiptDryTitle: 'DRY RUN SIMULATION',
-    receiptUninstallTitle: 'ROLLBACK COMPLETE',
-    receiptApplyTip: 'NEXT // Start a new chat in your AI agent to connect with your catgirl!',
-    receiptUninstallTip: 'CLEAN // Managed blocks stripped while preserving your own rules.',
-    receiptNoChange: 'No target files required modification.',
+    nodeActive: (code) => `Active · ${code}`,
+    nodeRemove: 'Revert',
+    bubbleUser: 'USER // TX',
+    bubbleNeko: 'OP // RX',
+    applyDone: 'Neko protocol deployed, nya!',
+    applyDryDone: 'Dry run complete (no disk writes)',
+    uninstallDone: 'Cleanly reverted original configs, nya~',
+    receiptApplyTitle: 'Deployment Complete',
+    receiptDryTitle: 'Dry-Run Simulation (No Disk Writes)',
+    receiptUninstallTitle: 'Reverted Cleanly',
+    receiptApplyTip: '🐾 Next: Start a new chat in your AI Agent to meet your catgirl!',
+    receiptUninstallTip: 'Managed blocks removed while keeping all your existing rules intact.',
+    receiptNoChange: 'No target files needed modification.',
     footerTag: 'Zero-dependency local studio · 100% lossless & reversible',
     themeLabelDark: 'PAPER',
     themeLabelLight: 'CARBON',
+    step3Sub: (n) => `${n} selected`,
     actionLabels: {
       created: 'CREATED',
       updated: 'UPDATED',
@@ -162,7 +185,18 @@ const I18N = {
       deleted: 'REMOVED',
       cleaned: 'CLEANED',
     },
-    levelShort: { light: 'Light', medium: 'Medium', full: 'Full' },
+    levelMeta: {
+      light: { title: 'Light', desc: 'Work-first · subtle charm' },
+      medium: { title: 'Medium', desc: 'Balanced & natural' },
+      full: { title: 'Full', desc: 'Max neko energy' },
+    },
+    traitPills: {
+      ragdoll: ['Warm & comforting', 'Patient guidance', 'Zero code pollution'],
+      calico: ['Playful tsundere', 'High code standards', 'Zero code pollution'],
+      kuudere: ['Calm & concise', 'Surgical debugging', 'Zero code pollution'],
+      tabby: ['Upbeat cheerleader', 'Checks edge cases', 'Zero code pollution'],
+      pro: ['Senior clarity', 'Subtle neko wink', 'Zero code pollution'],
+    },
     notesPresets: [
       'Remind me to drink water after fixing bugs',
       'Keep explanations concise and bullet-pointed',
@@ -186,8 +220,8 @@ const QUICK_CHIPS = {
     ja: ['ご主人様', 'ドクター', '管理人', '先輩'],
   },
   nekoName: {
-    zh: ['雪球', '小橘', '露娜', '凯尔希喵', '佩丽卡喵'],
-    en: ['Mochi', 'Luna', 'Yuki', 'Kuro', 'Perlica'],
+    zh: ['雪球', '小橘', '露娜', '奶糖'],
+    en: ['Mochi', 'Luna', 'Yuki', 'Kuro'],
     ja: ['もち', 'ルナ', 'ゆき', 'クロ'],
   },
   catchphrase: {
@@ -198,12 +232,14 @@ const QUICK_CHIPS = {
 };
 
 const state = {
+  step: 1,
   uiLang: 'zh',
   theme: 'dark',
   surfaceFilter: 'all',
   inspectorTab: 'comms',
   commsScenario: 'coding',
   advancedOpen: false,
+  moreAgentsOpen: false,
   serverData: null,
   selectedAgents: new Set(),
   latestSample: null,
@@ -253,10 +289,14 @@ function showToast(message, isError = false) {
   container.appendChild(el);
   setTimeout(() => {
     el.style.opacity = '0';
-    el.style.transform = 'translateX(10px)';
+    el.style.transform = 'translateY(6px)';
     el.style.transition = 'all 180ms ease';
     setTimeout(() => el.remove(), 200);
   }, 2600);
+}
+
+function getPresetObj(id = state.form.preset) {
+  return state.serverData?.presets?.find((p) => p.id === id);
 }
 
 function getPresetAccent(preset) {
@@ -265,17 +305,48 @@ function getPresetAccent(preset) {
 }
 
 function applyAccentColor() {
-  const preset = state.serverData?.presets?.find((p) => p.id === state.form.preset);
+  const preset = getPresetObj();
   const accent = getPresetAccent(preset);
   document.documentElement.style.setProperty('--op-accent', accent);
   document.documentElement.style.setProperty(
     '--op-soft',
-    `color-mix(in srgb, ${accent} 14%, transparent)`,
+    `color-mix(in srgb, ${accent} 13%, transparent)`,
   );
   document.documentElement.style.setProperty(
     '--op-border',
-    `color-mix(in srgb, ${accent} 48%, transparent)`,
+    `color-mix(in srgb, ${accent} 44%, transparent)`,
   );
+}
+
+function goToStep(nextStep) {
+  state.step = Math.max(1, Math.min(3, nextStep));
+  for (const s of [1, 2, 3]) {
+    document.getElementById(`stage${s}`).classList.toggle('hidden', state.step !== s);
+    const nav = document.getElementById(`navStep${s}`);
+    nav.classList.toggle('active', state.step === s);
+    nav.classList.toggle('done', s < state.step);
+  }
+  updateStepperSummaries();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateStepperSummaries() {
+  const preset = getPresetObj();
+  const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
+  const presetName = preset ? preset.name[labelLang] || preset.name.en : state.form.preset;
+  const langShort = state.serverData?.languages?.[state.form.lang]?.shortLabel || state.form.lang;
+  const levelTitle = t('levelMeta')[state.form.level]?.title || state.form.level;
+
+  document.getElementById('navStep1Sub').textContent = presetName;
+  document.getElementById('navStep2Sub').textContent = `${langShort} · ${levelTitle}`;
+  document.getElementById('navStep3Sub').textContent = t('step3Sub')(state.selectedAgents.size);
+
+  // Also keep Stage 3 recap card in sync
+  document.getElementById('recapIcon').textContent = preset?.icon || '🐾';
+  const nameSuffix = state.form.nekoName ? ` (${state.form.nekoName})` : '';
+  const callLabel = state.uiLang === 'zh' ? `称呼「${state.form.callMe}」` : `"${state.form.callMe}"`;
+  document.getElementById('recapText').textContent =
+    `${presetName}${nameSuffix} · ${langShort} · ${levelTitle} · ${callLabel}`;
 }
 
 function applyStaticTranslations() {
@@ -312,12 +383,31 @@ function updateAdvancedBadge() {
   badge.textContent = count > 0 ? t('advancedCount')(count) : t('advancedDefault');
 }
 
+function renderStage1Hero() {
+  const preset = getPresetObj();
+  if (!preset) return;
+  const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
+  const code = PRESET_CODES[preset.id] || 'OP-01';
+
+  document.getElementById('heroWatermark').textContent = code;
+  document.getElementById('heroCodeTag').textContent = `ARCHETYPE // ${code} · ${preset.id.toUpperCase()}`;
+  document.getElementById('heroBadge').textContent = preset.badge[labelLang] || preset.badge.en;
+  document.getElementById('heroIcon').textContent = preset.icon;
+  document.getElementById('heroTitle').textContent = preset.name[labelLang] || preset.name.en;
+  document.getElementById('heroDesc').textContent = preset.tagline[labelLang] || preset.tagline.en;
+
+  const pills = t('traitPills')[preset.id] || [];
+  document.getElementById('heroTraits').innerHTML = pills
+    .map((label) => `<span class="trait-tag">${escapeHtml(label)}</span>`)
+    .join('');
+}
+
 function renderPresets() {
-  const grid = document.getElementById('presetGrid');
+  const list = document.getElementById('presetGrid');
   const presets = state.serverData?.presets || [];
   const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
 
-  grid.innerHTML = presets
+  list.innerHTML = presets
     .map((p) => {
       const selected = p.id === state.form.preset;
       const accent = getPresetAccent(p);
@@ -325,36 +415,41 @@ function renderPresets() {
       return `
         <button
           type="button"
-          class="preset-card${selected ? ' selected' : ''}"
+          class="op-item${selected ? ' selected' : ''}"
           role="radio"
           aria-checked="${selected}"
           data-preset="${p.id}"
-          style="--card-accent: ${accent}"
+          style="--item-accent: ${accent}; --item-border: color-mix(in srgb, ${accent} 44%, transparent);"
         >
-          <div class="preset-top">
-            <span class="preset-code">${code}</span>
-            <span class="preset-icon">${p.icon}</span>
+          <div class="op-item-left">
+            <span class="op-item-code">${code}</span>
+            <span>
+              <span class="op-item-name">${p.icon} ${escapeHtml(p.name[labelLang] || p.name.en)}</span>
+              <span class="op-item-tag">${escapeHtml(p.badge[labelLang] || p.badge.en)}</span>
+            </span>
           </div>
-          <div class="preset-name">${escapeHtml(p.name[labelLang] || p.name.en)}</div>
-          <span class="preset-badge">${escapeHtml(p.badge[labelLang] || p.badge.en)}</span>
-          <div class="preset-tagline">${escapeHtml(p.tagline[labelLang] || p.tagline.en)}</div>
-          <span class="preset-corner-mark" aria-hidden="true"></span>
+          <span class="op-item-arrow" aria-hidden="true">→</span>
         </button>
       `;
     })
     .join('');
 
-  for (const btn of grid.querySelectorAll('.preset-card')) {
+  for (const btn of list.querySelectorAll('.op-item')) {
     btn.addEventListener('click', () => {
       state.form.preset = btn.dataset.preset;
       applyAccentColor();
+      renderStage1Hero();
       renderPresets();
+      updateStepperSummaries();
       schedulePreview();
     });
   }
+
+  renderStage1Hero();
 }
 
 function renderSegmentedControls() {
+  // Language
   const langEl = document.getElementById('langSegmented');
   const langs = Object.values(state.serverData?.languages || {});
   langEl.innerHTML = langs
@@ -378,31 +473,35 @@ function renderSegmentedControls() {
       }
       renderSegmentedControls();
       renderQuickChips();
+      updateStepperSummaries();
       schedulePreview();
     });
   }
 
+  // Intensity 3-tier cards
   const levelEl = document.getElementById('levelSegmented');
-  const levels = ['light', 'medium', 'full'];
-  const shortMap = t('levelShort');
-  levelEl.innerHTML = levels
+  const meta = t('levelMeta');
+  levelEl.innerHTML = ['light', 'medium', 'full']
     .map(
       (lv) => `
-      <button type="button" class="seg-btn${state.form.level === lv ? ' active' : ''}" role="radio" aria-checked="${state.form.level === lv}" data-level="${lv}">
-        ${escapeHtml(shortMap[lv])}
+      <button type="button" class="level-card${state.form.level === lv ? ' active' : ''}" role="radio" aria-checked="${state.form.level === lv}" data-level="${lv}">
+        <strong>${escapeHtml(meta[lv].title)}</strong>
+        <span>${escapeHtml(meta[lv].desc)}</span>
       </button>
     `,
     )
     .join('');
 
-  for (const btn of levelEl.querySelectorAll('.seg-btn')) {
+  for (const btn of levelEl.querySelectorAll('.level-card')) {
     btn.addEventListener('click', () => {
       state.form.level = btn.dataset.level;
       renderSegmentedControls();
+      updateStepperSummaries();
       schedulePreview();
     });
   }
 
+  // Scope
   const scopeEl = document.getElementById('scopeSegmented');
   const scopes = [
     { id: 'global', label: t('scopeGlobal') },
@@ -422,13 +521,14 @@ function renderSegmentedControls() {
   for (const btn of scopeEl.querySelectorAll('.seg-btn')) {
     btn.addEventListener('click', () => {
       state.form.scope = btn.dataset.scope;
-      document.getElementById('cwdGroup').classList.toggle('dimmed', state.form.scope === 'global');
+      // Only show project path input when project scope is actually needed!
+      document.getElementById('cwdGroup').classList.toggle('hidden', state.form.scope === 'global');
       renderSegmentedControls();
       renderAgents();
       updateApplyButton();
     });
   }
-  document.getElementById('cwdGroup').classList.toggle('dimmed', state.form.scope === 'global');
+  document.getElementById('cwdGroup').classList.toggle('hidden', state.form.scope === 'global');
 }
 
 function renderQuickChips() {
@@ -446,6 +546,7 @@ function renderQuickChips() {
   fillChips('callMeChips', QUICK_CHIPS.callMe[promptLang] || QUICK_CHIPS.callMe.zh, (v) => {
     state.form.callMe = v;
     document.getElementById('callMeInput').value = v;
+    updateStepperSummaries();
     schedulePreview();
   });
 
@@ -453,6 +554,7 @@ function renderQuickChips() {
     state.form.nekoName = v;
     document.getElementById('nekoNameInput').value = v;
     updateAdvancedBadge();
+    updateStepperSummaries();
     schedulePreview();
   });
 
@@ -502,22 +604,17 @@ function renderActiveSummary() {
 
 function renderSurfaceFilters() {
   const bar = document.getElementById('surfaceFilterBar');
-  const agents = state.serverData?.agents || [];
-  const desktopCount = agents.filter((a) => (a.surfaces || []).includes('desktop')).length;
-  const cliCount = agents.filter((a) => (a.surfaces || []).includes('cli')).length;
-
   const tabs = [
-    { id: 'all', label: t('filterAll'), count: agents.length },
-    { id: 'desktop', label: t('filterDesktop'), count: desktopCount },
-    { id: 'cli', label: t('filterCli'), count: cliCount },
+    { id: 'all', label: t('filterAll') },
+    { id: 'desktop', label: t('filterDesktop') },
+    { id: 'cli', label: t('filterCli') },
   ];
 
   bar.innerHTML = tabs
     .map(
       (tab) => `
       <button type="button" class="filter-pill${state.surfaceFilter === tab.id ? ' active' : ''}" role="tab" aria-selected="${state.surfaceFilter === tab.id}" data-surface="${tab.id}">
-        <span>${escapeHtml(tab.label)}</span>
-        <span class="filter-count">${tab.count}</span>
+        ${escapeHtml(tab.label)}
       </button>
     `,
     )
@@ -532,103 +629,116 @@ function renderSurfaceFilters() {
   }
 }
 
-function renderAgents() {
-  const grid = document.getElementById('agentGrid');
-  const allAgents = state.serverData?.agents || [];
-  const agents =
-    state.surfaceFilter === 'all'
-      ? allAgents
-      : allAgents.filter((a) => (a.surfaces || []).includes(state.surfaceFilter));
-
-  grid.innerHTML = agents
-    .map((a) => {
-      const selected = state.selectedAgents.has(a.id);
-      const surfaces = a.surfaces || [];
-
-      const installedScopes = [];
-      if (a.scopes.global?.installed) installedScopes.push({ sc: 'G', meta: a.scopes.global.metadata });
-      if (a.scopes.project?.installed) installedScopes.push({ sc: 'P', meta: a.scopes.project.metadata });
-
-      const surfaceBadges = [
-        surfaces.includes('desktop')
-          ? `<span class="badge badge-desktop">${escapeHtml(t('badgeDesktop'))}</span>`
-          : '',
-        surfaces.includes('cli')
-          ? `<span class="badge badge-cli">${escapeHtml(t('badgeCli'))}</span>`
-          : '',
-      ].join('');
-
-      const detectBadge = a.detected
-        ? `<span class="badge badge-detected">● ${escapeHtml(t('detectedBadge'))}</span>`
-        : '';
-
-      const activeBadges = installedScopes
-        .map(({ sc, meta }) => {
-          const code = PRESET_CODES[meta?.preset] || 'OP';
-          const label = `${sc}:${code}${meta?.callMe ? `·${meta.callMe}` : ''}`;
-          return `<span class="badge badge-active">${escapeHtml(label)}</span>`;
-        })
-        .join('');
-
-      const quickApply = `<button type="button" class="node-act-btn deploy-one" data-apply-agent="${a.id}" title="${escapeHtml(t('quickApplyTitle'))}">${escapeHtml(t('quickApplyBtn'))}</button>`;
-      const quickRemove =
-        installedScopes.length > 0
-          ? `<button type="button" class="node-act-btn remove-one" data-remove-agent="${a.id}" title="${escapeHtml(t('btnUninstall'))}">✕</button>`
-          : '';
-
-      const fullDisplayPath = getAgentDisplayPath(a, state.form.scope);
-
-      return `
-        <div class="agent-card${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-agent-id="${a.id}">
-          <div class="agent-card-top">
-            <div class="agent-left">
-              <div class="agent-checkbox">${selected ? '✓' : ''}</div>
-              <div>
-                <div class="agent-name">${escapeHtml(a.name)}</div>
-                <div class="agent-vendor">${escapeHtml(a.vendor)}</div>
-              </div>
-            </div>
-            <div class="agent-card-actions">${quickApply}${quickRemove}</div>
-          </div>
-          <div class="agent-badges">${surfaceBadges}${detectBadge}${activeBadges}</div>
-          <div class="agent-path" title="${escapeHtml(fullDisplayPath)}">${escapeHtml(fullDisplayPath)}</div>
-        </div>
-      `;
-    })
+function buildNodeCardHtml(a) {
+  const selected = state.selectedAgents.has(a.id);
+  const surfaces = a.surfaces || [];
+  const surfaceTags = surfaces
+    .map((s) => `<span class="surface-tag">${s === 'desktop' ? 'DESKTOP' : 'CLI'}</span>`)
     .join('');
 
-  for (const card of grid.querySelectorAll('.agent-card')) {
-    const toggleCard = () => {
+  const installedMeta =
+    a.scopes.global?.installed
+      ? a.scopes.global.metadata
+      : a.scopes.project?.installed
+        ? a.scopes.project.metadata
+        : null;
+
+  const activeTag = installedMeta
+    ? `<span class="node-active-tag">${escapeHtml(t('nodeActive')(PRESET_CODES[installedMeta.preset] || 'OP'))}</span>`
+    : '';
+
+  const removeBtn = installedMeta
+    ? `<button type="button" class="node-remove-btn" data-remove-agent="${a.id}">${escapeHtml(t('nodeRemove'))}</button>`
+    : '';
+
+  const pathText = getAgentDisplayPath(a, state.form.scope);
+
+  return `
+    <div class="node-card${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-agent-id="${a.id}">
+      <div class="node-main">
+        <div class="node-check">${selected ? '✓' : ''}</div>
+        <div class="node-copy">
+          <div class="node-title-row">
+            <span class="node-name">${escapeHtml(a.name)}</span>
+            ${surfaceTags}
+            ${activeTag}
+          </div>
+          <div class="node-path" title="${escapeHtml(pathText)}">${escapeHtml(pathText)}</div>
+        </div>
+      </div>
+      ${removeBtn}
+    </div>
+  `;
+}
+
+function bindNodeCardEvents(container) {
+  for (const card of container.querySelectorAll('.node-card')) {
+    const toggle = () => {
       const id = card.dataset.agentId;
       if (state.selectedAgents.has(id)) state.selectedAgents.delete(id);
       else state.selectedAgents.add(id);
       renderAgents();
       updateApplyButton();
+      updateStepperSummaries();
     };
     card.addEventListener('click', (e) => {
-      if (e.target.closest('.node-act-btn')) return;
-      toggleCard();
+      if (e.target.closest('.node-remove-btn')) return;
+      toggle();
     });
     card.addEventListener('keydown', (e) => {
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        toggleCard();
+        toggle();
       }
     });
   }
 
-  for (const applyBtn of grid.querySelectorAll('.deploy-one')) {
-    applyBtn.addEventListener('click', async (e) => {
+  for (const rm of container.querySelectorAll('.node-remove-btn')) {
+    rm.addEventListener('click', async (e) => {
       e.stopPropagation();
-      await runApply([applyBtn.dataset.applyAgent]);
+      await runUninstall([rm.dataset.removeAgent]);
     });
   }
+}
 
-  for (const rmBtn of grid.querySelectorAll('.remove-one')) {
-    rmBtn.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      await runUninstall([rmBtn.dataset.removeAgent]);
-    });
+function renderAgents() {
+  const allAgents = state.serverData?.agents || [];
+  const detectedAgents = allAgents.filter(
+    (a) => a.detected || a.scopes.global?.installed || a.scopes.project?.installed,
+  );
+  const otherAgents = allAgents.filter((a) => !detectedAgents.includes(a));
+
+  const primaryList = detectedAgents.length > 0 ? detectedAgents : allAgents;
+  const secondaryList = detectedAgents.length > 0 ? otherAgents : [];
+
+  document.getElementById('detectedHeading').textContent =
+    detectedAgents.length > 0
+      ? t('detectedHeading')(detectedAgents.length)
+      : t('detectedEmptyHeading');
+
+  const detectedGrid = document.getElementById('detectedAgentGrid');
+  detectedGrid.innerHTML = primaryList.map(buildNodeCardHtml).join('');
+  bindNodeCardEvents(detectedGrid);
+
+  const moreDrawer = document.getElementById('moreAgentsDrawer');
+  if (secondaryList.length === 0) {
+    moreDrawer.classList.add('hidden');
+  } else {
+    moreDrawer.classList.remove('hidden');
+    document.getElementById('moreAgentsTitle').textContent = t('moreAgentsTitle')(secondaryList.length);
+    const selectedInMore = secondaryList.filter((a) => state.selectedAgents.has(a.id)).length;
+    const badge = document.getElementById('moreAgentsBadge');
+    badge.textContent = selectedInMore > 0 ? `+${selectedInMore}` : String(secondaryList.length);
+    badge.classList.toggle('has-custom', selectedInMore > 0);
+
+    const filteredOther =
+      state.surfaceFilter === 'all'
+        ? secondaryList
+        : secondaryList.filter((a) => (a.surfaces || []).includes(state.surfaceFilter));
+
+    const otherGrid = document.getElementById('otherAgentGrid');
+    otherGrid.innerHTML = filteredOther.map(buildNodeCardHtml).join('');
+    bindNodeCardEvents(otherGrid);
   }
 
   renderActiveSummary();
@@ -650,13 +760,9 @@ function buildCliCommand() {
     const desktopIds = allAgents.filter((a) => (a.surfaces || []).includes('desktop')).map((a) => a.id);
     const cliIds = allAgents.filter((a) => (a.surfaces || []).includes('cli')).map((a) => a.id);
     const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
-    if (sameSet(selected, desktopIds)) {
-      parts.push('-a', 'desktop');
-    } else if (sameSet(selected, cliIds)) {
-      parts.push('-a', 'cli');
-    } else {
-      parts.push('-a', selected.join(','));
-    }
+    if (sameSet(selected, desktopIds)) parts.push('-a', 'desktop');
+    else if (sameSet(selected, cliIds)) parts.push('-a', 'cli');
+    else parts.push('-a', selected.join(','));
   }
 
   parts.push('-p', state.form.preset, '-l', state.form.lang, '-i', state.form.level);
@@ -679,29 +785,19 @@ function buildCliCommand() {
 
 function updateGeneratedCliCmd() {
   const el = document.getElementById('generatedCliCmd');
-  if (el) {
-    const cmd = buildCliCommand();
-    el.textContent = cmd;
-    el.title = cmd;
-  }
+  if (el) el.textContent = buildCliCommand();
 }
 
 function updateApplyButton() {
   const btn = document.getElementById('applyBtn');
   const label = document.getElementById('applyBtnText');
-  const dock = document.getElementById('tacticalDock');
   const count = state.selectedAgents.size;
 
   btn.disabled = count === 0;
-  dock.classList.toggle('is-dryrun', state.form.dryRun);
+  if (count === 0) label.textContent = t('btnApplyEmpty');
+  else if (state.form.dryRun) label.textContent = t('btnApplyDry')(count);
+  else label.textContent = t('btnApply')(count);
 
-  if (count === 0) {
-    label.textContent = t('btnApplyEmpty');
-  } else if (state.form.dryRun) {
-    label.textContent = t('btnApplyDry')(count);
-  } else {
-    label.textContent = t('btnApply')(count);
-  }
   updateGeneratedCliCmd();
 }
 
@@ -715,6 +811,7 @@ function renderDialogueScenario() {
   document.getElementById('previewNekoReply').innerHTML = formatDialogueHtml(active.nekoReply);
   document.getElementById('scenCodingBtn').classList.toggle('active', state.commsScenario === 'coding');
   document.getElementById('scenCasualBtn').classList.toggle('active', state.commsScenario === 'casual');
+  document.getElementById('heroSampleQuote').innerHTML = formatDialogueHtml(state.latestSample.nekoReply);
 }
 
 function switchInspectorTab(tab) {
@@ -747,10 +844,10 @@ async function fetchPreview() {
     state.latestPrompt = data.prompt;
     state.latestSample = data.sample;
 
-    const preset = state.serverData.presets.find((p) => p.id === data.config.preset);
+    const preset = getPresetObj(data.config.preset);
     const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
     const langLabel = state.serverData.languages[data.config.lang]?.shortLabel || data.config.lang;
-    const levelLabel = t('levelShort')[data.config.level] || data.config.level;
+    const levelLabel = t('levelMeta')[data.config.level]?.title || data.config.level;
     const code = PRESET_CODES[data.config.preset] || 'OP-01';
 
     document.getElementById('previewAvatar').textContent = preset?.icon || '🐾';
@@ -761,7 +858,7 @@ async function fetchPreview() {
     document.getElementById('previewMeta').textContent = `${langLabel} · ${levelLabel} · ${data.config.callMe}`;
     document.getElementById('bubbleNekoLabel').textContent = data.config.nekoName
       ? `${code} // ${data.config.nekoName}`
-      : t('bubbleNeko');
+      : `${code} // RX`;
     document.getElementById('promptCode').textContent = data.prompt;
 
     const approxTokens = Math.max(1, Math.round(data.prompt.length / 2.2));
@@ -793,43 +890,29 @@ function renderReceipt({ mode, outcome }) {
     tip.textContent = items.length > 0 ? t('receiptUninstallTip') : '';
   }
 
-  const rows = [];
-  for (const r of items) {
+  const rows = items.map((r) => {
     const tag = labels[r.action] || r.action;
-    rows.push(`
-      <div class="receipt-item">
+    return `
+      <div class="receipt-row">
         <div>
           <strong>${escapeHtml(r.agentNames.join(' + '))}</strong>
-          <div class="receipt-path">${escapeHtml(r.displayPath)}</div>
+          <span class="receipt-path"> · ${escapeHtml(r.displayPath)}</span>
         </div>
-        <span class="badge badge-detected">${escapeHtml(tag)}</span>
+        <span class="node-active-tag">${escapeHtml(tag)}</span>
       </div>
-    `);
-  }
-
-  for (const s of outcome.skipped || []) {
-    const note = s.notes ? s.notes[state.uiLang] || s.notes.en : s.reason;
-    rows.push(`
-      <div class="receipt-item is-skipped">
-        <div>
-          <strong>${escapeHtml(s.agentName)}</strong>
-          <div class="receipt-path">${escapeHtml(note)}</div>
-        </div>
-        <span class="badge badge-desktop">SKIPPED</span>
-      </div>
-    `);
-  }
+    `;
+  });
 
   list.innerHTML =
     rows.length > 0
       ? rows.join('')
-      : `<div class="receipt-item">${escapeHtml(t('receiptNoChange'))}</div>`;
+      : `<div class="receipt-row">${escapeHtml(t('receiptNoChange'))}</div>`;
 
   card.classList.remove('hidden');
 }
 
-async function runApply(specificAgentIds = null) {
-  const targetIds = specificAgentIds || Array.from(state.selectedAgents);
+async function runApply() {
+  const targetIds = Array.from(state.selectedAgents);
   if (targetIds.length === 0) return;
   const btn = document.getElementById('applyBtn');
   btn.disabled = true;
@@ -962,10 +1045,22 @@ async function loadState(customCwd = null, preserveSelection = false) {
   renderSurfaceFilters();
   renderAgents();
   updateApplyButton();
+  updateStepperSummaries();
   await fetchPreview();
 }
 
 function bindEvents() {
+  // Step navigation
+  for (const btn of document.querySelectorAll('[data-goto-step]')) {
+    btn.addEventListener('click', () => goToStep(Number(btn.dataset.gotoStep)));
+  }
+  document.getElementById('toStep2Btn').addEventListener('click', () => goToStep(2));
+  document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
+  document.getElementById('toStep3Btn').addEventListener('click', () => goToStep(3));
+  document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
+  document.getElementById('editConfigBtn').addEventListener('click', () => goToStep(2));
+  document.getElementById('activeSummaryPill').addEventListener('click', () => goToStep(3));
+
   document.getElementById('langSwitchBtn').addEventListener('click', () => {
     state.uiLang = state.uiLang === 'zh' ? 'en' : 'zh';
     applyStaticTranslations();
@@ -975,6 +1070,7 @@ function bindEvents() {
     renderSurfaceFilters();
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
     schedulePreview();
   });
 
@@ -984,7 +1080,7 @@ function bindEvents() {
     try {
       localStorage.setItem('neko_studio_theme', state.theme);
     } catch {
-      // ignore storage errors
+      // ignore
     }
     applyAccentColor();
     applyStaticTranslations();
@@ -996,6 +1092,13 @@ function bindEvents() {
     document.getElementById('advancedDrawer').classList.toggle('open', state.advancedOpen);
     document.getElementById('advancedBody').classList.toggle('hidden', !state.advancedOpen);
     document.getElementById('advancedDrawerBtn').setAttribute('aria-expanded', String(state.advancedOpen));
+  });
+
+  document.getElementById('moreAgentsBtn').addEventListener('click', () => {
+    state.moreAgentsOpen = !state.moreAgentsOpen;
+    document.getElementById('moreAgentsDrawer').classList.toggle('open', state.moreAgentsOpen);
+    document.getElementById('moreAgentsBody').classList.toggle('hidden', !state.moreAgentsOpen);
+    document.getElementById('moreAgentsBtn').setAttribute('aria-expanded', String(state.moreAgentsOpen));
   });
 
   document.getElementById('tabComms').addEventListener('click', () => switchInspectorTab('comms'));
@@ -1011,12 +1114,14 @@ function bindEvents() {
 
   document.getElementById('callMeInput').addEventListener('input', (e) => {
     state.form.callMe = e.target.value;
+    updateStepperSummaries();
     schedulePreview();
   });
 
   document.getElementById('nekoNameInput').addEventListener('input', (e) => {
     state.form.nekoName = e.target.value;
     updateAdvancedBadge();
+    updateStepperSummaries();
     schedulePreview();
   });
 
@@ -1059,7 +1164,7 @@ function bindEvents() {
     state.form.cwd = nextCwd;
     try {
       await loadState(nextCwd, true);
-      showToast(state.uiLang === 'zh' ? '[SCAN OK] 已刷新节点状态喵~' : '[SCAN OK] Nodes refreshed, nya~');
+      showToast(state.uiLang === 'zh' ? '已重新扫描节点状态喵~' : 'Rescanned agent nodes, nya~');
     } catch (err) {
       showToast(err.message, true);
     }
@@ -1070,6 +1175,7 @@ function bindEvents() {
     state.selectedAgents = new Set(detected);
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
   });
 
   document.getElementById('selectDesktopBtn').addEventListener('click', () => {
@@ -1079,6 +1185,7 @@ function bindEvents() {
     state.selectedAgents = new Set(desktop);
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
   });
 
   document.getElementById('selectCliBtn').addEventListener('click', () => {
@@ -1088,21 +1195,24 @@ function bindEvents() {
     state.selectedAgents = new Set(cli);
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
   });
 
   document.getElementById('selectAllBtn').addEventListener('click', () => {
     state.selectedAgents = new Set((state.serverData?.agents || []).map((a) => a.id));
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
   });
 
   document.getElementById('clearSelectBtn').addEventListener('click', () => {
     state.selectedAgents.clear();
     renderAgents();
     updateApplyButton();
+    updateStepperSummaries();
   });
 
-  document.getElementById('applyBtn').addEventListener('click', () => runApply(null));
+  document.getElementById('applyBtn').addEventListener('click', runApply);
   document.getElementById('uninstallBtn').addEventListener('click', () => runUninstall(null));
 
   document.getElementById('copyCliBtn').addEventListener('click', () => {
@@ -1110,10 +1220,6 @@ function bindEvents() {
   });
 
   document.getElementById('copyPromptBtn').addEventListener('click', () => {
-    copyText(state.latestPrompt, t('copied'));
-  });
-
-  document.getElementById('copyPromptBtnAlt').addEventListener('click', () => {
     copyText(state.latestPrompt, t('copied'));
   });
 

@@ -36,34 +36,42 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 ---
 
-## 📸 可视化面板实机预览
+## 📸 可视化面板实机预览（三幕聚焦引导控制台）
 
-运行一条命令即在本地（`127.0.0.1`）打开 **Neko Agent Studio**：点选猫娘性格、调节浓度与专属称呼、自定义猫娘昵称与口癖，右侧**实时预览对话气泡与规则源码**，再勾选你常用的桌面端或 CLI Agent，点一下 **「✨ 一键应用」** 立刻生效！
+运行一条命令即可在本地（`127.0.0.1`）拉起 **Neko Agent Studio** —— 基于 **Endfield Neko Protocol (ENP v3.0)** 打造，告别繁杂平铺大表单，采用**一屏一焦点、留白充沛的等高线工业美学**与三阶叙事引导（`01 择定人格 → 02 校准语气 → 03 一键部署`）。
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
-    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio 可视化控制台" width="96%" />
+    <img src="./docs/assets/studio-dark.png" alt="Neko Agent Studio 可视化控制台" width="96%" />
   </picture>
 </div>
 
-<details>
-<summary>🎨 展开对比 <strong>⚡ Endfield Carbon（终末地碳黑暗色）</strong> 与 <strong>📐 Talos Paper（工业陶白亮色）</strong> 双主题实机图</summary>
+<details open>
+<summary>🎬 浏览三幕聚焦流程与双工业主题（<strong>⚡ Endfield Carbon 暗夜碳黑</strong> · <strong>📐 Talos Paper 工业陶白</strong>）</summary>
 <br />
 <table>
   <tr>
-    <th align="center">⚡ Endfield Carbon · 软萌布偶 (OP-01)</th>
-    <th align="center">📐 Talos Paper · 傲娇三花 (OP-02)</th>
+    <th align="center">01 · 择定人格舞台（暗夜碳黑）</th>
+    <th align="center">01 · 择定人格舞台（工业陶白）</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-dark.png" alt="终末地碳黑暗色主题预览" /></td>
-    <td><img src="./docs/assets/studio-light.png" alt="工业陶白亮色主题预览" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="第 1 幕 暗夜碳黑" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="第 1 幕 工业陶白" /></td>
+  </tr>
+  <tr>
+    <th align="center">02 · 校准语气与实时通信终端</th>
+    <th align="center">03 · 智能分层一键部署（桌面端 & CLI）</th>
+  </tr>
+  <tr>
+    <td><img src="./docs/assets/stage-2-dark.png" alt="第 2 幕 校准语气" /></td>
+    <td><img src="./docs/assets/stage-3-dark.png" alt="第 3 幕 一键部署" /></td>
   </tr>
 </table>
 </details>
 
-> 🎨 遵循 **Endfield Neko Protocol (ENP v2.0)** 前沿工业机能 UI 交互语言规范（矢量等高线地形、45° 切角几何 HUD、瑞士工程栅格排版）。查看完整设计系统文档：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
+> 🎨 遵循 **Endfield Neko Protocol (ENP v3.0)** 高级视觉引导与终末地工业机能设计规范（矢量等高线地形、45° 切角几何、单屏单一主焦点法则）。查看完整设计系统文档：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
 
 ---
 
