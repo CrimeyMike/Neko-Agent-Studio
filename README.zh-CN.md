@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml"><img src="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/releases"><img src="https://img.shields.io/badge/release-v1.0.0-ff6fa5.svg" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/releases"><img src="https://img.shields.io/github/v/release/CrimeyMike/Neko-Agent-Studio?color=f5e100&labelColor=111216" alt="Latest Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a855f7.svg" alt="MIT License" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js >= 18" /></a>
   <a href="./package.json"><img src="https://img.shields.io/badge/dependencies-0-38bdf8.svg" alt="Zero Dependencies" /></a>
