@@ -62,7 +62,7 @@
   "scripts": {
     "start": "node ./bin/neko-agent.js ui",
     "studio": "node ./bin/neko-agent.js ui",
-    "test": "node --test test/*.test.js",
+    "test": "node --test test",
     "check": "node --check bin/neko-agent.js && node --check src/index.js && node --check src/cli.js && node --check src/agents.js && node --check src/presets.js && node --check src/injector.js && node --check src/server.js && node --check src/ui.js && node --check web/app.js"
   }
 }
