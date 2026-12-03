@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,46 +9,19 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const BUILD_DIR = path.join(ROOT, '.sea-build');
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const require = createRequire(import.meta.url);
 
 const SEA_FUSE = 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2';
 
 function run(cmd, args, opts = {}) {
   const res = spawnSync(cmd, args, {
     stdio: 'inherit',
-    shell: process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd),
     ...opts,
   });
   if (res.error) throw res.error;
   if (res.status !== 0) {
     throw new Error(`Command failed (${res.status}): ${cmd} ${args.join(' ')}`);
   }
-}
-
-function resolveToolJs(pkgName, relBin) {
-  const localPath = path.join(ROOT, 'node_modules', pkgName, relBin);
-  return fs.existsSync(localPath) ? localPath : null;
-}
-
-function runEsbuild(args) {
-  const localEsbuild = resolveToolJs('esbuild', 'bin/esbuild');
-  if (localEsbuild) {
-    run(process.execPath, [localEsbuild, ...args]);
-    return;
-  }
-  run(npxCmd(), ['--yes', 'esbuild', ...args]);
-}
-
-function runPostject(args) {
-  const localPostject = resolveToolJs('postject', 'dist/cli.js');
-  if (localPostject) {
-    run(process.execPath, [localPostject, ...args]);
-    return;
-  }
-  run(npxCmd(), ['--yes', 'postject', ...args]);
-}
-
-function npxCmd() {
-  return process.platform === 'win32' ? 'npx.cmd' : 'npx';
 }
 
 function copyDir(src, dest) {
@@ -72,7 +46,7 @@ function createZip(sourceDir, zipFilePath) {
     const ps = `Compress-Archive -Path '${sourceDir}\\*' -DestinationPath '${zipFilePath}' -Force`;
     run('powershell', ['-NoProfile', '-Command', ps]);
   } else {
-    run('zip', ['-r', '-q', zipFilePath, '.'], { cwd: sourceDir });
+    run('zip', ['-r', '-y', '-q', zipFilePath, '.'], { cwd: sourceDir });
   }
 }
 
@@ -172,7 +146,51 @@ function supportsNativeBuildSea() {
   }
 }
 
-function buildStandaloneBinary() {
+async function bundleCjs(outfile) {
+  try {
+    const esbuild = require('esbuild');
+    await esbuild.build({
+      entryPoints: [path.join(ROOT, 'bin', 'neko-agent.js')],
+      bundle: true,
+      platform: 'node',
+      format: 'cjs',
+      target: 'node20',
+      external: ['node:*'],
+      outfile,
+    });
+    return;
+  } catch {
+    // Fallback to npx when running locally without dev-installed esbuild
+    const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+    run(
+      npx,
+      [
+        '--yes',
+        'esbuild',
+        path.join(ROOT, 'bin', 'neko-agent.js'),
+        '--bundle',
+        '--platform=node',
+        '--format=cjs',
+        '--target=node20',
+        '--external:node:*',
+        `--outfile=${outfile}`,
+      ],
+      { shell: process.platform === 'win32' },
+    );
+  }
+}
+
+async function injectSeaBlob(binaryPath, blobPath, isMac) {
+  const { inject } = require('postject');
+  const blob = fs.readFileSync(blobPath);
+  await inject(binaryPath, 'NODE_SEA_BLOB', blob, {
+    sentinelFuse: SEA_FUSE,
+    ...(isMac ? { machoSegmentName: 'NODE_SEA' } : {}),
+    overwrite: true,
+  });
+}
+
+async function buildStandaloneBinary() {
   fs.mkdirSync(DIST_DIR, { recursive: true });
   fs.mkdirSync(BUILD_DIR, { recursive: true });
 
@@ -186,17 +204,8 @@ function buildStandaloneBinary() {
   const exeName = isWin ? 'Neko-Agent-Studio.exe' : 'neko-agent-studio';
   const binaryPath = path.join(BUILD_DIR, exeName);
 
-  // 1. Bundle all ESM sources into a single zero-dep CJS entry file
   console.log('1/4 Bundling ESM sources into single CJS entry...');
-  runEsbuild([
-    path.join(ROOT, 'bin', 'neko-agent.js'),
-    '--bundle',
-    '--platform=node',
-    '--format=cjs',
-    '--target=node20',
-    '--external:node:*',
-    `--outfile=${bundlePath}`,
-  ]);
+  await bundleCjs(bundlePath);
 
   const assets = {
     'web/index.html': path.join(ROOT, 'web', 'index.html'),
@@ -229,6 +238,7 @@ function buildStandaloneBinary() {
 
     console.log('3/4 Copying Node runtime and injecting SEA blob via postject...');
     fs.copyFileSync(process.execPath, binaryPath);
+    setExecIfPosix(binaryPath);
 
     if (isMac) {
       try {
@@ -240,21 +250,11 @@ function buildStandaloneBinary() {
       try {
         run('signtool', ['remove', '/s', binaryPath]);
       } catch {
-        // signtool may not be installed on all machines; postject still handles unsigned/standard binaries
+        // signtool optional
       }
     }
 
-    const postjectArgs = [
-      binaryPath,
-      'NODE_SEA_BLOB',
-      blobPath,
-      '--sentinel-fuse',
-      SEA_FUSE,
-    ];
-    if (isMac) {
-      postjectArgs.push('--macho-segment-name', 'NODE_SEA');
-    }
-    runPostject(postjectArgs);
+    await injectSeaBlob(binaryPath, blobPath, isMac);
 
     if (isMac) {
       run('codesign', ['--sign', '-', binaryPath]);
@@ -263,7 +263,6 @@ function buildStandaloneBinary() {
 
   setExecIfPosix(binaryPath);
 
-  // Smoke-test the built binary before packaging
   console.log('4/4 Smoke-testing standalone binary (--version & presets --json)...');
   const ver = execFileSync(binaryPath, ['--version'], { encoding: 'utf8' }).trim();
   if (ver !== PKG.version) {
@@ -274,7 +273,6 @@ function buildStandaloneBinary() {
     throw new Error('Standalone binary presets smoke check failed');
   }
 
-  // Package OS-specific double-click bundle
   const stageDir = path.join(BUILD_DIR, `pkg-${process.platform}-${arch}`);
   fs.rmSync(stageDir, { recursive: true, force: true });
   fs.mkdirSync(stageDir, { recursive: true });
@@ -294,7 +292,6 @@ function buildStandaloneBinary() {
     outArchive = path.join(DIST_DIR, `Neko-Agent-Studio-win-${arch}.zip`);
     createZip(stageDir, outArchive);
   } else if (isMac) {
-    // Include both clickable .app bundle and fallback .command launcher
     const appContents = path.join(stageDir, 'Neko Agent Studio.app', 'Contents');
     const appMacOS = path.join(appContents, 'MacOS');
     fs.mkdirSync(appMacOS, { recursive: true });
@@ -379,8 +376,8 @@ const mode = modeArgIdx >= 0 ? process.argv[modeArgIdx + 1] : 'all';
 if (mode === 'portable') {
   buildPortable();
 } else if (mode === 'binary') {
-  buildStandaloneBinary();
+  await buildStandaloneBinary();
 } else {
   buildPortable();
-  buildStandaloneBinary();
+  await buildStandaloneBinary();
 }
