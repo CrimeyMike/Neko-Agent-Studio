@@ -61,6 +61,18 @@
             <span class="pulse-dot"></span>
             <span id="activeSummaryText">0 active</span>
           </div>
+          <a
+            class="icon-btn github-link"
+            href="https://github.com/CrimeyMike/Neko-Agent-Studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub Repository"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
           <button
             type="button"
             class="icon-btn"
@@ -79,6 +91,23 @@
           </button>
         </div>
       </header>
+
+      <!-- QUICK FLOW & ONE-LINE CLI RIBBON -->
+      <section class="hero-ribbon" aria-label="Quick Overview">
+        <div class="hero-steps">
+          <span class="hero-step-chip"><strong>01</strong> <span data-i18n="flowStep1">挑选猫娘性格</span></span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+          <span class="hero-step-chip"><strong>02</strong> <span data-i18n="flowStep2">定制称呼与浓度</span></span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+          <span class="hero-step-chip"><strong>03</strong> <span data-i18n="flowStep3">一键发布到桌面端 & CLI</span></span>
+        </div>
+        <div class="hero-cli-box">
+          <code id="generatedCliCmd">npx github:CrimeyMike/Neko-Agent-Studio on -p ragdoll -l zh -y</code>
+          <button type="button" class="mini-btn accent-btn" id="copyCliBtn" data-i18n="btnCopyCli">
+            复制命令
+          </button>
+        </div>
+      </section>
 
       <main class="workspace-grid">
         <!-- LEFT COLUMN: CONFIGURATION & AGENT TARGETS -->
@@ -324,8 +353,20 @@
           </div>
         </aside>
       </main>
+
+      <footer class="app-footer">
+        <span>🐾 Neko Agent Studio · <span data-i18n="footerTag">零依赖本地运行 · 100% 安全无损可还原</span></span>
+        <a
+          href="https://github.com/CrimeyMike/Neko-Agent-Studio"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CrimeyMike/Neko-Agent-Studio (MIT)
+        </a>
+      </footer>
     </div>
 
+    <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script type="module" src="/app.js"></script>

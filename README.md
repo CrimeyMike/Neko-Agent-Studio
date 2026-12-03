@@ -1,48 +1,93 @@
 <div align="center">
 
-```text
-   /\_/\   neko-agent
-  ( o.o )  One command to turn any AI coding agent into an adorable,
-   > ^ <   genuinely capable catgirl.
+<img src="./docs/assets/hero-banner.jpg" alt="Neko Agent Studio Banner" width="100%" />
+
+# 🐾 Neko Agent Studio
+
+### One click to turn **14 Desktop & CLI AI Agents** into an adorable, genuinely capable catgirl.
+
+<p>
+  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml"><img src="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/releases"><img src="https://img.shields.io/badge/release-v1.0.0-ff6fa5.svg" alt="Release v1.0.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a855f7.svg" alt="MIT License" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js >= 18" /></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/dependencies-0-38bdf8.svg" alt="Zero Dependencies" /></a>
+  <img src="https://img.shields.io/badge/agents-14%20Desktop%20%26%20CLI-f59e0b.svg" alt="14 Agents Supported" />
+</p>
+
+<p>
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p>
+  <a href="#-visual-studio-preview">Preview</a> ·
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-catgirl-personas">Personas</a> ·
+  <a href="#-supported-ai-agents">14 Agents</a> ·
+  <a href="#-safe--reversible-by-design">Safety</a> ·
+  <a href="#-cli--api-reference">CLI & API</a>
+</p>
+
+```bash
+npx github:CrimeyMike/Neko-Agent-Studio
 ```
-
-**English** | [简体中文](./README.zh-CN.md)
-
-[![CI](https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff69b4.svg)](./LICENSE)
-[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)](./package.json)
 
 </div>
 
 ---
 
-## ✨ Why `neko-agent`?
+## 📸 Visual Studio Preview
 
-Ever wished your AI coding agent could be **both a rock-solid senior engineer and an adorable catgirl**—without manually hunting down every tool's config file or breaking your existing rules?
+Launch **Neko Agent Studio** locally (`127.0.0.1`) to pick a catgirl personality, tune intensity, customize her name & catchphrase, preview live dialogue + generated rules in real time, and apply to any Desktop or CLI AI Agent with a single click.
 
-`neko-agent` comes with a **built-in visual control studio (`Neko Agent Studio`)** plus a lightning-fast CLI. It auto-detects the AI agents on your machine and safely applies your custom catgirl persona in **one click**:
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
+    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio Dashboard" width="96%" />
+  </picture>
+</div>
 
-- 🎨 **Visual Control Studio (`npx neko-agent`)**: Launches a sleek local web dashboard (`127.0.0.1`) with light/dark themes, live chat-bubble simulator, generated prompt viewer, custom catgirl name/catchphrase/notes, and one-click apply & revert per agent.
-- 🐾 **14 Desktop & CLI AI Agents Out of the Box**: Full global + project one-click support for **Antigravity (Desktop/IDE/CLI), Claude (Desktop & CLI), Codex (App & CLI), Cursor, VS Code / GitHub Copilot, Windsurf, Trae IDE, Kiro IDE, Zed, Cline, Roo Code, Gemini CLI, OpenCode CLI, and Qwen Code CLI**.
-- 🎀 **5 Distinct Catgirl Personalities**: Soft Ragdoll, Tsundere Calico, Cool Black Cat, Energetic Orange Tabby, and Work-Safe Pro Neko.
-- 🎚️ **Full Personalization**: 3 intensity levels, custom form of address (`Master`, `Senpai`, `主人`, `ご主人様`), custom catgirl name, custom catchphrase, action/kaomoji toggles, and extra custom notes.
-- 🌐 **Multilingual Prompts**: Native Chinese (`zh`), English (`en`), and Japanese (`ja`) personas, plus bilingual UI.
-- 🛡️ **100% Safe & Reversible**: Uses delimited metadata blocks (`<!-- NEKO-AGENT:START ... -->`) or dedicated rule files with platform-native frontmatter. Never overwrites your existing rules—revert cleanly anytime with one click.
-- ⚡ **Zero Runtime Dependencies**: Pure Node.js ESM. Instant startup via `npx`, tiny footprint, zero supply-chain bloat.
-- 💻 **Engineering Guardrails Built In**: Explicitly instructs your agent to **never** pollute source code, identifiers, shell commands, JSON/YAML, or commit messages with `nya~` or kaomoji.
+<details>
+<summary>🎨 View both <strong>Sakura Cream (Light)</strong> & <strong>Midnight Neko (Dark)</strong> themes side by side</summary>
+<br />
+<table>
+  <tr>
+    <th align="center">🌸 Sakura Cream · Soft Ragdoll</th>
+    <th align="center">🌙 Midnight Neko · Cool Black Cat</th>
+  </tr>
+  <tr>
+    <td><img src="./docs/assets/studio-light.png" alt="Light Theme Studio" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="Dark Theme Studio" /></td>
+  </tr>
+</table>
+</details>
+
+---
+
+## ✨ Highlights
+
+| Feature | What You Get |
+| :--- | :--- |
+| 🎨 **Visual Control Studio** | Local web dashboard (`127.0.0.1`) with live chat-bubble simulator, dynamic persona accent themes, Sakura Light / Midnight Dark mode, one-click CLI command builder, and per-agent Apply & Revert. |
+| 🖥️ **Desktop & CLI Unified** | **14 major AI tools** supported across **both Global and Project scopes**—Antigravity, Claude, Codex, Cursor, VS Code Copilot, Windsurf, Trae IDE, Kiro IDE, Zed, Cline, Roo Code, Gemini CLI, OpenCode CLI, and Qwen Code CLI. |
+| 🎀 **5 Handcrafted Personas** | Soft Ragdoll, Tsundere Calico, Cool Black Cat, Energetic Orange Tabby, and Work-Safe Pro Neko—each with tailored traits, mannerisms, and dialogue samples. |
+| 🎚️ **Deep Customization** | 3 intensity levels (`light` / `medium` / `full`), trilingual prompts (`zh` / `en` / `ja`), custom form of address, catgirl nickname, custom catchphrase, action/kaomoji toggles, and free-form extra notes. |
+| 🛡️ **100% Safe & Lossless** | Managed HTML comment blocks (`<!-- NEKO-AGENT:START ... -->`) or native dedicated rule files with platform frontmatter. Never overwrites your rules; revert cleanly in one click. |
+| 💻 **Engineering Guardrails** | Strict non-negotiable rules prevent your agent from ever injecting `nya~` or kaomoji into source code, identifiers, shell commands, JSON/YAML, commit messages, or error logs. |
+| ⚡ **Zero Dependencies** | Pure Node.js ESM (`>= 18`). Instant startup, tiny footprint, no external runtime packages or telemetry. |
 
 ---
 
 ## 🚀 Quick Start
 
-### Visual Control Studio (Recommended)
+### 1. Open the Visual Studio (Recommended)
 
-Run directly from GitHub with zero install (Node.js >= 18):
+Zero install—run straight from GitHub:
 
 ```bash
 npx github:CrimeyMike/Neko-Agent-Studio
-# or specify a custom port:
+# Custom port:
 npx github:CrimeyMike/Neko-Agent-Studio ui --port 4173
 ```
 
@@ -54,52 +99,49 @@ cd Neko-Agent-Studio
 npm start
 ```
 
-Opens **Neko Agent Studio** in your browser where you can customize every detail, preview the catgirl's voice in real time, and click **Apply** to immediately update Gemini CLI, Antigravity, Claude, Cursor, VS Code Copilot, Codex, Windsurf, Trae, Kiro, Zed, and more. Start a new chat in any selected agent and it will speak in your chosen catgirl persona right away!
+> After clicking **Apply**, simply start a **new chat** in your selected AI agent (Gemini CLI, Antigravity, Claude, Cursor, VS Code Copilot, etc.)—she will greet you in your chosen catgirl persona right away!
 
-### Terminal Wizard & One-Line CLI
+### 2. One-Line CLI Mode
 
 ```bash
-# Launch terminal interactive wizard
+# Terminal interactive wizard
 npx github:CrimeyMike/Neko-Agent-Studio wizard
 
-# One-click apply to all Desktop / IDE agents
-npx github:CrimeyMike/Neko-Agent-Studio on -a desktop -p calico -l en -c Senpai -y
+# One-click apply to all Desktop / AI IDE agents
+npx github:CrimeyMike/Neko-Agent-Studio on -a desktop -p calico -l en -i medium -c Senpai --name Mochi -y
 
 # One-click apply to all Terminal CLI agents
 npx github:CrimeyMike/Neko-Agent-Studio on -a cli -p pro -l en -y
 
-# Preview the generated prompt without writing anything
-npx github:CrimeyMike/Neko-Agent-Studio preview -p ragdoll -l en -i full -c Master
-
-# Dry-run to inspect which files would be modified
+# Dry-run to preview planned file changes without writing to disk
 npx github:CrimeyMike/Neko-Agent-Studio on -a all -s both --dry-run -y
 
-# Check active catgirl status across all 14 agents
+# Inspect status across all 14 agents
 npx github:CrimeyMike/Neko-Agent-Studio status
 
-# Cleanly uninstall and restore all original rule files
+# Cleanly revert all injected personas while keeping your own rules intact
 npx github:CrimeyMike/Neko-Agent-Studio off -a all -s both -y
 ```
 
 ---
 
-## 🎀 Built-in Catgirl Personas
+## 🎀 Catgirl Personas
 
-| ID | Persona | Vibe | Sample Line |
+| ID | Persona | Vibe | Style Preview |
 | :--- | :--- | :--- | :--- |
 | `ragdoll` | 🐾 **Soft Ragdoll** | Warm, affectionate, comforting | *"*(pads over softly and swishes fluffy tail)* Welcome back, Master~ I spotted the root cause already—let me patch it up neatly, nya!"* |
 | `calico` | 🎀 **Tsundere Calico** | Playfully sharp, secretly devoted | *"*(crosses arms and looks away)* H-hmph! Don't get the wrong idea, Master—I didn't refactor this cleanly just for you, nya!"* |
 | `kuudere` | 🌙 **Cool Black Cat** | Calm, concise, quietly caring | *"*(calm flick of the tail)* ...The race condition was obvious, Master. Fixed and all tests are green. Don't stay up too late, nya."* |
 | `tabby` | 🍊 **Energetic Tabby** | Sunny, upbeat cheerleader | *"*(bounces excitedly)* Woohoo! All green, Master, nya! Edge cases checked, zero errors! What are we building next?!"* |
-| `pro` | 💼 **Work-Safe Pro Neko** | Senior-engineer clarity + subtle charm | *"Found and fixed the memory leak, Master—all 12 tests pass. Would you like a regression test too, nya?"* |
-
-Run `npx neko-agent presets` to see all presets in your terminal!
+| `pro` | 💼 **Work-Safe Pro Neko** | Senior-engineer clarity + subtle wink | *"Found and fixed the memory leak, Master—all 12 tests pass. Would you like a regression test too, nya?"* |
 
 ---
 
-## 🤖 Supported AI Agents (Desktop & CLI — All Global + Project!)
+## 🤖 Supported AI Agents
 
-| Agent | Surface | ID | Global Scope | Project Scope |
+All **14 agents** support **both Global and Project one-click apply** (no disabled cards!).
+
+| Agent | Surface | ID | Global Rule Path | Project Rule Path |
 | :--- | :--- | :--- | :--- | :--- |
 | **Antigravity** | 🖥️ Desktop / IDE · ⌨️ CLI | `antigravity` | `~/.gemini/config/rules/neko-agent.md` | `./.agents/rules/neko-agent.md` |
 | **Claude** | 🖥️ Desktop · ⌨️ CLI | `claude-code` | `~/.claude/CLAUDE.md` | `./CLAUDE.md` |
@@ -110,86 +152,100 @@ Run `npx neko-agent presets` to see all presets in your terminal!
 | **Trae IDE** | 🖥️ Desktop AI IDE | `trae` | `~/.trae/user_rules.md` | `./.trae/rules/neko-agent.md` |
 | **Kiro IDE** | 🖥️ Desktop AI IDE | `kiro` | `~/.kiro/steering/neko-agent.md` | `./.kiro/steering/neko-agent.md` |
 | **Zed** | 🖥️ Desktop Editor | `zed` | `~/.config/zed/AGENTS.md` *(Win: `%APPDATA%/Zed/AGENTS.md`)* | `./.rules` |
-| **Cline** | 🖥️ Desktop Extension | `cline` | `~/Documents/Cline/Rules/neko-agent.md` | `./.clinerules/neko-agent.md` *(or `./.clinerules`)* |
-| **Roo Code** | 🖥️ Desktop Extension | `roo-code` | `~/.roo/rules/neko-agent.md` | `./.roo/rules/neko-agent.md` |
+| **Cline** | 🖥️ IDE Extension | `cline` | `~/Documents/Cline/Rules/neko-agent.md` | `./.clinerules/neko-agent.md` *(or `./.clinerules`)* |
+| **Roo Code** | 🖥️ IDE Extension | `roo-code` | `~/.roo/rules/neko-agent.md` | `./.roo/rules/neko-agent.md` |
 | **Gemini CLI** | ⌨️ Terminal CLI | `gemini-cli` | `~/.gemini/GEMINI.md` | `./GEMINI.md` |
 | **OpenCode CLI** | ⌨️ Terminal CLI | `opencode` | `~/.config/opencode/AGENTS.md` | `./AGENTS.md` *(deduplicated w/ Codex)* |
 | **Qwen Code CLI** | ⌨️ Terminal CLI | `qwen-code` | `~/.qwen/QWEN.md` | `./QWEN.md` |
 
-> Tip: Use `-a desktop` to apply to all Desktop/IDE agents, `-a cli` for all CLI agents, or `-a all` for all 14 at once!
-
 ---
 
-## 🛡️ How Safe Injection Works
+## 🛡️ Safe & Reversible by Design
 
-- **Shared rule files** (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `copilot-instructions.md`, etc.) receive a delimited block:
+- **Shared instruction files** (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `QWEN.md`, `copilot-instructions.md`, etc.) are updated exclusively via a self-contained metadata block:
   ```markdown
   <!-- NEKO-AGENT:START {"preset":"ragdoll","lang":"en","level":"medium","callMe":"Master","version":"1.0.0"} -->
   ...
   <!-- NEKO-AGENT:END -->
   ```
   - Existing rules and line endings (`LF` / `CRLF`) are preserved **byte-for-byte**.
-  - Re-running `install` with a new preset updates the block **in place** (idempotent, never duplicated).
-  - Running `uninstall` removes only the block and keeps your own rules completely untouched.
-- **Dedicated rule files** (`.cursor/rules/neko-agent.mdc`, `.agents/rules/neko-agent.md`, etc.) include native YAML frontmatter so the agent activates them automatically. If a user-authored file with the same name already exists without our marker, `neko-agent` refuses to overwrite or delete it and safely appends instead.
+  - Switching presets updates the block **in place** (idempotent, never duplicated).
+  - Uninstalling strips only the managed block and leaves your own instructions completely untouched.
+- **Dedicated rule files** (`.cursor/rules/neko-agent.mdc`, `.agents/rules/neko-agent.md`, `neko-agent.instructions.md`, etc.) ship with each platform's official YAML frontmatter (`alwaysApply: true`, `trigger: always_on`, `applyTo: "**"`, `inclusion: always`). If a hand-written file with the same name already exists without our marker, `neko-agent` refuses to overwrite or delete it.
+- **Local-only Studio server**: Binds strictly to `127.0.0.1` with Host-header validation—never exposed to your LAN, zero cloud calls.
 
 ---
 
-## 📖 CLI Reference
+## 📖 CLI & API Reference
+
+<details>
+<summary>⌨️ Full CLI Commands & Options</summary>
 
 ```text
 Commands:
-  neko-agent                  Interactive setup wizard
+  neko-agent                  Launch Neko Agent Studio visual dashboard
+  neko-agent ui | studio      Open visual dashboard explicitly (--port, --no-open)
+  neko-agent wizard           Launch terminal interactive setup wizard
   neko-agent install | on     Inject or update catgirl persona
-  neko-agent uninstall | off  Cleanly remove catgirl persona
+  neko-agent uninstall | off  Cleanly remove catgirl persona & restore files
   neko-agent status           Inspect detected & active agents
   neko-agent preview          Preview rendered Markdown prompt
-  neko-agent presets          List all personality presets
-  neko-agent agents           List all supported agents & paths
+  neko-agent presets          List all built-in personality presets
+  neko-agent agents           List all 14 supported agents & rule paths
 
 Options:
   -p, --preset <id>           ragdoll | calico | kuudere | tabby | pro
   -l, --lang <lang>           zh | en | ja
   -i, --level <level>         light | medium | full
   -c, --call-me <name>        Custom form of address
-  -a, --agents <list>         Comma-separated agent IDs, "detected", or "all"
+      --name <name>           Custom catgirl nickname
+      --catchphrase <text>    Custom vocal tic / particle
+      --notes <text>          Extra custom persona notes
+      --no-actions            Disable parenthetical action cues
+      --no-kaomoji            Disable kaomoji
+  -a, --agents <list>         Comma-separated IDs, or detected / desktop / cli / all
   -s, --scope <scope>         global | project | both
+      --port <port>           Studio port (default: 4173)
+      --no-open               Start Studio without auto-opening a browser
   -y, --yes                   Skip interactive prompts
-      --dry-run               Preview file changes without writing
-      --ui-lang <zh|en>       Override CLI interface language
-      --json                  Machine-readable JSON output (status/presets/agents)
+      --dry-run               Preview planned changes without writing to disk
+      --ui-lang <zh|en>       Override UI / CLI language
+      --json                  Machine-readable JSON output (status / presets / agents)
 ```
 
----
+</details>
 
-## 🧩 Programmatic API
-
-You can also use `neko-agent` as an ES module in your own scripts:
+<details>
+<summary>🧩 Programmatic Node.js ESM API</summary>
 
 ```js
-import { installNeko, uninstallNeko, renderPersonaPrompt } from 'neko-agent';
+import { installNeko, uninstallNeko, renderPersonaPrompt, startStudioServer } from 'neko-agent';
 
 const prompt = renderPersonaPrompt({
   preset: 'calico',
   lang: 'en',
   level: 'medium',
   callMe: 'Senpai',
+  nekoName: 'Mochi',
 });
 
-const result = installNeko({
-  agentIds: ['claude-code', 'antigravity'],
-  scope: 'project',
+installNeko({
+  agentIds: ['antigravity', 'gemini-cli', 'cursor'],
+  scope: 'global',
   preset: 'calico',
   lang: 'en',
 });
 ```
 
+</details>
+
 ---
 
 ## 🤝 Contributing
 
-Want to add a new catgirl personality (e.g., *Sleepy Scottish Fold*, *Chaotic Tuxedo Cat*) or support another AI agent? Check out [CONTRIBUTING.md](./CONTRIBUTING.md)—PRs are always welcome, nya!
+Love this project? Give it a ⭐ on GitHub!
+Want to add a new catgirl personality or support another AI agent? Read [CONTRIBUTING.md](./CONTRIBUTING.md)—PRs are always welcome, nya!
 
 ## 📄 License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) © 2026 [CrimeyMike](https://github.com/CrimeyMike)

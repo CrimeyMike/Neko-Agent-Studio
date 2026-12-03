@@ -1,6 +1,12 @@
 const I18N = {
   zh: {
     subtitle: '可视化设定猫娘人格，一键应用到你的 AI Agent',
+    flowStep1: '挑选猫娘性格',
+    flowStep2: '定制称呼与浓度',
+    flowStep3: '一键发布到桌面端 & CLI',
+    btnCopyCli: '复制命令',
+    copiedCli: '已复制一键 CLI 命令喵~ 🐾',
+    footerTag: '零依赖本地运行 · 100% 安全无损可还原',
     step1Title: '选择猫娘性格',
     step1Hint: '点击卡片即时切换语气与主题色',
     step2Title: '快捷定制猫娘设定',
@@ -79,6 +85,12 @@ const I18N = {
   },
   en: {
     subtitle: 'Visual studio to customize your catgirl persona and apply to AI Agents in one click',
+    flowStep1: 'Pick Personality',
+    flowStep2: 'Tune Voice & Style',
+    flowStep3: 'Apply to Desktop & CLI',
+    btnCopyCli: 'Copy CLI',
+    copiedCli: 'One-line CLI command copied, nya~ 🐾',
+    footerTag: 'Zero-dependency local studio · 100% lossless & reversible',
     step1Title: 'Choose Catgirl Personality',
     step1Hint: 'Click a card to switch voice and accent theme',
     step2Title: 'Customize Persona Settings',
@@ -541,6 +553,8 @@ function renderAgents() {
           ? `<button type="button" class="agent-quick-remove" data-remove-agent="${a.id}" title="${escapeHtml(t('btnUninstall'))}">✕</button>`
           : '';
 
+      const fullDisplayPath = getAgentDisplayPath(a, state.form.scope);
+
       return `
         <div class="agent-card${selected ? ' selected' : ''}${unsupported ? ' unsupported' : ''}" data-agent-id="${a.id}">
           <div class="agent-card-top">
@@ -554,7 +568,7 @@ function renderAgents() {
             <div class="agent-card-actions">${quickApply}${quickRemove}</div>
           </div>
           <div class="agent-badges">${surfaceBadges}${detectBadge}${activeBadges}${warnBadge}</div>
-          <div class="agent-path">${escapeHtml(getAgentDisplayPath(a, state.form.scope))}</div>
+          <div class="agent-path" title="${escapeHtml(fullDisplayPath)}">${escapeHtml(fullDisplayPath)}</div>
         </div>
       `;
     })
@@ -591,6 +605,83 @@ function renderAgents() {
   renderActiveSummary();
 }
 
+function quoteArg(value) {
+  if (/^[a-zA-Z0-9._-]+$/.test(value)) return value;
+  return `"${String(value).replaceAll('"', '\\"')}"`;
+}
+
+function buildCliCommand() {
+  const parts = ['npx', 'github:CrimeyMike/Neko-Agent-Studio', 'on'];
+  const allAgents = state.serverData?.agents || [];
+  const selected = Array.from(state.selectedAgents);
+
+  if (selected.length > 0 && selected.length === allAgents.length) {
+    parts.push('-a', 'all');
+  } else if (selected.length > 0) {
+    const desktopIds = allAgents.filter((a) => (a.surfaces || []).includes('desktop')).map((a) => a.id);
+    const cliIds = allAgents.filter((a) => (a.surfaces || []).includes('cli')).map((a) => a.id);
+    const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+    if (sameSet(selected, desktopIds)) {
+      parts.push('-a', 'desktop');
+    } else if (sameSet(selected, cliIds)) {
+      parts.push('-a', 'cli');
+    } else {
+      parts.push('-a', selected.join(','));
+    }
+  }
+
+  parts.push('-p', state.form.preset, '-l', state.form.lang, '-i', state.form.level);
+  if (state.form.callMe && state.form.callMe.trim()) {
+    parts.push('-c', quoteArg(state.form.callMe.trim()));
+  }
+  if (state.form.nekoName && state.form.nekoName.trim()) {
+    parts.push('--name', quoteArg(state.form.nekoName.trim()));
+  }
+  if (state.form.catchphrase && state.form.catchphrase.trim()) {
+    parts.push('--catchphrase', quoteArg(state.form.catchphrase.trim()));
+  }
+  if (!state.form.allowActions) parts.push('--no-actions');
+  if (!state.form.allowKaomoji) parts.push('--no-kaomoji');
+  if (state.form.scope !== 'global') parts.push('-s', state.form.scope);
+  if (state.form.dryRun) parts.push('--dry-run');
+  parts.push('-y');
+  return parts.join(' ');
+}
+
+function updateGeneratedCliCmd() {
+  const el = document.getElementById('generatedCliCmd');
+  if (el) {
+    const cmd = buildCliCommand();
+    el.textContent = cmd;
+    el.title = cmd;
+  }
+}
+
+function spawnCelebrationBurst() {
+  const layer = document.getElementById('burstLayer');
+  const btn = document.getElementById('applyBtn');
+  if (!layer || !btn) return;
+  const rect = btn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const icons = ['🐾', '🌸', '✨', '🎀', '💖'];
+
+  for (let i = 0; i < 14; i += 1) {
+    const p = document.createElement('span');
+    p.className = 'burst-particle';
+    p.textContent = icons[i % icons.length];
+    const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+    const dist = 65 + Math.random() * 85;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--dy', `${Math.sin(angle) * dist - 30}px`);
+    p.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 950);
+  }
+}
+
 function updateApplyButton() {
   const btn = document.getElementById('applyBtn');
   const label = document.getElementById('applyBtnText');
@@ -603,9 +694,11 @@ function updateApplyButton() {
   } else {
     label.textContent = t('btnApply')(count);
   }
+  updateGeneratedCliCmd();
 }
 
 function schedulePreview() {
+  updateGeneratedCliCmd();
   if (previewTimer) clearTimeout(previewTimer);
   previewTimer = setTimeout(fetchPreview, 70);
 }
@@ -717,6 +810,9 @@ async function runApply(specificAgentIds = null) {
     state.serverData.agents = data.agents;
     renderAgents();
     renderReceipt({ mode: 'apply', outcome: data.outcome });
+    if (!data.outcome.dryRun) {
+      spawnCelebrationBurst();
+    }
     showToast(data.outcome.dryRun ? t('applyDryDone') : t('applyDone'));
   } catch (err) {
     showToast(err.message || 'Apply failed', true);
@@ -917,6 +1013,22 @@ function bindEvents() {
 
   document.getElementById('applyBtn').addEventListener('click', () => runApply(null));
   document.getElementById('uninstallBtn').addEventListener('click', () => runUninstall(null));
+
+  document.getElementById('copyCliBtn').addEventListener('click', async () => {
+    const cmd = buildCliCommand();
+    try {
+      await navigator.clipboard.writeText(cmd);
+      showToast(t('copiedCli'));
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = cmd;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(t('copiedCli'));
+    }
+  });
 
   document.getElementById('copyPromptBtn').addEventListener('click', async () => {
     try {

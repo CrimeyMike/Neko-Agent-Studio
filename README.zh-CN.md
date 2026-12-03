@@ -1,48 +1,93 @@
 <div align="center">
 
-```text
-   /\_/\   neko-agent
-  ( o.o )  一键让任意 AI 编程 Agent 化身可爱又靠谱的猫娘 🐾
-   > ^ <   既会贴贴撒娇，写起代码来更是稳如老狗！
+<img src="./docs/assets/hero-banner.jpg" alt="Neko Agent Studio 封面图" width="100%" />
+
+# 🐾 Neko Agent Studio
+
+### 可视化一键猫娘化控制台 · 覆盖 **14 款桌面端 & CLI AI Agent**，可爱贴贴又稳如资深工程师！
+
+<p>
+  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml"><img src="https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/CrimeyMike/Neko-Agent-Studio/releases"><img src="https://img.shields.io/badge/release-v1.0.0-ff6fa5.svg" alt="Release v1.0.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-a855f7.svg" alt="MIT License" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js >= 18" /></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/dependencies-0-38bdf8.svg" alt="Zero Dependencies" /></a>
+  <img src="https://img.shields.io/badge/agents-14%20%E6%A1%8C%E9%9D%A2%E7%AB%AF%20%26%20CLI-f59e0b.svg" alt="支持 14 款桌面端与 CLI Agent" />
+</p>
+
+<p>
+  <a href="./README.md">English</a> · <strong>简体中文</strong>
+</p>
+
+<p>
+  <a href="#-可视化面板实机预览">界面预览</a> ·
+  <a href="#-快速上手">快速上手</a> ·
+  <a href="#-内置-5-种猫娘性格">猫娘性格</a> ·
+  <a href="#-支持-14-款桌面端--cli-agent">支持清单</a> ·
+  <a href="#-安全无损原理">安全原理</a> ·
+  <a href="#-命令行与-api-速查">CLI & API</a>
+</p>
+
+```bash
+npx github:CrimeyMike/Neko-Agent-Studio
 ```
-
-[English](./README.md) | **简体中文**
-
-[![CI](https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/CrimeyMike/Neko-Agent-Studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff69b4.svg)](./LICENSE)
-[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)](./package.json)
 
 </div>
 
 ---
 
-## ✨ 项目亮点
+## 📸 可视化面板实机预览
 
-厌倦了冷冰冰的 AI 助手，又不想挨个翻找每个工具的规则文件路径、更怕覆盖掉自己辛辛苦苦写的项目提示词？
+运行一条命令即在本地（`127.0.0.1`）打开 **Neko Agent Studio**：点选猫娘性格、调节浓度与专属称呼、自定义猫娘昵称与口癖，右侧**实时预览对话气泡与规则源码**，再勾选你常用的桌面端或 CLI Agent，点一下 **「✨ 一键应用」** 立刻生效！
 
-**`neko-agent`** 内置**高颜值本地可视化控制面板（Neko Agent Studio）**与极速命令行工具，自动识别你电脑上安装的 AI Agent，点一下鼠标或敲一行命令，就能让对应模型在日常对话与开发写代码时瞬间切换成你设定的猫娘语气：
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
+    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio 可视化控制台" width="96%" />
+  </picture>
+</div>
 
-- 🎨 **可视化猫娘设置面板（`npx neko-agent`）**：自动启动仅限本机访问的 Web 控制台（`127.0.0.1`），支持樱花亮色/暗夜黑猫双主题、实时对话气泡模拟、提示词一键复制，以及可视化勾选 Agent 一键应用与一键还原！
-- 🐾 **全家桶一键适配 14 款桌面端 & CLI Agent**：桌面端与 CLI 100% 全支持全局 + 项目双模式一键应用，覆盖 **Antigravity（桌面端/IDE/CLI）、Claude（桌面端 & CLI）、Codex（桌面端 & CLI）、Cursor、VS Code / GitHub Copilot、Windsurf、Trae IDE、Kiro IDE、Zed、Cline、Roo Code、Gemini CLI、OpenCode CLI、Qwen Code CLI**。
-- 🎀 **5 种鲜活猫娘性格预设**：软萌布偶、傲娇三花、高冷黑猫、元气橘猫、职场轻猫娘，随时一键切换！
-- 🎚️ **丰富自由定制**：3 档猫娘浓度、自定义称呼（`主人` / `前辈` / `Master` / `ご主人様`）、猫娘昵称、专属口癖、动作描写与颜文字开关、以及自由补充设定。
-- 🌐 **中 / 英 / 日三语人格**：提示词原生支持中文（`zh`）、英文（`en`）、日文（`ja`），面板和 CLI 均支持中/英双语切换。
-- 🛡️ **100% 安全无损，随时一键还原**：通过元数据标记区块（`<!-- NEKO-AGENT:START ... -->`）或各平台原生独立规则文件写入，绝不破坏原有规则，一键还原干干净净。
-- ⚡ **零外部依赖，秒级启动**：纯 Node.js ESM 编写，`npx` 直接跑，不用下载几十 MB 的 `node_modules`。
-- 💻 **内置专业工程守则**：严格约束 AI **绝不污染**源代码、变量名、提交信息、Shell 命令、JSON/YAML 或报错原文——可爱归可爱，干活必须 100% 专业靠谱！
+<details>
+<summary>🎨 展开对比 <strong>🌸 樱花奶霜（亮色模式）</strong> 与 <strong>🌙 暗夜黑猫（暗色模式）</strong> 双主题实机图</summary>
+<br />
+<table>
+  <tr>
+    <th align="center">🌸 樱花奶霜 · 软萌布偶猫娘</th>
+    <th align="center">🌙 暗夜黑猫 · 高冷黑猫娘</th>
+  </tr>
+  <tr>
+    <td><img src="./docs/assets/studio-light.png" alt="樱花亮色主题预览" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="暗夜黑猫主题预览" /></td>
+  </tr>
+</table>
+</details>
+
+---
+
+## ✨ 核心亮点
+
+| 特性 | 亮点说明 |
+| :--- | :--- |
+| 🎨 **高颜值可视化控制台** | 本地打开即用，自带实时对话气泡模拟器、随性格联动的主题色、樱花亮色 / 暗夜黑猫双主题、一键生成并复制 CLI 命令，以及每个 Agent 独立的 **⚡ 应用 / ✕ 还原**。 |
+| 🖥️ **桌面端 & CLI 全家桶** | **14 款主流 AI 工具**全部支持 **全局（Global）+ 项目（Project）** 双模式一键应用：Antigravity、Claude、Codex、Cursor、VS Code Copilot、Windsurf、Trae IDE、Kiro IDE、Zed、Cline、Roo Code、Gemini CLI、OpenCode CLI、Qwen Code CLI。 |
+| 🎀 **5 种鲜活猫娘性格** | 软萌布偶、傲娇三花、高冷黑猫、元气橘猫、职场轻猫娘，台词灵魂各具特色，随时一键切换！ |
+| 🎚️ **自由细调你的专属猫娘** | 3 档猫娘浓度（微甜 / 标准 / 全糖）、中 / 英 / 日三语提示词、专属称呼（`主人` / `前辈` / `Master` / `ご主人様`）、猫娘昵称、自定义口癖、动作描写与颜文字开关、自由补充设定。 |
+| 🛡️ **100% 安全无损可还原** | 共享规则文件使用标记区块（`<!-- NEKO-AGENT:START ... -->`）原地更新，独立规则文件附带各平台官方 Frontmatter，绝不覆盖用户原有规则，一键卸载干干净净。 |
+| 💻 **内置严格工程护栏** | 明确约束 AI **绝不污染**源代码、变量名、提交信息、Shell 命令、JSON/YAML 或报错原文——聊天可爱治愈，写代码依然 100% 专业严谨！ |
+| ⚡ **零外部依赖，秒级启动** | 纯 Node.js ESM（`>= 18`），免装庞大依赖、无遥测上传、纯本地运行更安心。 |
 
 ---
 
 ## 🚀 快速上手
 
-### 可视化控制面板（推荐）
+### 1. 打开可视化控制面板（推荐）
 
-无需安装，直接一条命令从 GitHub 启动（需 Node.js >= 18）：
+无需安装，一条命令直接从 GitHub 拉起：
 
 ```bash
 npx github:CrimeyMike/Neko-Agent-Studio
-# 或指定端口启动：
+# 如需指定端口：
 npx github:CrimeyMike/Neko-Agent-Studio ui --port 4173
 ```
 
@@ -54,9 +99,9 @@ cd Neko-Agent-Studio
 npm start
 ```
 
-浏览器会自动打开 **Neko Agent Studio** 可视化控制台：点选猫娘性格、调浓度与专属称呼、在右侧实时看对话气泡效果，再勾选 Antigravity / Gemini CLI / Claude / Cursor / VS Code Copilot / Codex / Windsurf / Trae / Kiro / Zed 等目标工具，点 **「✨ 一键应用」** 即可完成！下次打开对应模型对话或开发时，猫娘语气就会自动生效喵~
+> 在面板里点击 **「✨ 一键应用」** 后，打开对应的 AI Agent（Gemini CLI、Antigravity、Claude、Cursor、VS Code Copilot 等）开启**新对话**，模型的语气就会自动变成你设定的猫娘状态啦喵~
 
-### 终端向导 & 一键命令行模式
+### 2. 一键命令行模式
 
 ```bash
 # 启动纯终端交互式向导
@@ -68,24 +113,21 @@ npx github:CrimeyMike/Neko-Agent-Studio on -a desktop -p calico -l zh -i medium 
 # 一键把所有终端 CLI Agent 开启「职场轻猫娘」
 npx github:CrimeyMike/Neko-Agent-Studio on -a cli -p pro -l zh -y
 
-# 仅预览生成的猫娘提示词，不改动任何文件
-npx github:CrimeyMike/Neko-Agent-Studio preview -p ragdoll -l zh -i full -c 主人
-
-# 演练模式（--dry-run），查看将改动的文件计划而不写入磁盘
+# 演练模式（--dry-run），仅查看改动计划而不写入磁盘
 npx github:CrimeyMike/Neko-Agent-Studio on -a all -s both --dry-run -y
 
-# 扫描查看所有 14 款 Agent 当前的猫娘启用状态
+# 扫描查看全部 14 款 Agent 当前猫娘状态
 npx github:CrimeyMike/Neko-Agent-Studio status
 
-# 一键无损卸载并完整还原原有配置
+# 一键无损卸载并完整保留你原有的所有规则
 npx github:CrimeyMike/Neko-Agent-Studio off -a all -s both -y
 ```
 
 ---
 
-## 🎀 内置 5 种猫娘性格预设
+## 🎀 内置 5 种猫娘性格
 
-| 预设 ID | 猫娘性格 | 风格特点 | 台词预览 |
+| 预设 ID | 猫娘性格 | 风格特点 | 对话风格预览 |
 | :--- | :--- | :--- | :--- |
 | `ragdoll` | 🐾 **软萌布偶猫娘** | 温柔粘人、治愈撒娇 | *「*(轻轻晃着毛茸茸的尾巴凑过来)* 主人辛苦啦喵~ 这个报错我已经找到原因了，让我帮你温柔地修好它吧！」* |
 | `calico` | 🎀 **傲娇三花猫娘** | 嘴硬心软、别扭可爱 | *「*(抱起双臂偏过头，耳朵却偷偷红了)* 哼、才不是特意为了主人加班修这个 Bug 的呢喵！拿去运行测试吧！」* |
@@ -93,11 +135,11 @@ npx github:CrimeyMike/Neko-Agent-Studio off -a all -s both -y
 | `tabby` | 🍊 **元气橘猫娘** | 活力满满、热情小太阳 | *「*(开心地原地蹦了一下)* 好耶！主人，新功能全部跑通啦喵！边界条件也测完了零报错！下一步冲哪个任务喵？」* |
 | `pro` | 💼 **职场轻猫娘** | 极简干练、效率优先 | *「主人，已定位到内存泄漏源头并完成修复，12 项测试全部通过。需要我顺便补一个回归测试吗喵？」* |
 
-在终端执行 `npx neko-agent presets` 即可随时查看所有性格与台词！
-
 ---
 
-## 🤖 支持的 AI Agent 清单（桌面端 & CLI 全量全局 + 项目一键直达）
+## 🤖 支持 14 款桌面端 & CLI Agent
+
+**全部 14 款工具**均同时支持 **全局（Global）** 与 **项目（Project）** 一键应用！
 
 | AI Agent | 形态 | 参数 ID | 全局路径 (`global`) | 项目路径 (`project`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -116,33 +158,37 @@ npx github:CrimeyMike/Neko-Agent-Studio off -a all -s both -y
 | **OpenCode CLI** | ⌨️ 终端 CLI | `opencode` | `~/.config/opencode/AGENTS.md` | `./AGENTS.md` *(自动与 Codex 去重)* |
 | **Qwen Code CLI** | ⌨️ 终端 CLI | `qwen-code` | `~/.qwen/QWEN.md` | `./QWEN.md` |
 
-> 小技巧：命令行可直接用 `-a desktop` 一键应用到所有桌面端，用 `-a cli` 一键应用到所有 CLI，或 `-a all` 全部 14 款一次搞定喵！
-
 ---
 
-## 🛡️ 安全无损机制
+## 🛡️ 安全无损原理
 
-- **共享规则文件**（如 `CLAUDE.md`、`GEMINI.md`、`AGENTS.md`）仅通过清晰的 HTML 注释区块管理：
+- **共享规则文件**（`CLAUDE.md`、`GEMINI.md`、`AGENTS.md`、`QWEN.md`、`copilot-instructions.md` 等）通过清晰的元数据注释区块管理：
   ```markdown
   <!-- NEKO-AGENT:START {"preset":"ragdoll","lang":"zh","level":"medium","callMe":"主人","version":"1.0.0"} -->
   ...
   <!-- NEKO-AGENT:END -->
   ```
-  - 完整保留你原有的所有规则内容和换行符（`LF` / `CRLF`）。
+  - 逐字节完整保留原有规则内容和换行符（`LF` / `CRLF`）。
   - 重复安装或切换性格时**原地幂等替换**，绝不重复追加。
-  - 卸载时精准剥离区块，原有规则一字不动！
-- **独立规则文件**（如 `.cursor/rules/neko-agent.mdc`、`.agents/rules/neko-agent.md`）自带平台标准 Frontmatter；若检测到同名文件是用户手写的（不含我们的标记），会自动降级为安全追加，绝不覆写或误删！
+  - 一键还原时仅精准移除猫娘区块，原有规则一字不动！
+- **独立规则文件**（`.cursor/rules/neko-agent.mdc`、`.agents/rules/neko-agent.md`、`neko-agent.instructions.md` 等）自带各平台标准 Frontmatter（`alwaysApply: true`、`trigger: always_on`、`applyTo: "**"`、`inclusion: always`）；若存在用户手写的同名文件，会自动安全追加而绝不覆写或误删。
+- **纯本地安全运行**：Studio 服务仅绑定 `127.0.0.1` 并校验 Host 头，绝不暴露局域网，不向外部发送任何数据。
 
 ---
 
-## 📖 命令行参数速查
+## 📖 命令行与 API 速查
+
+<details>
+<summary>⌨️ 完整 CLI 子命令与参数说明</summary>
 
 ```text
 子命令:
-  neko-agent                  启动交互式配置向导
+  neko-agent                  启动 Neko Agent Studio 可视化控制台
+  neko-agent ui | studio      显式打开可视化控制台（支持 --port、--no-open）
+  neko-agent wizard           启动纯终端交互式配置向导
   neko-agent install | on     启用或切换猫娘人格
-  neko-agent uninstall | off  无损卸载猫娘人格
-  neko-agent status           查看各 Agent 检测与猫娘状态
+  neko-agent uninstall | off  无损卸载猫娘人格并还原原文件
+  neko-agent status           查看全部 14 款 Agent 的检测与猫娘状态
   neko-agent preview          预览生成的提示词正文
   neko-agent presets          列出所有内置性格预设
   neko-agent agents           列出所有支持的 Agent 及规则路径
@@ -152,42 +198,54 @@ npx github:CrimeyMike/Neko-Agent-Studio off -a all -s both -y
   -l, --lang <lang>           提示词语言: zh | en | ja
   -i, --level <level>         猫娘浓度: light | medium | full
   -c, --call-me <name>        自定义称呼（默认随语言自动匹配）
-  -a, --agents <list>         目标 Agent ID（逗号分隔），或 detected / all
+      --name <name>           自定义猫娘昵称
+      --catchphrase <text>    自定义专属口癖 / 语尾
+      --notes <text>          额外自定义补充设定
+      --no-actions            关闭 *(晃尾巴)* 类动作描写
+      --no-kaomoji            关闭颜文字
+  -a, --agents <list>         目标 Agent ID（逗号分隔），或 detected / desktop / cli / all
   -s, --scope <scope>         生效范围: global | project | both
+      --port <port>           可视化面板端口（默认: 4173）
+      --no-open               启动面板时不自动打开浏览器
   -y, --yes                   跳过交互提示，直接执行
       --dry-run               演练模式，仅展示改动计划，不落盘
-      --ui-lang <zh|en>       强制指定命令行界面语言
+      --ui-lang <zh|en>       强制指定界面语言
       --json                  输出 JSON 格式（适用于 status / presets / agents）
 ```
 
----
+</details>
 
-## 🧩 作为 Node.js 库调用
+<details>
+<summary>🧩 作为 Node.js ESM 库编程调用</summary>
 
 ```js
-import { installNeko, uninstallNeko, renderPersonaPrompt } from 'neko-agent';
+import { installNeko, uninstallNeko, renderPersonaPrompt, startStudioServer } from 'neko-agent';
 
 const prompt = renderPersonaPrompt({
   preset: 'calico',
   lang: 'zh',
   level: 'medium',
   callMe: '前辈',
+  nekoName: '小橘',
 });
 
 installNeko({
-  agentIds: ['claude-code', 'antigravity'],
-  scope: 'project',
+  agentIds: ['antigravity', 'gemini-cli', 'cursor'],
+  scope: 'global',
   preset: 'calico',
   lang: 'zh',
 });
 ```
 
+</details>
+
 ---
 
 ## 🤝 参与贡献
 
-欢迎来提交 PR 添加更多可爱的猫娘性格（比如「瞌睡折耳猫」「奶牛猫捣蛋鬼」），或者适配更多新的 AI Agent！详见 [CONTRIBUTING.md](./CONTRIBUTING.md) 喵~
+喜欢这个项目的话，欢迎点一颗 ⭐ **Star** 支持一下喵！
+想新增更多可爱的猫娘性格或适配更多 AI Agent，欢迎阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 提交 PR~
 
 ## 📄 开源协议
 
-本项目基于 [MIT License](./LICENSE) 开源。
+[MIT](./LICENSE) © 2026 [CrimeyMike](https://github.com/CrimeyMike)
