@@ -49,19 +49,21 @@ npx github:CrimeyMike/Neko-Agent-Studio
 </div>
 
 <details>
-<summary>🎨 展开对比 <strong>🌸 樱花奶霜（亮色模式）</strong> 与 <strong>🌙 暗夜黑猫（暗色模式）</strong> 双主题实机图</summary>
+<summary>🎨 展开对比 <strong>⚡ Endfield Carbon（终末地碳黑暗色）</strong> 与 <strong>📐 Talos Paper（工业陶白亮色）</strong> 双主题实机图</summary>
 <br />
 <table>
   <tr>
-    <th align="center">🌸 樱花奶霜 · 软萌布偶猫娘</th>
-    <th align="center">🌙 暗夜黑猫 · 高冷黑猫娘</th>
+    <th align="center">⚡ Endfield Carbon · 软萌布偶 (OP-01)</th>
+    <th align="center">📐 Talos Paper · 傲娇三花 (OP-02)</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-light.png" alt="樱花亮色主题预览" /></td>
-    <td><img src="./docs/assets/studio-dark.png" alt="暗夜黑猫主题预览" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="终末地碳黑暗色主题预览" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="工业陶白亮色主题预览" /></td>
   </tr>
 </table>
 </details>
+
+> 🎨 遵循 **Endfield Neko Protocol (ENP v2.0)** 前沿工业机能 UI 交互语言规范（矢量等高线地形、45° 切角几何 HUD、瑞士工程栅格排版）。查看完整设计系统文档：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
 
 ---
 

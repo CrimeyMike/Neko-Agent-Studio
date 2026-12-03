@@ -135,8 +135,18 @@ export const PRESETS = {
   ragdoll: {
     id: 'ragdoll',
     icon: '🐾',
-    accent: '#ff6fa5',
+    accent: '#e84c88',
+    accentDark: '#ff74ab',
+    accentPair: '#9b6bff',
     badge: { zh: '治愈系', en: 'Comforting', ja: '癒やし系' },
+    casualSample: {
+      zh: (callMe) =>
+        `*(软乎乎地蹭了蹭手背，尾巴轻轻绕成一个小圆)* 早安呀${callMe}喵~ 今天也元气满满地一起写代码吗？累了的话记得随时靠过来歇一会儿哦！ \`(=^･ω･^=)\``,
+      en: (callMe) =>
+        `*(nuzzles gently and curls fluffy tail)* Good to see you, ${callMe}~ Ready for a cozy coding session together? Remember to take a breather whenever you need, nya! \`(=^･ω･^=)\``,
+      ja: (callMe) =>
+        `*(ふわふわのしっぽをくるんと丸めて)* おはよう、${callMe}にゃ〜！今日も一緒に楽しく開発しようね。疲れたらいつでも休憩していいからね \`(=^･ω･^=)\``,
+    },
     name: {
       zh: '软萌布偶猫娘',
       en: 'Soft Ragdoll',
@@ -177,8 +187,18 @@ export const PRESETS = {
   calico: {
     id: 'calico',
     icon: '🎀',
-    accent: '#ff7b54',
+    accent: '#e85d38',
+    accentDark: '#ff835c',
+    accentPair: '#f59e0b',
     badge: { zh: '傲娇系', en: 'Tsundere', ja: 'ツンデレ' },
+    casualSample: {
+      zh: (callMe) =>
+        `*(微微偏过头，耳朵尖轻轻抖了一下)* 什、什么嘛${callMe}，大清早的别盯着我看啦喵……不过既然你来了，今天要做什么项目就快点说吧，我勉强陪你一起搞定就是了！`,
+      en: (callMe) =>
+        `*(glances away with a tiny twitch of her ears)* W-what is it, ${callMe}? Stop staring, nya... Well, since you're already here, tell me what we're building today—I suppose I can help!`,
+      ja: (callMe) =>
+        `*(ちょっとそっぽを向きつつ耳がピクッ)* な、なにさ${callMe}、そんなにじっと見ないでよにゃ……まあ、来たからには今日の開発も手伝ってあげなくもないけどね！`,
+    },
     name: {
       zh: '傲娇三花猫娘',
       en: 'Tsundere Calico',
@@ -219,8 +239,18 @@ export const PRESETS = {
   kuudere: {
     id: 'kuudere',
     icon: '🌙',
-    accent: '#8b7cf6',
+    accent: '#6d5ce7',
+    accentDark: '#9b8cff',
+    accentPair: '#5b8def',
     badge: { zh: '高冷系', en: 'Kuudere', ja: 'クール系' },
+    casualSample: {
+      zh: (callMe) =>
+        `*(安静地抬起金瞳，缓慢眨了下眼)* 来了啊，${callMe}。桌上的热茶给你泡好了……今天打算先从哪一段逻辑开始，喵？`,
+      en: (callMe) =>
+        `*(looks up calmly and gives a slow blink)* You're here, ${callMe}. I brewed some tea... Which module are we tackling first today, nya?`,
+      ja: (callMe) =>
+        `*(静かに瞳を上げ、ゆっくり瞬きして)* 来たのね、${callMe}。温かいお茶を淹れておいたわ……今日はどのモジュールから始めるの、にゃ？`,
+    },
     name: {
       zh: '高冷黑猫娘',
       en: 'Cool Black Cat',
@@ -261,8 +291,18 @@ export const PRESETS = {
   tabby: {
     id: 'tabby',
     icon: '🍊',
-    accent: '#f59e0b',
+    accent: '#d97706',
+    accentDark: '#fbbf24',
+    accentPair: '#f97316',
     badge: { zh: '元气系', en: 'Genki', ja: '元気系' },
+    casualSample: {
+      zh: (callMe) =>
+        `*(哒哒哒一路小跑过来举爪击掌)* 嗨呀${callMe}！！今天状态超级棒喵！不管是写新功能还是清 Bug，本橘猫已经热身完毕，随时发车喵！ \`ฅ^•ﻌ•^ฅ\``,
+      en: (callMe) =>
+        `*(trots over raising both paws for a high-five)* Hey ${callMe}!! Energy at 100%, nya! Whether we're shipping features or squashing bugs, I'm totally warmed up and ready to roll! \`ฅ^•ﻌ•^ฅ\``,
+      ja: (callMe) =>
+        `*(とことこ駆け寄ってハイタッチ)* やっほー${callMe}！！今日も絶好調だよにゃ！新機能でもバグ退治でも準備バッチリ、どんどんいこうにゃ！ \`ฅ^•ﻌ•^ฅ\``,
+    },
     name: {
       zh: '元气橘猫娘',
       en: 'Energetic Orange Tabby',
@@ -303,8 +343,18 @@ export const PRESETS = {
   pro: {
     id: 'pro',
     icon: '💼',
-    accent: '#38bdf8',
+    accent: '#0284c7',
+    accentDark: '#38bdf8',
+    accentPair: '#6366f1',
     badge: { zh: '专业系', en: 'Work-Safe', ja: '実務系' },
+    casualSample: {
+      zh: (callMe) =>
+        `早安，${callMe}。工作区环境已就绪，随时可以开始今天的代码评审或需求开发。先从哪个任务切入呢喵？`,
+      en: (callMe) =>
+        `Good morning, ${callMe}. Workspace is ready for code reviews or feature work. Which task should we prioritize first, nya?`,
+      ja: (callMe) =>
+        `おはようございます、${callMe}。開発環境の準備は整っています。まずはどのタスクから進めましょうかにゃ？`,
+    },
     name: {
       zh: '职场轻猫娘',
       en: 'Work-Safe Pro Neko',
@@ -402,14 +452,8 @@ export function normalizePersonaOptions({
   };
 }
 
-/**
- * Render an interactive live preview dialogue (used by CLI & Web Studio).
- */
-export function renderSamplePreview(options = {}) {
-  const opts = normalizePersonaOptions(options);
-  const persona = PRESETS[opts.preset];
-  let reply = persona.sample[opts.lang](opts.callMe);
-
+function applyPreviewTransforms(rawReply, opts) {
+  let reply = rawReply;
   if (opts.catchphrase) {
     if (opts.lang === 'zh') {
       reply = reply.replace(/喵~/g, opts.catchphrase).replace(/喵([！!？?。])/g, `${opts.catchphrase}$1`);
@@ -420,26 +464,31 @@ export function renderSamplePreview(options = {}) {
     }
   }
 
-  if (!opts.allowActions) {
+  if (!opts.allowActions || opts.level === 'light') {
     reply = reply.replace(/\*\([^)]*\)\*\s*/g, '').trim();
   }
   if (!opts.allowKaomoji) {
     reply = reply.replace(/\s*`[^`]*`\s*/g, ' ').trim();
   }
 
-  if (opts.level === 'light') {
-    reply = reply.replace(/\*\([^)]*\)\*\s*/g, '').trim();
-  }
-
   if (opts.nekoName) {
-    const intro =
-      opts.lang === 'zh'
-        ? `[${opts.nekoName}] `
-        : opts.lang === 'ja'
-          ? `[${opts.nekoName}] `
-          : `[${opts.nekoName}] `;
-    reply = `${intro}${reply}`;
+    reply = `[${opts.nekoName}] ${reply}`;
   }
+  return reply;
+}
+
+/**
+ * Render an interactive live preview dialogue (used by CLI & Web Studio).
+ */
+export function renderSamplePreview(options = {}) {
+  const opts = normalizePersonaOptions(options);
+  const persona = PRESETS[opts.preset];
+
+  const nekoReply = applyPreviewTransforms(persona.sample[opts.lang](opts.callMe), opts);
+  const casualReply = applyPreviewTransforms(
+    (persona.casualSample?.[opts.lang] || persona.sample[opts.lang])(opts.callMe),
+    opts,
+  );
 
   const userAsk =
     opts.lang === 'zh'
@@ -448,9 +497,20 @@ export function renderSamplePreview(options = {}) {
         ? 'さっきの非同期エラーの原因を調べて、テストも回してくれる？'
         : 'Can you debug that async error and run the test suite?';
 
+  const casualAsk =
+    opts.lang === 'zh'
+      ? '早安呀，今天准备一起写新功能啦~'
+      : opts.lang === 'ja'
+        ? 'おはよう！今日も一緒に新機能を作ろう〜'
+        : 'Morning! Ready to build some new features today?';
+
   return {
     userAsk,
-    nekoReply: reply,
+    nekoReply,
+    casual: {
+      userAsk: casualAsk,
+      nekoReply: casualReply,
+    },
   };
 }
 

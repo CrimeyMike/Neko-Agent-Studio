@@ -33,21 +33,11 @@ const STATIC_ASSETS = {
 };
 
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ff6fa5"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="18" fill="url(#g)"/>
-  <path d="M16 24 L21 12 L29 20 L35 20 L43 12 L48 24 C51 28 52 33 52 38 C52 48 43 54 32 54 C21 54 12 48 12 38 C12 33 13 28 16 24 Z" fill="#fff"/>
-  <circle cx="24" cy="36" r="3" fill="#2d1b33"/>
-  <circle cx="40" cy="36" r="3" fill="#2d1b33"/>
-  <circle cx="25" cy="35" r="1" fill="#fff"/>
-  <circle cx="41" cy="35" r="1" fill="#fff"/>
-  <path d="M28 42 Q32 46 36 42" stroke="#ff6fa5" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <ellipse cx="19" cy="41" rx="3.2" ry="1.8" fill="#ffb3d1"/>
-  <ellipse cx="45" cy="41" rx="3.2" ry="1.8" fill="#ffb3d1"/>
+  <polygon points="0,0 50,0 64,14 64,64 14,64 0,50" fill="#111216" stroke="#f5e100" stroke-width="3"/>
+  <path d="M16 30 L19 14 L29 23 L35 23 L45 14 L48 30 L48 42 L39 49 L25 49 L16 42 Z" fill="none" stroke="#f2f2ee" stroke-width="3" stroke-linejoin="miter"/>
+  <rect x="23" y="32" width="5" height="5" fill="#f5e100"/>
+  <rect x="36" y="32" width="5" height="5" fill="#f5e100"/>
+  <path d="M28 42 L32 45 L36 42" stroke="#f2f2ee" stroke-width="2.4" fill="none"/>
 </svg>`;
 
 function isAllowedHost(hostHeader) {
@@ -100,6 +90,8 @@ function serializePresets() {
     id: p.id,
     icon: p.icon,
     accent: p.accent,
+    accentDark: p.accentDark || p.accent,
+    accentPair: p.accentPair || '#a855f7',
     badge: p.badge,
     name: p.name,
     tagline: p.tagline,

@@ -49,19 +49,21 @@ Launch **Neko Agent Studio** locally (`127.0.0.1`) to pick a catgirl personality
 </div>
 
 <details>
-<summary>🎨 View both <strong>Sakura Cream (Light)</strong> & <strong>Midnight Neko (Dark)</strong> themes side by side</summary>
+<summary>🎨 View both <strong>⚡ Endfield Carbon (Dark)</strong> & <strong>📐 Talos Paper (Light)</strong> themes side by side</summary>
 <br />
 <table>
   <tr>
-    <th align="center">🌸 Sakura Cream · Soft Ragdoll</th>
-    <th align="center">🌙 Midnight Neko · Cool Black Cat</th>
+    <th align="center">⚡ Endfield Carbon · Soft Ragdoll (OP-01)</th>
+    <th align="center">📐 Talos Paper · Tsundere Calico (OP-02)</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-light.png" alt="Light Theme Studio" /></td>
-    <td><img src="./docs/assets/studio-dark.png" alt="Dark Theme Studio" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="Endfield Carbon Dark Studio" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="Talos Paper Light Studio" /></td>
   </tr>
 </table>
 </details>
+
+> 🎨 Built on the **Endfield Neko Protocol (ENP v2.0)** tactical industrial UI system (topographic SVG contours, 45° chamfered HUD panels, Swiss grid typography). Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
 
 ---
 

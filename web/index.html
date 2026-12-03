@@ -1,140 +1,167 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neko Agent Studio · 一键猫娘化控制台</title>
+    <title>Neko Agent Studio // ENP v2.0</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
-    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <!-- TOPOGRAPHIC CONTOUR & SWISS COORDINATE FIELD -->
+    <div class="topo-backdrop" aria-hidden="true">
+      <div class="swiss-grid"></div>
+      <svg
+        class="topo-svg"
+        viewBox="0 0 1600 1000"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- Upper-Left Peak Contour Cluster -->
+        <g class="contour-group">
+          <path class="contour-major" d="M-80 260 C90 220, 210 130, 340 165 C470 200, 520 320, 440 420 C360 520, 170 545, 45 480 C-40 435, -110 340, -80 260 Z" />
+          <path class="contour-minor" d="M-40 275 C105 240, 200 170, 310 198 C415 225, 455 322, 392 400 C325 482, 175 498, 72 448 C-10 408, -75 335, -40 275 Z" />
+          <path class="contour-minor" d="M12 292 C125 262, 198 208, 282 232 C360 255, 392 328, 342 384 C290 444, 178 452, 98 414 C32 382, -25 330, 12 292 Z" />
+          <path class="contour-accent" d="M68 310 C145 288, 198 248, 255 266 C310 284, 330 332, 294 370 C258 408, 182 410, 126 382 C78 358, 42 328, 68 310 Z" />
+          <path class="contour-minor" d="M126 326 C168 312, 202 290, 232 302 C262 314, 268 340, 246 358 C224 376, 178 374, 150 356 C126 340, 110 332, 126 326 Z" />
+          <path class="contour-minor" d="M-120 180 C120 110, 280 55, 450 105 C620 155, 650 345, 535 480 C420 615, 190 650, 10 565 C-90 518, -160 320, -120 180 Z" />
+          <path class="contour-minor" d="M-160 85 C160 20, 360 -20, 560 55 C760 130, 795 375, 645 550 C495 725, 220 765, -20 660" />
+        </g>
+
+        <!-- Lower-Right Ridge Contour Cluster -->
+        <g class="contour-group">
+          <path class="contour-minor" d="M980 1080 C940 880, 1060 660, 1245 575 C1430 490, 1610 520, 1720 640" />
+          <path class="contour-major" d="M1055 1060 C1025 895, 1125 710, 1285 640 C1445 570, 1595 605, 1690 710" />
+          <path class="contour-minor" d="M1135 1045 C1110 912, 1190 765, 1322 708 C1454 651, 1580 684, 1658 776" />
+          <path class="contour-accent" d="M1215 1030 C1196 928, 1260 818, 1362 772 C1464 726, 1564 756, 1624 835" />
+          <path class="contour-minor" d="M1298 1018 C1285 944, 1332 868, 1405 836 C1478 804, 1548 830, 1592 890" />
+          <path class="contour-minor" d="M1382 1005 C1374 958, 1405 914, 1450 896 C1495 878, 1536 896, 1562 936" />
+        </g>
+
+        <!-- Survey Crosshairs & Elevation Ticks -->
+        <g class="survey-marks">
+          <path d="M200 338 L200 354 M192 346 L208 346" />
+          <path d="M1440 895 L1440 911 M1432 903 L1448 903" />
+          <path d="M800 120 L800 132 M794 126 L806 126" />
+          <path d="M800 860 L800 872 M794 866 L806 866" />
+          <line x1="200" y1="346" x2="540" y2="346" stroke-dasharray="3 6" />
+          <line x1="1120" y1="903" x2="1440" y2="903" stroke-dasharray="3 6" />
+        </g>
+      </svg>
+
+      <div class="telemetry-stamp stamp-tl">ELV +248.4M // NEKO-PROTOCOL</div>
+      <div class="telemetry-stamp stamp-br">GRID 80PX · TALOS-II SURVEY // ENP v2.0</div>
+    </div>
 
     <div class="app-shell">
-      <header class="topbar">
+      <!-- SINGLE-ROW TACTICAL HUD TOPBAR -->
+      <header class="hud-topbar">
         <div class="brand">
-          <div class="brand-avatar" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="42" height="42">
-              <defs>
-                <linearGradient id="nekoGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="var(--accent)" />
-                  <stop offset="100%" stop-color="var(--accent-2)" />
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="18" fill="url(#nekoGrad)" />
-              <path
-                class="neko-ears"
-                d="M16 25 L20 11 L29 20 L35 20 L44 11 L48 25 C51 29 52 34 52 39 C52 49 43 54 32 54 C21 54 12 49 12 39 C12 34 13 29 16 25 Z"
-                fill="#ffffff"
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="38" height="38">
+              <polygon
+                points="0,0 35,0 44,9 44,44 9,44 0,35"
+                fill="var(--emblem-bg)"
+                stroke="var(--emblem-border)"
+                stroke-width="1.5"
               />
-              <path d="M21 15 L25 20 L19 22 Z" fill="var(--accent-soft)" />
-              <path d="M43 15 L39 20 L45 22 Z" fill="var(--accent-soft)" />
-              <circle cx="24" cy="36" r="3" fill="#2b1b33" />
-              <circle cx="40" cy="36" r="3" fill="#2b1b33" />
-              <circle cx="25" cy="35" r="1.1" fill="#ffffff" />
-              <circle cx="41" cy="35" r="1.1" fill="#ffffff" />
+              <!-- Geometric Industrial Cat Ears -->
               <path
-                d="M28 42 Q32 46 36 42"
-                stroke="var(--accent)"
-                stroke-width="2.5"
-                stroke-linecap="round"
+                d="M11 20 L13 10 L20 16 L24 16 L31 10 L33 20 L33 28 L27 33 L17 33 L11 28 Z"
                 fill="none"
+                stroke="var(--emblem-fg)"
+                stroke-width="2"
+                stroke-linejoin="miter"
               />
-              <ellipse cx="18.5" cy="41" rx="3.4" ry="1.8" fill="#ffb3d1" />
-              <ellipse cx="45.5" cy="41" rx="3.4" ry="1.8" fill="#ffb3d1" />
+              <rect x="16" y="22" width="3.2" height="3.2" fill="var(--signal-yellow)" />
+              <rect x="24.8" y="22" width="3.2" height="3.2" fill="var(--signal-yellow)" />
+              <path d="M19.5 28.2 L22 30 L24.5 28.2" stroke="var(--emblem-fg)" stroke-width="1.6" fill="none" />
             </svg>
           </div>
-          <div>
+          <div class="brand-copy">
             <div class="brand-title-row">
-              <h1>Neko Agent Studio</h1>
-              <span class="version-pill" id="versionBadge">v1.0.0</span>
+              <h1>NEKO AGENT STUDIO</h1>
+              <span class="proto-tag" id="versionBadge">v1.0.0</span>
             </div>
             <p class="brand-subtitle" data-i18n="subtitle">
-              可视化设定猫娘人格，一键应用到你的 AI Agent
+              工业机能猫娘人格协议控制台 · 桌面端 & CLI 一键部署
             </p>
           </div>
         </div>
 
+        <!-- EMBEDDED ONE-LINE CLI COMMAND BAR -->
+        <div class="hud-cmd-bar">
+          <span class="cmd-prefix">CLI //</span>
+          <code id="generatedCliCmd">npx github:CrimeyMike/Neko-Agent-Studio on -p ragdoll -l zh -y</code>
+          <button type="button" class="hud-mini-btn" id="copyCliBtn" data-i18n="btnCopyCli">
+            COPY
+          </button>
+        </div>
+
         <div class="topbar-actions">
-          <div class="status-summary-pill" id="activeSummaryPill">
-            <span class="pulse-dot"></span>
-            <span id="activeSummaryText">0 active</span>
+          <div class="status-meter" id="activeSummaryPill">
+            <span class="meter-dot"></span>
+            <span id="activeSummaryText">0 ACTIVE</span>
           </div>
+          <button type="button" class="hud-btn" id="langSwitchBtn" title="Switch UI Language">
+            EN
+          </button>
+          <button type="button" class="hud-btn" id="themeSwitchBtn" title="Toggle Carbon / Paper Theme">
+            PAPER
+          </button>
           <a
-            class="icon-btn github-link"
+            class="hud-btn"
             href="https://github.com/CrimeyMike/Neko-Agent-Studio"
             target="_blank"
             rel="noopener noreferrer"
             title="GitHub Repository"
           >
-            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
             </svg>
-            <span>GitHub</span>
+            <span>REPO</span>
           </a>
-          <button
-            type="button"
-            class="icon-btn"
-            id="langSwitchBtn"
-            title="Switch UI Language"
-          >
-            EN
-          </button>
-          <button
-            type="button"
-            class="icon-btn"
-            id="themeSwitchBtn"
-            title="Toggle Light / Dark Theme"
-          >
-            🌙
-          </button>
         </div>
       </header>
 
-      <!-- QUICK FLOW & ONE-LINE CLI RIBBON -->
-      <section class="hero-ribbon" aria-label="Quick Overview">
-        <div class="hero-steps">
-          <span class="hero-step-chip"><strong>01</strong> <span data-i18n="flowStep1">挑选猫娘性格</span></span>
-          <span class="hero-arrow" aria-hidden="true">→</span>
-          <span class="hero-step-chip"><strong>02</strong> <span data-i18n="flowStep2">定制称呼与浓度</span></span>
-          <span class="hero-arrow" aria-hidden="true">→</span>
-          <span class="hero-step-chip"><strong>03</strong> <span data-i18n="flowStep3">一键发布到桌面端 & CLI</span></span>
-        </div>
-        <div class="hero-cli-box">
-          <code id="generatedCliCmd">npx github:CrimeyMike/Neko-Agent-Studio on -p ragdoll -l zh -y</code>
-          <button type="button" class="mini-btn accent-btn" id="copyCliBtn" data-i18n="btnCopyCli">
-            复制命令
-          </button>
-        </div>
-      </section>
-
       <main class="workspace-grid">
-        <!-- LEFT COLUMN: CONFIGURATION & AGENT TARGETS -->
+        <!-- LEFT COLUMN: TACTICAL OPERATOR MATRIX -->
         <div class="left-column">
-          <!-- STEP 1: PERSONALITY PRESETS -->
-          <section class="panel-card">
-            <div class="section-header">
-              <div>
-                <span class="step-badge">01</span>
-                <h2 data-i18n="step1Title">选择猫娘性格</h2>
+          <!-- SEC 01: 5-COLUMN SYMMETRIC OPERATOR ARCHETYPE CARDS -->
+          <section class="tac-panel">
+            <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+            <span class="corner-bracket cb-bl" aria-hidden="true"></span>
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="sec-num">01</span>
+                <div>
+                  <div class="sec-kicker">SEC.01 // ARCHETYPE MATRIX</div>
+                  <h2 data-i18n="step1Title">选择猫娘干员人格</h2>
+                </div>
               </div>
-              <span class="section-hint" data-i18n="step1Hint">点击卡片即时切换语气与主题色</span>
+              <div class="hazard-micro" aria-hidden="true"></div>
             </div>
-            <div class="preset-grid" id="presetGrid"></div>
+            <div class="preset-grid" id="presetGrid" role="radiogroup"></div>
           </section>
 
-          <!-- STEP 2: FINE-TUNE PERSONA -->
-          <section class="panel-card">
-            <div class="section-header">
-              <div>
-                <span class="step-badge">02</span>
-                <h2 data-i18n="step2Title">快捷定制猫娘设定</h2>
+          <!-- SEC 02: CORE PARAMETERS + COLLAPSIBLE ADVANCED DRAWER -->
+          <section class="tac-panel">
+            <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+            <span class="corner-bracket cb-bl" aria-hidden="true"></span>
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="sec-num">02</span>
+                <div>
+                  <div class="sec-kicker">SEC.02 // VOICE & PROTOCOL TUNING</div>
+                  <h2 data-i18n="step2Title">协议参数与语气校准</h2>
+                </div>
               </div>
-              <span class="section-hint" data-i18n="step2Hint">右侧将实时预览对话效果与规则源码</span>
+              <span class="sec-hint" data-i18n="step2Hint">右侧通信终端实时同步预览</span>
             </div>
 
-            <div class="form-grid">
+            <!-- CORE 3-COLUMN COMPACT ROW -->
+            <div class="core-params-grid">
               <div class="field-group">
                 <label class="field-label" data-i18n="promptLangLabel">对话语言</label>
                 <div class="segmented" id="langSegmented" role="radiogroup"></div>
@@ -144,9 +171,7 @@
                 <label class="field-label" data-i18n="levelLabel">猫娘浓度</label>
                 <div class="segmented" id="levelSegmented" role="radiogroup"></div>
               </div>
-            </div>
 
-            <div class="form-grid form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="callMeInput" data-i18n="callMeLabel">
                   对你的专属称呼
@@ -154,219 +179,297 @@
                 <input
                   id="callMeInput"
                   type="text"
-                  class="text-input"
+                  class="tac-input"
                   maxlength="32"
                   placeholder="主人"
                 />
                 <div class="chip-row" id="callMeChips"></div>
               </div>
-
-              <div class="field-group">
-                <label class="field-label" for="nekoNameInput" data-i18n="nekoNameLabel">
-                  猫娘昵称（可选）
-                </label>
-                <input
-                  id="nekoNameInput"
-                  type="text"
-                  class="text-input"
-                  maxlength="24"
-                  placeholder="例如：雪球 / 小橘 / Mochi"
-                />
-                <div class="chip-row" id="nekoNameChips"></div>
-              </div>
             </div>
 
-            <div class="form-grid form-grid-2">
-              <div class="field-group">
-                <label class="field-label" for="catchphraseInput" data-i18n="catchphraseLabel">
-                  自定义口癖 / 语尾（可选）
-                </label>
-                <input
-                  id="catchphraseInput"
-                  type="text"
-                  class="text-input"
-                  maxlength="16"
-                  placeholder="默认：喵~ / nya~"
-                />
-                <div class="chip-row" id="catchphraseChips"></div>
-              </div>
+            <!-- PROGRESSIVE DISCLOSURE: ADVANCED FINE-TUNE DRAWER -->
+            <div class="drawer-box" id="advancedDrawer">
+              <button
+                type="button"
+                class="drawer-toggle"
+                id="advancedDrawerBtn"
+                aria-expanded="false"
+                aria-controls="advancedBody"
+              >
+                <span class="drawer-left">
+                  <span class="drawer-chevron" aria-hidden="true">▸</span>
+                  <span class="drawer-code">ADV //</span>
+                  <span data-i18n="advancedTitle">进阶个性微调（昵称 · 口癖 · 动作开关 · 自定义补充）</span>
+                </span>
+                <span class="drawer-badge" id="advancedBadge">DEFAULT</span>
+              </button>
 
-              <div class="field-group">
-                <label class="field-label" data-i18n="expressionLabel">表达细节开关</label>
-                <div class="toggle-stack">
-                  <label class="switch-row">
-                    <input type="checkbox" id="allowActionsToggle" checked />
-                    <span class="switch-ui"></span>
-                    <span data-i18n="allowActionsText">允许猫耳/尾巴动作描写 *(晃尾巴)*</span>
-                  </label>
-                  <label class="switch-row">
-                    <input type="checkbox" id="allowKaomojiToggle" checked />
-                    <span class="switch-ui"></span>
-                    <span data-i18n="allowKaomojiText">允许可爱颜文字 (=^･ω･^=)</span>
-                  </label>
+              <div class="drawer-body hidden" id="advancedBody">
+                <div class="adv-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="nekoNameInput" data-i18n="nekoNameLabel">
+                      猫娘代号 / 昵称
+                    </label>
+                    <input
+                      id="nekoNameInput"
+                      type="text"
+                      class="tac-input"
+                      maxlength="24"
+                      placeholder="例如：雪球 / 小橘 / Mochi"
+                    />
+                    <div class="chip-row" id="nekoNameChips"></div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="catchphraseInput" data-i18n="catchphraseLabel">
+                      专属口癖 / 语尾
+                    </label>
+                    <input
+                      id="catchphraseInput"
+                      type="text"
+                      class="tac-input"
+                      maxlength="16"
+                      placeholder="默认：喵~ / nya~"
+                    />
+                    <div class="chip-row" id="catchphraseChips"></div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" data-i18n="expressionLabel">表达细节开关</label>
+                    <div class="switch-panel">
+                      <label class="switch-row">
+                        <input type="checkbox" id="allowActionsToggle" checked />
+                        <span class="tac-switch"></span>
+                        <span data-i18n="allowActionsText">动作描写 *(晃尾巴)*</span>
+                      </label>
+                      <label class="switch-row">
+                        <input type="checkbox" id="allowKaomojiToggle" checked />
+                        <span class="tac-switch"></span>
+                        <span data-i18n="allowKaomojiText">颜文字 (=^･ω･^=)</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group notes-group">
+                  <div class="label-row">
+                    <label class="field-label" for="customNotesInput" data-i18n="customNotesLabel">
+                      附加协议指令（可选）
+                    </label>
+                    <span class="mono-counter" id="notesCounter">0 / 400</span>
+                  </div>
+                  <textarea
+                    id="customNotesInput"
+                    class="tac-textarea"
+                    rows="2"
+                    maxlength="400"
+                    placeholder="例如：每次修完 Bug 后提醒我喝口水休息一下；代码解释尽量简洁。"
+                  ></textarea>
+                  <div class="chip-row" id="notesChips"></div>
                 </div>
               </div>
             </div>
-
-            <div class="field-group">
-              <div class="label-row">
-                <label class="field-label" for="customNotesInput" data-i18n="customNotesLabel">
-                  额外补充设定（可选）
-                </label>
-                <span class="char-hint" id="notesCounter">0 / 400</span>
-              </div>
-              <textarea
-                id="customNotesInput"
-                class="textarea-input"
-                rows="2"
-                maxlength="400"
-                placeholder="例如：每次修完 Bug 后提醒我喝口水休息一下；代码解释尽量配简短例子。"
-              ></textarea>
-              <div class="chip-row" id="notesChips"></div>
-            </div>
           </section>
 
-          <!-- STEP 3: TARGET AGENTS & ONE-CLICK APPLY -->
-          <section class="panel-card">
-            <div class="section-header">
-              <div>
-                <span class="step-badge">03</span>
-                <h2 data-i18n="step3Title">选择 AI Agent（桌面端 & CLI）并一键应用</h2>
+          <!-- SEC 03: DEPLOYMENT TARGET NODES (14 DESKTOP & CLI AGENTS) -->
+          <section class="tac-panel">
+            <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+            <span class="corner-bracket cb-bl" aria-hidden="true"></span>
+            <div class="panel-head">
+              <div class="panel-head-left">
+                <span class="sec-num">03</span>
+                <div>
+                  <div class="sec-kicker">SEC.03 // DEPLOYMENT TARGETS · 14 NODES</div>
+                  <h2 data-i18n="step3Title">部署目标节点（桌面端 & CLI）</h2>
+                </div>
               </div>
               <div class="quick-select-bar">
-                <button type="button" class="mini-btn" id="selectDetectedBtn" data-i18n="btnDetected">
-                  勾选已检测
+                <button type="button" class="hud-mini-btn" id="selectDetectedBtn" data-i18n="btnDetected">
+                  已检测
                 </button>
-                <button type="button" class="mini-btn" id="selectDesktopBtn" data-i18n="btnDesktop">
+                <button type="button" class="hud-mini-btn" id="selectDesktopBtn" data-i18n="btnDesktop">
                   桌面端
                 </button>
-                <button type="button" class="mini-btn" id="selectCliBtn" data-i18n="btnCli">
+                <button type="button" class="hud-mini-btn" id="selectCliBtn" data-i18n="btnCli">
                   CLI
                 </button>
-                <button type="button" class="mini-btn" id="selectAllBtn" data-i18n="btnAll">
+                <button type="button" class="hud-mini-btn" id="selectAllBtn" data-i18n="btnAll">
                   全选
                 </button>
-                <button type="button" class="mini-btn" id="clearSelectBtn" data-i18n="btnClear">
+                <button type="button" class="hud-mini-btn" id="clearSelectBtn" data-i18n="btnClear">
                   清空
                 </button>
               </div>
             </div>
 
-            <div class="surface-filter-bar" id="surfaceFilterBar" role="tablist"></div>
-
-            <div class="scope-bar">
-              <div class="field-group scope-group">
-                <label class="field-label" data-i18n="scopeLabel">生效范围</label>
-                <div class="segmented" id="scopeSegmented" role="radiogroup"></div>
+            <div class="nodes-toolbar">
+              <div class="surface-filter-bar" id="surfaceFilterBar" role="tablist"></div>
+              <div class="scope-inline">
+                <span class="inline-label" data-i18n="scopeLabel">作用域</span>
+                <div class="segmented compact-seg" id="scopeSegmented" role="radiogroup"></div>
               </div>
+            </div>
 
-              <div class="field-group cwd-group" id="cwdGroup">
-                <label class="field-label" for="cwdInput" data-i18n="cwdLabel">
-                  目标项目目录 (Project Path)
-                </label>
-                <div class="cwd-input-row">
-                  <input id="cwdInput" type="text" class="text-input mono-input" />
-                  <button type="button" class="mini-btn" id="refreshCwdBtn" data-i18n="btnRefresh">
-                    刷新状态
-                  </button>
-                </div>
-              </div>
+            <div class="cwd-bar" id="cwdGroup">
+              <span class="cwd-tag">WORKSPACE //</span>
+              <input id="cwdInput" type="text" class="tac-input mono-input" />
+              <button type="button" class="hud-mini-btn" id="refreshCwdBtn" data-i18n="btnRefresh">
+                扫描节点
+              </button>
             </div>
 
             <div class="agent-grid" id="agentGrid"></div>
-
-            <div class="action-bar">
-              <label class="dryrun-check">
-                <input type="checkbox" id="dryRunToggle" />
-                <span data-i18n="dryRunText">🧪 仅演练预览 (Dry Run，不改文件)</span>
-              </label>
-
-              <div class="action-buttons">
-                <button type="button" class="btn-secondary" id="uninstallBtn">
-                  <span>🧹</span>
-                  <span data-i18n="btnUninstall">一键还原</span>
-                </button>
-                <button type="button" class="btn-primary" id="applyBtn">
-                  <span>✨</span>
-                  <span id="applyBtnText">一键应用猫娘设定</span>
-                </button>
-              </div>
-            </div>
           </section>
+
+          <!-- FLOATING STICKY TACTICAL DEPLOY DOCK -->
+          <div class="tactical-dock" id="tacticalDock">
+            <div class="dock-left">
+              <label class="dryrun-toggle">
+                <input type="checkbox" id="dryRunToggle" />
+                <span class="tac-check-box"></span>
+                <span data-i18n="dryRunText">DRY RUN · 仅演练不写入磁盘</span>
+              </label>
+            </div>
+            <div class="dock-actions">
+              <button type="button" class="btn-rollback" id="uninstallBtn">
+                <span class="btn-code">REV //</span>
+                <span data-i18n="btnUninstall">无损还原</span>
+              </button>
+              <button type="button" class="btn-deploy" id="applyBtn">
+                <span class="btn-code">EXE //</span>
+                <span id="applyBtnText">一键部署猫娘协议</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- RIGHT COLUMN: LIVE PREVIEW & APPLY RECEIPT -->
+        <!-- RIGHT COLUMN: STICKY TELEMETRY & COMMS INSPECTOR -->
         <aside class="right-column">
           <div class="sticky-stack">
-            <!-- LIVE DIALOGUE SIMULATOR -->
-            <section class="panel-card preview-card">
-              <div class="preview-header">
-                <div class="preview-identity">
-                  <div class="preview-avatar" id="previewAvatar">🐾</div>
-                  <div>
-                    <h3 id="previewTitle">软萌布偶猫娘</h3>
-                    <div class="preview-meta" id="previewMeta">中文 · 标准猫娘 · 称呼：主人</div>
+            <section class="tac-panel inspector-panel">
+              <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+              <span class="corner-bracket cb-br" aria-hidden="true"></span>
+
+              <!-- OPERATOR IDENTITY HEADER -->
+              <div class="inspector-head">
+                <div class="op-avatar-box" id="previewAvatar">🐾</div>
+                <div class="op-info">
+                  <div class="op-code-line">
+                    <span id="previewCode">OP-01 // RAGDOLL</span>
+                    <span class="live-pulse">● LIVE</span>
                   </div>
-                </div>
-                <span class="live-badge" data-i18n="livePreview">实时预览</span>
-              </div>
-
-              <div class="chat-stage">
-                <div class="chat-bubble user-bubble">
-                  <div class="bubble-author" id="bubbleUserLabel">你</div>
-                  <div class="bubble-text" id="previewUserAsk"></div>
-                </div>
-                <div class="chat-bubble neko-bubble">
-                  <div class="bubble-author" id="bubbleNekoLabel">猫娘 Agent</div>
-                  <div class="bubble-text" id="previewNekoReply"></div>
+                  <h3 id="previewTitle">软萌布偶猫娘</h3>
+                  <div class="op-meta" id="previewMeta">中文 · 标准 · 主人</div>
                 </div>
               </div>
 
-              <div class="guardrail-note" data-i18n="guardrailNote">
-                🛡️ 已内置工程护栏：源代码、命令、JSON、路径与报错原文始终保持 100% 专业干净，绝不乱插“喵”。
-              </div>
-            </section>
-
-            <!-- GENERATED PROMPT VIEWER -->
-            <section class="panel-card prompt-card">
-              <div class="prompt-header">
-                <h3 data-i18n="promptCardTitle">📄 生成的 Agent 规则提示词</h3>
-                <button type="button" class="mini-btn accent-btn" id="copyPromptBtn">
-                  📋 <span data-i18n="btnCopy">复制提示词</span>
+              <!-- INSPECTOR TABS: COMMS vs PAYLOAD -->
+              <div class="inspector-tabs" role="tablist">
+                <button
+                  type="button"
+                  class="insp-tab active"
+                  id="tabComms"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span>01 //</span> <span data-i18n="tabCommsLabel">通信模拟</span>
+                </button>
+                <button
+                  type="button"
+                  class="insp-tab"
+                  id="tabPayload"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span>02 //</span> <span data-i18n="tabPayloadLabel">规则源码</span>
                 </button>
               </div>
-              <p class="prompt-tip" data-i18n="promptCardTip">
-                一键应用会自动写入对应 Agent 规则文件；也可以直接复制用于网页版 Gemini / ChatGPT / Claude。
-              </p>
-              <pre class="prompt-code" id="promptCode"></pre>
+
+              <!-- TAB 1: COMMS SIMULATOR -->
+              <div class="insp-pane" id="paneComms">
+                <div class="scenario-bar">
+                  <span class="scenario-channel">CH-01 · SIMULATED LINK</span>
+                  <div class="scenario-switch" role="tablist">
+                    <button type="button" class="scen-btn active" id="scenCodingBtn" data-i18n="scenCoding">
+                      排障开发
+                    </button>
+                    <button type="button" class="scen-btn" id="scenCasualBtn" data-i18n="scenCasual">
+                      日常问候
+                    </button>
+                  </div>
+                </div>
+
+                <div class="comms-stage">
+                  <div class="comms-msg comms-user">
+                    <div class="msg-meta">
+                      <span id="bubbleUserLabel">USER // COMMANDER</span>
+                      <span>TX</span>
+                    </div>
+                    <div class="msg-body" id="previewUserAsk"></div>
+                  </div>
+                  <div class="comms-msg comms-neko">
+                    <div class="msg-meta">
+                      <span id="bubbleNekoLabel">OP // NEKO AGENT</span>
+                      <span>RX</span>
+                    </div>
+                    <div class="msg-body" id="previewNekoReply"></div>
+                  </div>
+                </div>
+
+                <div class="guardrail-strip" data-i18n="guardrailNote">
+                  GUARDRAIL ACTIVE // 代码、命令、JSON、路径与报错原文始终保持 100% 严谨干净，绝不混入猫娘口癖。
+                </div>
+
+                <div class="quick-copy-row">
+                  <span class="payload-stats" id="payloadStats">0 CHARS</span>
+                  <button type="button" class="hud-mini-btn accent-mini" id="copyPromptBtn">
+                    <span data-i18n="btnCopy">复制完整规则提示词</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 2: GENERATED RULE PAYLOAD -->
+              <div class="insp-pane hidden" id="panePayload">
+                <div class="payload-toolbar">
+                  <span class="scenario-channel" data-i18n="promptCardTip">
+                    支持写入本地 Agent，或复制用于网页版 Gemini / Claude / ChatGPT
+                  </span>
+                  <button type="button" class="hud-mini-btn accent-mini" id="copyPromptBtnAlt">
+                    <span data-i18n="btnCopyShort">COPY</span>
+                  </button>
+                </div>
+                <pre class="payload-code" id="promptCode"></pre>
+              </div>
             </section>
 
-            <!-- OPERATION RESULT RECEIPT -->
-            <section class="panel-card receipt-card hidden" id="receiptCard">
-              <div class="prompt-header">
-                <h3 id="receiptTitle">🎉 应用结果</h3>
-                <button type="button" class="mini-btn" id="closeReceiptBtn">✕</button>
+            <!-- STRUCTURED DEPLOY LOG / RECEIPT -->
+            <section class="tac-panel receipt-panel hidden" id="receiptCard">
+              <div class="receipt-head">
+                <div>
+                  <div class="sec-kicker">EXECUTION TELEMETRY</div>
+                  <h3 id="receiptTitle">DEPLOY LOG</h3>
+                </div>
+                <button type="button" class="hud-mini-btn" id="closeReceiptBtn">✕</button>
               </div>
               <div class="receipt-list" id="receiptList"></div>
-              <p class="receipt-next-tip" id="receiptTip"></p>
+              <p class="receipt-tip" id="receiptTip"></p>
             </section>
           </div>
         </aside>
       </main>
 
-      <footer class="app-footer">
-        <span>🐾 Neko Agent Studio · <span data-i18n="footerTag">零依赖本地运行 · 100% 安全无损可还原</span></span>
+      <footer class="hud-footer">
+        <span>NEKO AGENT STUDIO // ENDFIELD NEKO PROTOCOL v2.0 · <span data-i18n="footerTag">零依赖本地运行 · 安全无损可还原</span></span>
         <a
           href="https://github.com/CrimeyMike/Neko-Agent-Studio"
           target="_blank"
           rel="noopener noreferrer"
         >
-          CrimeyMike/Neko-Agent-Studio (MIT)
+          GITHUB // CrimeyMike/Neko-Agent-Studio [MIT]
         </a>
       </footer>
     </div>
 
-    <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script type="module" src="/app.js"></script>
