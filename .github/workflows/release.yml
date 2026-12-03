@@ -9,15 +9,25 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  build-binaries:
+    name: Build standalone (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: win-x64
+          - os: macos-latest
+            label: macos-arm64
+          - os: ubuntu-latest
+            label: linux-x64
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,22 +37,61 @@ jobs:
           npm run check
           npm test
 
-      - name: Build npm package tarball
-        run: npm pack
+      - name: Install build-only SEA tools (esbuild & postject)
+        run: npm install --no-save esbuild postject
 
-      - name: Publish GitHub Release
+      - name: Build standalone double-click executable archive
+        run: node ./scripts/build-release.mjs --mode binary
+
+      - name: Upload platform archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.label }}
+          path: dist/Neko-Agent-Studio-*
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-binaries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build cross-platform portable archive & npm tarball
+        run: |
+          node ./scripts/build-release.mjs --mode portable
+          npm pack
+          mv neko-agent-*.tgz dist/
+
+      - name: Download all platform binaries
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh dist/
+
+      - name: Create GitHub Release with all assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
           NOTES_FILE="docs/RELEASE_NOTES_${TAG}.md"
-          TARBALL=$(ls neko-agent-*.tgz | head -n 1)
           if [ -f "$NOTES_FILE" ]; then
-            gh release create "$TAG" "$TARBALL" \
+            gh release create "$TAG" dist/* \
               --title "Neko Agent Studio ${TAG}" \
               --notes-file "$NOTES_FILE"
           else
-            gh release create "$TAG" "$TARBALL" \
+            gh release create "$TAG" dist/* \
               --title "Neko Agent Studio ${TAG}" \
               --generate-notes
           fi

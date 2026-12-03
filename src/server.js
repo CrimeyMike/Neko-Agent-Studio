@@ -20,8 +20,36 @@ import {
   renderSamplePreview,
 } from './presets.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEB_DIR = path.resolve(__dirname, '../web');
+let seaModulePromise = null;
+
+async function getSeaModule() {
+  if (!seaModulePromise) {
+    seaModulePromise = import('node:sea').catch(() => null);
+  }
+  return seaModulePromise;
+}
+
+export async function isRunningInSea() {
+  const sea = await getSeaModule();
+  return Boolean(sea && typeof sea.isSea === 'function' && sea.isSea());
+}
+
+function resolveWebDir() {
+  try {
+    const dir = path.dirname(fileURLToPath(import.meta.url));
+    return path.resolve(dir, '../web');
+  } catch {
+    return path.resolve(process.cwd(), 'web');
+  }
+}
+
+async function loadWebAsset(filename) {
+  const sea = await getSeaModule();
+  if (sea && typeof sea.isSea === 'function' && sea.isSea()) {
+    return sea.getAsset(`web/${filename}`, 'utf8');
+  }
+  return fs.readFileSync(path.join(resolveWebDir(), filename), 'utf8');
+}
 
 const MAX_BODY_BYTES = 128 * 1024;
 
@@ -146,8 +174,7 @@ export function createStudioServer({
 
       if (req.method === 'GET' && STATIC_ASSETS[pathname]) {
         const asset = STATIC_ASSETS[pathname];
-        const filePath = path.join(WEB_DIR, asset.file);
-        const content = fs.readFileSync(filePath, 'utf8');
+        const content = await loadWebAsset(asset.file);
         res.writeHead(200, {
           'Content-Type': asset.contentType,
           'Cache-Control': 'no-cache',

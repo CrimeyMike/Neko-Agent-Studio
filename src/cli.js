@@ -25,6 +25,7 @@ import {
   sanitizeCallMe,
 } from './presets.js';
 import {
+  isRunningInSea,
   openInBrowser,
   startStudioServer,
 } from './server.js';
@@ -863,8 +864,9 @@ export async function runCli(argv = process.argv.slice(2)) {
       return 0;
     }
 
-    // Default command: open Visual Studio in interactive terminals; print help in non-TTY scripts.
-    if (!isInteractiveTerminal() && !flags.yes) {
+    // Default command: open Visual Studio in interactive terminals or standalone SEA executable.
+    const inSea = await isRunningInSea();
+    if (!isInteractiveTerminal() && !flags.yes && !inSea) {
       printHelp(uiLang);
       return 0;
     }

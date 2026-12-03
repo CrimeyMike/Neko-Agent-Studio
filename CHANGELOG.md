@@ -2,6 +2,17 @@
 
 All notable changes to **Neko Agent Studio** are documented in this file.
 
+## [1.2.0] - 2026-12-03
+
+### Added
+- **Standalone Double-Click Executables (No Node.js Required)**: Built via Node.js Single Executable Applications (SEA) with embedded `web/` UI assets for Windows (`Neko-Agent-Studio.exe`), macOS (`Neko Agent Studio.app` + `.command`), and Linux (`neko-agent-studio`).
+- **One-Click Desktop Shortcut Installers**: Added `Create-Desktop-Shortcut.bat` (Windows) and `install-desktop-shortcut.sh` (Linux) so users can launch Neko Agent Studio directly from their desktop or app menu.
+- **Ultra-Light Cross-Platform Portable Zip (~67 KB)**: Ships ready-to-click `.bat`, `.command`, and `.sh` launchers alongside zero-dependency sources.
+- **Multi-Platform Release Pipeline**: Upgraded `.github/workflows/release.yml` to build Windows, macOS, Linux standalone binaries + Portable zip + npm tarball automatically on every `v*` tag.
+
+### Fixed
+- Cross-platform `npm test` execution on Windows Node 18/20 (`node --test test`).
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

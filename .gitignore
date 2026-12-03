@@ -1,4 +1,6 @@
 node_modules/
+dist/
+.sea-build/
 *.log
 *.tgz
 .DS_Store

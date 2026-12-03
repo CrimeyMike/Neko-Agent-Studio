@@ -1,9 +1,4 @@
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-const pkg = require('../package.json');
-
-export const PACKAGE_VERSION = pkg.version;
+export const PACKAGE_VERSION = '1.2.0';
 
 export const SUPPORTED_LANGUAGES = ['zh', 'en', 'ja'];
 export const SUPPORTED_LEVELS = ['light', 'medium', 'full'];

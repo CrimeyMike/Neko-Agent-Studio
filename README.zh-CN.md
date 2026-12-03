@@ -91,9 +91,17 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 ## 🚀 快速上手
 
-### 1. 打开可视化控制面板（推荐）
+### 方式一 · 下载即双击启动（无需命令行、无需安装 Node.js！）
 
-无需安装，一条命令直接从 GitHub 拉起：
+前往 **[GitHub Releases 最新版本](https://github.com/CrimeyMike/Neko-Agent-Studio/releases/latest)** 直接下载：
+- 🪟 **Windows**：下载 `Neko-Agent-Studio-win-x64.zip` → 解压 → 双击 **`Neko-Agent-Studio.exe`** 即自动打开浏览器控制台！*（双击 **`Create-Desktop-Shortcut.bat`** 可一键生成桌面快捷方式）*
+- 🍎 **macOS**：下载 `Neko-Agent-Studio-macos-arm64.zip` → 解压 → 打开 **`Neko Agent Studio.app`** 或双击 **`Start-Neko-Agent-Studio.command`**
+- 🐧 **Linux**：下载 `Neko-Agent-Studio-linux-x64.tar.gz` → 解压 → 运行 `./neko-agent-studio` *（或运行 `./install-desktop-shortcut.sh` 安装桌面菜单快捷方式）*
+- 🎒 **超轻量便携版（约 67 KB，需 Node.js >= 18）**：下载 `Neko-Agent-Studio-portable.zip`，解压后直接双击对应系统的启动器即可。
+
+### 方式二 · 一行 `npx` 命令直接启动（开发者）
+
+无需安装，一条命令直接从 GitHub 拉起（需 Node.js >= 18）：
 
 ```bash
 npx github:CrimeyMike/Neko-Agent-Studio

@@ -2,5 +2,12 @@
 
 import { runCli } from '../src/cli.js';
 
-const exitCode = await runCli(process.argv.slice(2));
-process.exitCode = exitCode;
+runCli(process.argv.slice(2)).then(
+  (exitCode) => {
+    process.exitCode = exitCode;
+  },
+  (err) => {
+    console.error(err);
+    process.exitCode = 1;
+  },
+);

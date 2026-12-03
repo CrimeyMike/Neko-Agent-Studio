@@ -91,9 +91,17 @@ Launch **Neko Agent Studio** locally (`127.0.0.1`) — redesigned around **Endfi
 
 ## 🚀 Quick Start
 
-### 1. Open the Visual Studio (Recommended)
+### Option A · Download & Double-Click (No Command Line, No Node.js!)
 
-Zero install—run straight from GitHub:
+1. Grab the latest release from **[GitHub Releases](https://github.com/CrimeyMike/Neko-Agent-Studio/releases/latest)**:
+   - 🪟 **Windows**: Download `Neko-Agent-Studio-win-x64.zip` → unzip → double-click **`Neko-Agent-Studio.exe`** *(optional: run `Create-Desktop-Shortcut.bat` to pin a shortcut to your Desktop!)*
+   - 🍎 **macOS**: Download `Neko-Agent-Studio-macos-arm64.zip` → unzip → open **`Neko Agent Studio.app`** or **`Start-Neko-Agent-Studio.command`**
+   - 🐧 **Linux**: Download `Neko-Agent-Studio-linux-x64.tar.gz` → extract → run `./neko-agent-studio` *(optional: `./install-desktop-shortcut.sh`)*
+   - 🎒 **Portable (~67 KB, requires Node.js >= 18)**: Download `Neko-Agent-Studio-portable.zip` and double-click the launcher for your OS.
+
+### Option B · Instant Launch via `npx` (Developers)
+
+Zero install—run straight from GitHub (Node.js >= 18):
 
 ```bash
 npx github:CrimeyMike/Neko-Agent-Studio
