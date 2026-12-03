@@ -70,11 +70,25 @@ const STATIC_ASSETS = {
 };
 
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon points="0,0 50,0 64,14 64,64 14,64 0,50" fill="#111216" stroke="#f5e100" stroke-width="3"/>
-  <path d="M16 30 L19 14 L29 23 L35 23 L45 14 L48 30 L48 42 L39 49 L25 49 L16 42 Z" fill="none" stroke="#f2f2ee" stroke-width="3" stroke-linejoin="miter"/>
-  <rect x="23" y="32" width="5" height="5" fill="#f5e100"/>
-  <rect x="36" y="32" width="5" height="5" fill="#f5e100"/>
-  <path d="M28 42 L32 45 L36 42" stroke="#f2f2ee" stroke-width="2.4" fill="none"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2c2e"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="cat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d2d2d7"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.5"/>
+  <path d="M18 33 C18 27 19.5 19.5 22 17 C24.2 15.2 27.6 19.8 29.2 22.5 C31 22.1 33 22.1 34.8 22.5 C36.4 19.8 39.8 15.2 42 17 C44.5 19.5 46 27 46 33 C46 42.5 39.8 48 32 48 C24.2 48 18 42.5 18 33 Z" fill="url(#cat)"/>
+  <circle cx="26.2" cy="34.5" r="2.3" fill="#1d1d1f"/>
+  <circle cx="37.8" cy="34.5" r="2.3" fill="#1d1d1f"/>
+  <path d="M29.4 39.4 Q32 41.6 34.6 39.4" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
 
 function isAllowedHost(hostHeader) {

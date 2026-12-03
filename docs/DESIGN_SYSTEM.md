@@ -1,45 +1,101 @@
-# Endfield Neko Protocol (ENP v3.0) — Guided Visual Hierarchy & Interaction Spec
+# Neko Agent Studio — Apple Human Interface Design System (v2.0)
 
-> **One Screen, One Focus, Zero Noise — 高级视觉引导 × 终末地工业机能美学**
+> **Design Philosophy**: Clarity, Deference, and Depth — inspired by **Apple Human Interface Guidelines (macOS Sequoia / Tahoe Liquid Glass)** and **Apple.com Editorial Product Storytelling**.
 >
-> 相比于把全部设置项和目标列表一次性铺平的传统管理后台，**ENP v3.0** 将 Neko Agent Studio 重构为 **一屏一焦点、三幕递进、留白充沛的战术引导舞台**，让用户从打开界面的第 0.5 秒起便拥有清晰无疑的视线动线与掌控感。
+> Every surface recedes quietly so the user's catgirl companion, live dialogue, and workspace choices take center stage. Zero decorative clutter, zero technical jargon, zero visual friction.
 
 ---
 
-## 1. 视觉引导四大铁律（Visual Guidance Laws）
+## 1. Graphic Design (平面设计)
 
-1. **单一主焦点法则（Single Focal Point Rule）**
-   - 每一幕全屏**仅允许 1 处核心 CTA 使用高饱和终末地信号黄（`#F5E100`）**；次级操作严格退居低对比中性墨色/线框，杜绝满屏高亮互相打架。
-2. **一屏一件事（One Stage, One Cognitive Task）**
-   - 用顶部三阶叙事进度轨将复杂配置拆分为 3 个无滚动负担的独立心智阶段（同时允许随时点击步骤任意跳转，兼顾新手引导与老手效率）：
-     - **`01 // 择定人格`**：只关注“我要哪位猫娘”——主舞台展示当前干员巨型编号水印、灵魂设定与实机台词，侧边 5 条极简垂直索引。
-     - **`02 // 校准语气`**：只关注“怎么说话”——左栏 3 项核心调节（语言、浓度、称呼）+ 折叠进阶项，右栏实时同步通信终端预览。
-     - **`03 // 一键部署`**：只关注“应用到哪里”——智能分层，首屏仅突出**本机已检测到的 Agent**，未安装的其余工具收入可展开扩展区；选“全局生效”时隐藏无关的项目路径输入，彻底消除无效噪音。
-3. **40% 高级负空间与等高线呼吸（Generous Negative Space）**
-   - 严控每幕信息密度，主舞台宽敞居中（最大宽度 `1160px`），让全画布 SVG 测绘等高线地形、瑞士工程坐标网与巨型水印编号真正“呼吸”出来，形成《终末地》式的美术馆级空间张力。
-4. **戏剧化大小对比（Scale Contrast）**
-   - 主标题与巨型水印编号（`64px–96px` 轻量几何轮廓字）承担第一眼视觉锚点；元信息与坐标刻度退至 `10px–11px` 极细等宽字体；正文保持 `14px` 舒适阅读字阶。
+### 1.1 Squircle & Superellipse Geometry
+- **Outer Studio Surfaces**: `24px–26px` continuous curvature (`border-radius: 26px`)
+- **Grouped Inset Cards & Tiles**: `16px`
+- **Controls, Inputs & Thumbnails**: `12px`
+- **Primary Actions & Navigation Pills**: Full capsule (`999px`)
+- **macOS App Icon (`FAVICON_SVG` & Header Emblem)**: Smooth superellipse squircle (`64×64`, `rx="15"`) with soft studio light gradient and minimalist Bezier cat silhouette.
 
----
+### 1.2 SF-Style Monochrome Iconography
+- Consistent `1.65px` stroke weight, `round` caps and joins, `16px–20px` optical frames.
+- Authentic macOS window traffic-light dots (`#FF5F57`, `#FEBC2E`, `#28C840`) used exclusively on live application preview windows (Messages preview & IDE Wallpaper canvas).
 
-## 2. 色彩与双主题规范（Restrained Chromatics）
+### 1.3 Apple System Persona Finish Palette
+Inspired by iMac & iPhone hardware finishes, each persona carries a calibrated Light/Dark system accent that gently tints the ambient studio backdrop and active swatch — while **Primary Action CTAs always remain unmistakable Apple Blue (`#0071E3` / `#0A84FF`)**:
 
-| 角色 | `ENDFIELD CARBON`（暗夜碳黑 · 默认） | `TALOS PAPER`（工业陶白） | 使用纪律 |
+| Persona | Finish Name | Light Accent | Dark Accent |
 | :--- | :--- | :--- | :--- |
-| 画布基底 `--bg-canvas` | `#0a0b0e` | `#efefe9` | 承托全幅等高线与瑞士栅格 |
-| 主舞台面 `--bg-stage` | `rgba(17, 19, 24, 0.86)` | `rgba(252, 252, 249, 0.90)` | 45° 切角主面板，低噪毛玻璃 |
-| 抬升交互面 `--bg-card` | `#161921` | `#ffffff` | 选中条、通信气泡、节点行 |
-| 凹槽底面 `--bg-well` | `#0f1116` | `#e5e5de` | 分段槽、路径胶囊、折叠区 |
-| 主墨色 `--ink-1` | `#f4f4f0` | `#111216` | 主标题与关键文字 |
-| 次墨色 `--ink-2` | `#9aa1b0` | `#525765` | 说明与引导文 |
-| 弱墨色 `--ink-3` | `#5d6474` | `#868c9b` | 遥测编号、辅助刻度 |
-| 唯一行动黄 `--signal` | `#f5e100` | `#f0da00` | **严格仅限每幕唯一 Primary CTA 与激活进度光标** |
-| 协议性格色 `--op-accent` | 随 `OP-01..05` 切换 | 随 `OP-01..05` 切换 | 仅点缀在干员左侧竖条、水印微光与通信接收框 |
+| `ragdoll` | Rose Pink | `#FF2D55` | `#FF375F` |
+| `calico` | Coral Apricot | `#FF5E3A` | `#FF784E` |
+| `kuudere` | Twilight Indigo | `#5856D6` | `#7D7AFF` |
+| `tabby` | Sunlit Amber | `#FF9500` | `#FF9F0A` |
+| `pro` | Titanium Blue | `#0071E3` | `#2997FF` |
 
 ---
 
-## 3. 动效与过渡语法（Choreographed Transitions）
+## 2. Visual Design & Materials (视觉设计与材质)
 
-- **舞台切换转场**：切入新阶段时以 `240ms cubic-bezier(0.16, 1, 0.3, 1)` 执行极克制的 `opacity: 0 → 1` + `translateY(8px → 0)` 浮现，清晰传递“翻页推进”的秩序感。
-- **干员切换微动效**：切换性格时右侧/主舞台内容轻柔淡入，左侧选中指示条如激光标尺般干脆锁定。
-- **机械按压与无障碍**：所有按钮具备 `translateY(1px)` 键程感与高对比 `:focus-visible` 焦点环，完整支持键盘 `←/→` 或 Tab 浏览以及 `prefers-reduced-motion`。
+### 2.1 Dual Modes — Studio Light (Default) & Obsidian Dark
+| Token | Studio Light (`data-theme="light"`) | Obsidian Dark (`data-theme="dark"`) |
+| :--- | :--- | :--- |
+| Canvas Background | `#F5F5F7` | `#000000` |
+| Elevated Surface | `#FFFFFF` (`rgba(255,255,255,0.82)` glass) | `#1C1C1E` (`rgba(28,28,30,0.78)` glass) |
+| Secondary Inset Well | `#F5F5F7` / `rgba(118,118,128,0.08)` | `#2C2C2E` / `rgba(118,118,128,0.20)` |
+| Primary Ink | `#1D1D1F` | `#F5F5F7` |
+| Secondary Ink | `#6E6E73` | `#A1A1A6` |
+| Tertiary Ink | `#86868B` | `#6E6E73` |
+| Hairline Border | `rgba(0,0,0,0.06)` | `rgba(255,255,255,0.10)` |
+| Primary Action CTA | `#0071E3` (hover `#0077ED`) | `#0A84FF` (hover `#2997FF`) |
+| System Positive Green | `#34C759` | `#30D158` |
+| System Destructive Red | `#FF3B30` | `#FF453A` |
+
+### 2.2 Translucent Vibrancy & Liquid Glass
+- **Sticky Navigation Bar (`56px`)**: Full-bleed frosted vibrancy (`backdrop-filter: saturate(180%) blur(24px)`) with `0.5px` separator hairline.
+- **Custom Studio Wallpaper Harmony**: When a user sets a custom wallpaper on Neko Agent Studio, all elevated cards adapt seamlessly into translucent frosted glass with crisp specular top rims (`inset 0 1px 0 rgba(255,255,255,0.75)`), keeping text contrast above WCAG AA while letting the artwork breathe gently behind.
+
+---
+
+## 3. Typography & Editorial Copywriting (文字布局与内容规范)
+
+### 3.1 Font Stack
+- **Display & UI**: `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif`
+- **Code & Paths**: `"SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace`
+
+### 3.2 Editorial Type Scale
+- **Stage Headline**: `clamp(28px, 3.2vw, 38px)`, weight `700`, line-height `1.12`, tight optical tracking (`-0.028em`). Paired with a calm secondary lead sentence in `#6E6E73` (`16px–17px`).
+- **Card Title**: `19px–21px`, weight `600`, tracking `-0.018em`.
+- **Body & Dialogue**: `15px`, weight `400`, line-height `1.55`.
+- **Control Labels**: `13px`, weight `600`, secondary ink.
+- **Paths & Counters**: `12px`, `font-variant-numeric: tabular-nums`.
+
+### 3.3 Copywriting Principles
+- **Human, Poetic, Direct**: Every headline tells a clear story in one breath (e.g., *"挑一只合拍的猫娘。五种鲜明性格，同样可靠的工程水准。"* / *"Choose your companion. Five distinct personalities. One uncompromising standard of engineering."*).
+- **Zero Technical Jargon in Chrome**: No system codes, no telemetry strings, no ALL-CAPS labels shouting for attention.
+
+---
+
+## 4. Interaction & Spring Motion Design (交互与动效设计)
+
+### 4.1 Apple Physics Curves
+- `--ease-apple`: `cubic-bezier(0.22, 1, 0.36, 1)` — smooth primary deceleration for stage entrances and surface hovers.
+- `--ease-spring`: `cubic-bezier(0.34, 1.38, 0.64, 1)` — subtle tactile rebound for sliding segmented thumbs, toggle switches, and circular checkmarks.
+- `--ease-sheet`: `cubic-bezier(0.32, 0.72, 0, 1)` — native iOS/macOS disclosure and drawer choreography.
+
+### 4.2 Signature Interactive Components
+1. **Sliding Liquid-Glass Segmented Controls**: Both the centered 4-tab top navigation bar and every inline segmented control compute live geometry (`offsetLeft` & `offsetWidth`) to slide a real elevated thumb smoothly across options.
+2. **macOS System Switches & Progress-Filled Range Sliders**: Authentic `#34C759` switches and blue-filled slider tracks (`--range-pct`) with elevated `20px` white circular knobs.
+3. **iMessage Live Dialogue Preview**: Right-aligned Apple Blue user bubbles and left-aligned neutral catgirl reply bubbles with smooth scenario crossfade (`开发排障` / `日常问候`).
+4. **Smooth CSS Grid Disclosures**: Expandable drawers animate seamlessly via `grid-template-rows: 0fr → 1fr` paired with a rotating SF chevron.
+5. **Floating Control-Center HUD Toast**: Centered frosted notification pill gliding down from beneath the top navigation bar.
+6. **Full Keyboard & Motion Accessibility**: Crisp `4px` Apple Blue focus halos (`:focus-visible`), `Alt+1..4` view switching, `Esc` dismiss, and full `@media (prefers-reduced-motion: reduce)` respect.
+
+---
+
+## 5. Layout & Spatial Rhythm (排布与空间秩序)
+
+- **Centered Editorial Grid**: `max-width: 1120px`, `32px` desktop gutters, balanced `20px` card spacing.
+- **Unified 4-View Architecture**:
+  1. **Persona (`选择人格`)**: Asymmetric `1.42fr / 1fr` Apple Store spotlight + finish selector list.
+  2. **Tone (`调校语气`)**: `1.04fr / 0.96fr` macOS Settings tuning panel + live Messages/Source window.
+  3. **Deploy (`部署到客户端`)**: Single calm macOS Settings sheet with configuration recap, scope selector, 2-column detected clients, and progressive disclosure for additional clients.
+  4. **Wallpaper (`自定义背景`)**: `1.12fr / 0.88fr` macOS IDE live code overlay canvas + Photos filmstrip + wallpaper controls & client targets.
+- **Single Focal Action Bar**: Each view concludes with a serene bottom navigation bar carrying exactly one iconic Apple Blue primary pill CTA on the right.

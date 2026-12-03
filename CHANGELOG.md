@@ -2,6 +2,18 @@
 
 All notable changes to **Neko Agent Studio** are documented in this file.
 
+## [2.0.0] - 2026-12-03
+
+### Changed — Complete Apple Human Interface Edition
+- **Graphic & Visual Design ([docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md))**: Rebuilt the entire Studio experience around **Apple Human Interface Guidelines (macOS Sequoia / Liquid Glass)** — Studio Light (`#F5F5F7` canvas, `#FFFFFF` elevated cards, `#0071E3` Apple Blue CTA) & Obsidian Dark (`#000000` OLED canvas, `#1C1C1E` specular cards, `#0A84FF` Dark Blue), unified squircle radii, macOS Squircle app icon & favicon, and 5 bespoke **Apple Focus-Mode pure-vector gradient medallions** replacing platform-dependent emojis.
+- **Native 120Hz ProMotion Fluidity & Zero-Reflow Interactions**:
+  - Replaced `innerHTML` DOM rebuilds with 100% in-place state toggling + animated SVG checkmark stroke drawing (`stroke-dashoffset`).
+  - Built 0ms-overlap directional crossfade stage transitions inside `.stages-viewport` with zero occlusion and instant interruption support.
+  - Added exact 32-point analytical Apple damped-spring `linear(...)` compositor curves (`--ease-apple-spring`) across top Liquid Glass navigation, inline segmented controls, and iOS toggle switches (`#34C759`).
+  - Integrated interruptible **View Transitions API** (`document.startViewTransition`) for synchronized Light ↔ Dark appearance switching, `@property --finish-accent` native gradient color interpolation, locked `minmax(0, ...)` grids, and background preview warm-caching.
+- **Apple Editorial Typography & Copywriting**: Rewrote all Chinese & English Studio copy into Apple's crisp dual-tone single-line editorial rhythm (`Persona · Tone · Deploy · Wallpaper`), paired with an authentic iMessage live preview window and Xcode-style custom wallpaper overlay canvas.
+- **Fresh Apple Studio Showcase Media**: Replaced hero banner and screenshots (`studio-light.png`, `studio-dark.png`, `stage-2-light.png`, `stage-3-light.png`, `wallpaper-studio-light.png`).
+
 ## [1.3.0] - 2026-12-03
 
 ### Added

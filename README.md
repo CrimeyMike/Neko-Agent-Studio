@@ -36,50 +36,50 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 ---
 
-## 📸 Visual Studio Preview (3-Stage Guided Console)
+## 📸 Visual Studio Preview (Apple Human Interface Edition)
 
-Launch **Neko Agent Studio** locally (`127.0.0.1`) — redesigned around **Endfield Neko Protocol (ENP v3.0)** with generous topographic contour whitespace, a single primary focus per screen, and a smooth 3-step deployment flow (`01 Archetype → 02 Calibrate → 03 Deploy`).
+Launch **Neko Agent Studio** locally (`127.0.0.1`) — crafted around **Apple Human Interface Guidelines (macOS Sequoia / Liquid Glass)** with authentic Studio Light (`#F5F5F7`) & Obsidian Dark (`#000000`) modes, bespoke Focus-Mode vector medallions, spring-animated sliding segmented controls, and a calm 4-view navigation bar (`Persona · Tone · Deploy · Wallpaper`).
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
-    <img src="./docs/assets/studio-dark.png" alt="Neko Agent Studio Dashboard" width="96%" />
+    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio Dashboard" width="96%" />
   </picture>
 </div>
 
 <details open>
-<summary>🎬 Walk through all 3 guided stages & dual industrial themes (<strong>⚡ Endfield Carbon</strong> · <strong>📐 Talos Paper</strong>)</summary>
+<summary>🎬 Explore all views & dual appearances (<strong>Apple Studio Light</strong> · <strong>Obsidian Dark</strong>)</summary>
 <br />
 <table>
   <tr>
-    <th align="center">01 · Archetype Spotlight (Endfield Carbon)</th>
-    <th align="center">01 · Archetype Spotlight (Talos Paper)</th>
+    <th align="center">01 · Persona Spotlight (Studio Light)</th>
+    <th align="center">01 · Persona Spotlight (Obsidian Dark)</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-dark.png" alt="Stage 1 Endfield Carbon" /></td>
-    <td><img src="./docs/assets/studio-light.png" alt="Stage 1 Talos Paper" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="Stage 1 Studio Light" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="Stage 1 Obsidian Dark" /></td>
   </tr>
   <tr>
-    <th align="center">02 · Voice Calibration & Live Comms</th>
-    <th align="center">03 · Smart Layered Agent Deployment</th>
+    <th align="center">02 · Tone Calibration & Live iMessage Preview</th>
+    <th align="center">03 · Clean macOS Client Deployment</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/stage-2-dark.png" alt="Stage 2 Voice Calibration" /></td>
-    <td><img src="./docs/assets/stage-3-dark.png" alt="Stage 3 Smart Layered Deploy" /></td>
+    <td><img src="./docs/assets/stage-2-light.png" alt="Stage 2 Tone Calibration" /></td>
+    <td><img src="./docs/assets/stage-3-light.png" alt="Stage 3 Client Deployment" /></td>
   </tr>
 </table>
 </details>
 
-### 🖼️ New in v1.3.0 · Custom Client Wallpaper Studio
+### 🖼️ Custom Client Wallpaper Studio
 
-Upload your favorite anime character or illustration (e.g., Sylphy / 希露菲 or any local `PNG`/`JPG`/`WEBP`/`GIF`), preview it live behind mock IDE code, tune **Opacity**, **Blur**, and **Fit Mode** (`Fullscreen Cover` / `Corner Portrait` / `Centered Contain`), and apply or revert in one click across **Neko Agent Studio**, **Windows Terminal**, **Kitty**, **Ghostty**, and **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro** (safely via `User/settings.json` with automatic backups — zero tampering with signed app files!).
+Upload your favorite anime character or illustration (e.g., Sylphy / 希露菲 or any local `PNG`/`JPG`/`WEBP`/`GIF`), preview it live behind Xcode-style IDE code, tune **Visibility**, **Soft Blur**, and **Layout** (`Fullscreen Cover` / `Corner Portrait` / `Centered Fit`), and sync or restore in one click across **Neko Agent Studio** (with automatic Liquid Glass card vibrancy), **Windows Terminal**, **Kitty**, **Ghostty**, and **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro** (safely via `User/settings.json` with automatic backups — zero tampering with signed app files!).
 
 <div align="center">
-  <img src="./docs/assets/wallpaper-studio-dark.png" alt="Custom Client Wallpaper Studio" width="96%" />
+  <img src="./docs/assets/wallpaper-studio-light.png" alt="Custom Client Wallpaper Studio" width="96%" />
 </div>
 
-> 🎨 Built on the **Endfield Neko Protocol (ENP v3.0)** guided visual hierarchy & tactical industrial design system (topographic SVG contours, 45° chamfered panels, single-focal-CTA grammar). Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
+> 🎨 Built on our **Apple Human Interface Design System (v2.0)** covering graphic geometry, Liquid Glass vibrancy, editorial typography & copywriting, and spring motion physics. Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
 
 ---
 
@@ -87,7 +87,7 @@ Upload your favorite anime character or illustration (e.g., Sylphy / 希露菲 o
 
 | Feature | What You Get |
 | :--- | :--- |
-| 🎨 **Visual Control Studio** | Local web dashboard (`127.0.0.1`) with Endfield Carbon / Talos Paper themes, 3-stage guided flow, live comms simulator, dynamic persona accent colors, and per-agent Apply & Revert. |
+| 🎨 **Apple HIG Visual Studio** | Local web dashboard (`127.0.0.1`) built on Apple Human Interface Guidelines — Studio Light / Obsidian Dark appearances, Liquid Glass vibrancy, spring-animated sliding controls, live iMessage preview, and per-client Apply & Revert. |
 | 🖼️ **Custom Client Wallpapers** | Upload any custom character art (`PNG`/`JPG`/`WEBP`/`GIF`, stored 100% locally), live-preview code overlay with `Cover` / `Corner Portrait` / `Contain` modes, and one-click sync & revert across 10 AI IDEs & terminals. |
 | 🖥️ **Desktop & CLI Unified** | **14 major AI tools** supported across **both Global and Project scopes**—Antigravity, Claude, Codex, Cursor, VS Code Copilot, Windsurf, Trae IDE, Kiro IDE, Zed, Cline, Roo Code, Gemini CLI, OpenCode CLI, and Qwen Code CLI. |
 | 🎀 **5 Handcrafted Personas** | Soft Ragdoll, Tsundere Calico, Cool Black Cat, Energetic Orange Tabby, and Work-Safe Pro Neko—each with tailored traits, mannerisms, and dialogue samples. |

@@ -1,126 +1,153 @@
 const I18N = {
   zh: {
-    navStep1: '择定人格',
-    navStep2: '校准语气',
-    navStep3: '一键部署',
-    navWallpaper: '背景定制',
-    wpTitle: '自定义客户端背景',
-    wpBtnUpload: '+ 上传角色图片',
-    wpDropTitle: '拖拽或点击上传自定义图片（如希露菲等二次元角色）',
-    wpDropSub: '支持 PNG / JPG / WEBP / GIF · 最大 15 MB · 仅保存在本机',
-    wpGalleryLabel: '已上传壁纸库',
-    wpGalleryEmpty: '还没有上传图片，点击上方区域选择你喜欢的角色壁纸喵~',
-    wpFitLabel: '构图与角色定位',
-    wpFitCover: '全屏铺满',
-    wpFitRight: '右下立绘',
-    wpFitContain: '居中适应',
-    wpOpacityLabel: '背景可见度',
-    wpBlurLabel: '背景柔焦模糊',
-    wpTargetsLabel: '应用到以下客户端',
-    wpCopyExt: '复制 IDE 扩展 ID',
-    wpCopiedExt: '已复制 shalldie.background，在 IDE 扩展商店搜索安装即可喵~',
-    wpMoreTargets: (n) => `展开其余 ${n} 款支持的 IDE / 终端`,
-    wpBtnBack: '返回猫娘人格设置',
-    wpBtnRevert: '还原默认背景',
-    wpApplyNoImg: '请先上传并选择图片',
-    wpApplyNoTarget: '请至少选择 1 个客户端',
-    wpApplyReady: (n) => `一键应用到 ${n} 个客户端`,
-    wpApplyDry: (n) => `演练预览（${n} 个客户端）`,
-    wpUploaded: '图片上传成功喵！',
-    wpDeleted: '已移除该壁纸喵~',
-    wpApplied: '自定义背景已一键应用喵！✨',
-    wpReverted: '已无损还原默认背景喵~',
-    wpReceiptAppliedTitle: '背景应用完成',
-    wpReceiptDryTitle: '演练计划（未写入文件）',
-    wpReceiptRevertedTitle: '已还原默认背景',
-    wpReceiptIdeTip:
-      '💡 提示：Neko Studio / Windows Terminal 立即生效；Antigravity / VS Code / Cursor 等 IDE 首次使用需在扩展商店安装 Background (shalldie.background) 扩展并重载一次，之后换图均可直接一键同步喵~',
-    wpReceiptNativeTip: '🐾 背景已生效！切换回对应终端或面板即可看到你的自定义角色壁纸喵~',
-    wpActiveBadge: '已生效',
-    railHint: '点击切换预览',
-    stage1Guide: '选好喜欢的猫娘性格，下一步自定义称呼与萌度',
-    btnNextStep2: '下一步：校准语气',
-    step2Title: '校准语气与专属设定',
+    navStep1: '选择人格',
+    navStep2: '调校语气',
+    navStep3: '部署到客户端',
+    navWallpaper: '自定义背景',
+
+    stage1Eyebrow: '第一步 · 选择人格',
+    stage1TitleLead: '挑一只合拍的猫娘。',
+    stage1TitleSub: '五种鲜明性格，同样可靠的工程水准。',
+    pickerTitle: '五种性格预设',
+    railHint: '点按切换预览',
+    voiceSampleLabel: '实时语气示例',
+    voiceSampleLive: '实时试听',
+    stage1Summary: (name) => `已选「${name}」· 下一步可微调称呼、语言与语气浓度`,
+    btnNextStep2: '继续，调校语气',
+
+    stage2Eyebrow: '第二步 · 调校语气',
+    stage2TitleLead: '每一个细节，恰到好处。',
+    stage2TitleSub: '称呼、浓度与表达方式，右侧实时呈现。',
     promptLangLabel: '对话语言',
     levelLabel: '猫娘浓度',
-    callMeLabel: '希望猫娘怎么称呼你',
-    advancedTitle: '进阶设定（猫娘昵称 · 口癖 · 动作开关 · 补充指令）',
+    callMeLabel: '希望她怎么称呼你',
+    advancedTitle: '更多个性化选项 · 昵称、口癖与补充设定',
     advancedDefault: '默认',
-    advancedCount: (n) => `已定制 ${n} 项`,
+    advancedCount: (n) => `已自定义 ${n} 项`,
     nekoNameLabel: '猫娘昵称（可选）',
-    nekoNamePlaceholder: '例如：雪球 / 小橘 / Mochi',
+    nekoNamePlaceholder: '例如：雪球、小橘或露娜',
     catchphraseLabel: '专属口癖（可选）',
-    catchphrasePlaceholder: '留空使用默认（如 喵~）',
-    allowActionsText: '动作描写 *(晃尾巴)*',
-    allowKaomojiText: '颜文字 (=^･ω･^=)',
+    catchphrasePlaceholder: '留空沿用预设（如 喵~）',
+    allowActionsText: '动作描写',
+    allowActionsSub: '例如 *(轻轻晃着尾巴)*',
+    allowKaomojiText: '颜文字',
+    allowKaomojiSub: '例如 (=^･ω･^=)',
     customNotesLabel: '补充设定（可选）',
-    customNotesPlaceholder: '例如：每次修完 Bug 后提醒我喝口水；解释代码尽量简洁。',
-    tabCommsLabel: '对话预览',
+    customNotesPlaceholder: '例如：每次修完 Bug 后提醒我喝口水；解释代码保持简洁清晰。',
+    tabCommsLabel: '实时对话',
     tabPayloadLabel: '规则源码',
-    scenCoding: '排障开发',
+    scenarioLabel: '对话场景',
+    scenCoding: '开发排障',
     scenCasual: '日常问候',
-    guardrailNote:
-      'GUARDRAIL // 代码、命令、JSON 与报错原文始终保持 100% 专业干净，绝不混入猫娘口癖。',
+    guardrailNote: '工程护栏已开启 · 代码、终端命令、JSON 与报错原文始终保持纯净专业。',
+    payloadStats: (chars, tokens) => `${chars} 字符 · 约 ${tokens} Tokens`,
     btnCopy: '复制完整提示词',
-    copied: '已复制完整猫娘提示词喵~',
-    btnBackStep1: '返回选人格',
-    btnNextStep3: '下一步：选择部署目标',
-    btnCopyCli: '复制等效 CLI 命令',
-    copiedCli: '已复制一键 CLI 命令喵~',
-    btnEditConfig: '调整设定',
+    copied: '已复制完整提示词',
+    btnBackStep1: '返回选择人格',
+    btnNextStep3: '继续，选择客户端',
+
+    stage3Eyebrow: '第三步 · 部署到客户端',
+    stage3TitleLead: '一键同步，处处默契。',
+    stage3TitleSub: '自动识别桌面端与 CLI，安全无损随时可还原。',
+    recapKicker: '当前待同步配置',
+    btnCopyCli: '复制 CLI 命令',
+    copiedCli: '已复制一键 CLI 命令',
+    btnEditConfig: '修改设定',
     scopeLabel: '生效范围',
     scopeGlobal: '全局生效（推荐）',
     scopeProject: '仅当前项目',
-    scopeBoth: '全局 + 项目',
-    cwdLabel: '项目路径',
-    btnRefresh: '扫描',
-    detectedHeading: (n) => `本机已检测到 ${n} 款 Agent`,
-    detectedEmptyHeading: '全部支持的 AI Agent（桌面端 & CLI）',
-    detectedSub: '已为你自动勾选，点击卡片可自由开关',
+    scopeBoth: '全局与项目',
+    cwdLabel: '项目目录',
+    btnRefresh: '重新扫描',
+    rescanned: '已重新扫描本机客户端状态',
+    detectedHeading: (n) => `本机已检测到 ${n} 款客户端`,
+    detectedEmptyHeading: '全部支持的 AI 客户端（桌面端与 CLI）',
+    detectedSub: '已为你自动勾选，点按卡片可自由开启或取消',
     btnDetected: '仅选已检测',
     btnClear: '清空',
-    moreAgentsTitle: (n) => `展开其余 ${n} 款支持的 AI Agent（桌面端 & CLI）`,
+    moreAgentsTitle: (n) => `展开其余 ${n} 款支持的 AI 客户端`,
     btnDesktop: '全选桌面端',
     btnCli: '全选 CLI',
     btnAll: '全部 14 款',
     filterAll: '全部',
     filterDesktop: '桌面端',
     filterCli: 'CLI',
-    btnBackStep2: '返回校准',
-    dryRunText: '仅演练预览 (Dry Run)',
+    surfaceDesktop: '桌面端',
+    surfaceCli: 'CLI',
+    btnBackStep2: '返回调校语气',
+    dryRunText: '仅演练预览',
     btnUninstall: '无损还原',
-    btnApply: (n) => `一键部署到 ${n} 款 Agent`,
-    btnApplyEmpty: '请至少选择 1 款 Agent',
-    btnApplyDry: (n) => `演练部署（${n} 款 Agent）`,
-    activeSummary: (n) => `${String(n).padStart(2, '0')} ACTIVE`,
-    nodeActive: (code) => `已启用 · ${code}`,
+    btnApply: (n) => `部署到 ${n} 款客户端`,
+    btnApplyEmpty: '请至少选择 1 款客户端',
+    btnApplyDry: (n) => `演练预览（${n} 款客户端）`,
+    activeSummary: (n) => `已启用 ${n} 项`,
+    nodeActive: (name) => `已启用 · ${name}`,
     nodeRemove: '还原',
-    bubbleUser: 'USER // TX',
-    bubbleNeko: 'OP // RX',
-    applyDone: '猫娘协议已一键部署完成喵！',
-    applyDryDone: '演练完成（未修改磁盘文件）',
-    uninstallDone: '已无损还原原配置喵~',
-    receiptApplyTitle: '部署完成',
+    applyDone: '已成功同步到所选客户端',
+    applyDryDone: '演练完成，未写入任何文件',
+    uninstallDone: '已无损还原原始配置',
+    receiptApplyTitle: '同步完成',
     receiptDryTitle: '演练计划（未写入磁盘）',
     receiptUninstallTitle: '已无损还原',
-    receiptApplyTip: '🐾 下一步：打开对应的 AI Agent 开启新对话，即可体验设定的猫娘语气喵~',
-    receiptUninstallTip: '已安全剥离猫娘区块，原有规则保持完整无损。',
-    receiptNoChange: '没有发现需要修改或还原的文件。',
-    footerTag: '零依赖本地运行 · 100% 安全无损可还原',
-    themeLabelDark: 'PAPER',
-    themeLabelLight: 'CARBON',
-    step3Sub: (n) => `已选 ${n} 款`,
+    receiptApplyTip: '打开对应的 AI 客户端新建一段对话，即可体验全新语气。',
+    receiptUninstallTip: '已精准移除猫娘规则区块，你原有的所有配置均保持完好。',
+    receiptNoChange: '当前没有需要修改或还原的文件。',
+
+    wpEyebrow: '个性化外观 · 自定义背景',
+    wpTitleLead: '把喜欢的角色，放进工作台。',
+    wpTitleSub: '实时预览代码视野，一键同步至你的客户端。',
+    wpPreviewTitle: '代码叠加实时预览',
+    wpPreviewSub: '点击画布或拖入图片即可上传，100% 保存在本机',
+    wpBtnUpload: '上传图片',
+    wpLiveTag: '实时预览',
+    wpDropTitle: '拖入或点击上传角色图片（如希露菲等二次元立绘）',
+    wpDropSub: '支持 PNG、JPG、WEBP、GIF · 最大 15 MB · 仅存于本地',
+    wpGalleryLabel: '已上传壁纸',
+    wpGalleryCount: (n) => `${n} 张图片`,
+    wpGalleryEmpty: '还没有上传图片，点按上方画布选择喜欢的角色壁纸。',
+    wpFitLabel: '构图与角色定位',
+    wpFitCover: '全屏铺满',
+    wpFitRight: '右下立绘',
+    wpFitContain: '居中适应',
+    wpOpacityLabel: '背景可见度',
+    wpBlurLabel: '柔焦模糊',
+    wpTargetsLabel: '同步到以下客户端',
+    wpCopyExt: '复制 IDE 扩展 ID',
+    wpCopiedExt: '已复制 shalldie.background，在 IDE 扩展商店安装一次即可生效',
+    wpMoreTargets: (n) => `展开其余 ${n} 款支持的 IDE 与终端`,
+    wpBtnBack: '返回人格设置',
+    wpBtnRevert: '还原默认背景',
+    wpApplyNoImg: '请先上传并选择图片',
+    wpApplyNoTarget: '请至少选择 1 个客户端',
+    wpApplyReady: (n) => `应用到 ${n} 个客户端`,
+    wpApplyDry: (n) => `演练预览（${n} 个客户端）`,
+    wpUploaded: '图片已添加到本地壁纸库',
+    wpDeleted: '已从壁纸库移除该图片',
+    wpApplied: '自定义客户端背景已生效',
+    wpReverted: '已无损还原默认背景',
+    wpReceiptAppliedTitle: '背景已应用',
+    wpReceiptDryTitle: '演练计划（未写入磁盘）',
+    wpReceiptRevertedTitle: '已还原默认背景',
+    wpReceiptIdeTip:
+      'Neko Studio 与 Windows Terminal 即刻生效；Antigravity / VS Code / Cursor 首次使用需在扩展商店安装 Background (shalldie.background) 并重载一次，之后换图均可一键同步。',
+    wpReceiptNativeTip: '背景已生效，切回对应终端或面板即可欣赏。',
+    wpActiveBadge: '已生效',
+
+    footerTag: '纯本地零依赖运行，安全写入且随时无损还原',
+    themeToDark: '深色',
+    themeToLight: '浅色',
     actionLabels: {
-      created: 'CREATED',
-      updated: 'UPDATED',
-      unchanged: 'SYNCED',
-      deleted: 'REMOVED',
-      cleaned: 'CLEANED',
+      created: '已创建',
+      updated: '已更新',
+      unchanged: '已同步',
+      deleted: '已移除',
+      cleaned: '已还原',
+      skipped: '已跳过',
     },
     levelMeta: {
       light: { title: '微甜', desc: '专业优先 · 偶尔点缀' },
-      medium: { title: '标准', desc: '自然治愈 · 黄金平衡' },
-      full: { title: '全糖', desc: '萌度拉满 · 灵动互动' },
+      medium: { title: '标准', desc: '自然治愈 · 恰到好处' },
+      full: { title: '全糖', desc: '萌度拉满 · 灵动陪伴' },
     },
     traitPills: {
       ragdoll: ['语气温软治愈', '耐心循循善诱', '零代码污染'],
@@ -130,133 +157,162 @@ const I18N = {
       pro: ['资深工程师效率', '极简轻点缀', '零代码污染'],
     },
     notesPresets: [
-      '每次修完 Bug 后温馨提醒我喝口水休息一下',
-      '回答尽量简短直接，少说废话',
-      '遇到报错先给根因再给修复代码',
+      '每次修完 Bug 后提醒我喝口水休息一下',
+      '回答尽量简短直接，突出重点',
+      '遇到报错先说明根因，再给出修复代码',
     ],
   },
+
   en: {
-    navStep1: 'Archetype',
-    navStep2: 'Calibrate',
+    navStep1: 'Persona',
+    navStep2: 'Tone',
     navStep3: 'Deploy',
     navWallpaper: 'Wallpaper',
-    wpTitle: 'Custom Client Background',
-    wpBtnUpload: '+ Upload Image',
-    wpDropTitle: 'Drop or click to upload your custom wallpaper (anime characters, art, etc.)',
-    wpDropSub: 'PNG / JPG / WEBP / GIF · Up to 15 MB · Stored locally only',
-    wpGalleryLabel: 'Uploaded Wallpapers',
-    wpGalleryEmpty: 'No images uploaded yet — click above to add your favorite character wallpaper, nya~',
-    wpFitLabel: 'Layout & Framing',
-    wpFitCover: 'Cover Full',
-    wpFitRight: 'Corner Character',
-    wpFitContain: 'Center Fit',
-    wpOpacityLabel: 'Visibility (Opacity)',
-    wpBlurLabel: 'Soft Blur',
-    wpTargetsLabel: 'Apply to Clients',
-    wpCopyExt: 'Copy IDE Extension ID',
-    wpCopiedExt: 'Copied "shalldie.background" — install it from your IDE Extensions Marketplace, nya~',
-    wpMoreTargets: (n) => `Show ${n} more supported IDEs & terminals`,
-    wpBtnBack: 'Back to Persona Setup',
-    wpBtnRevert: 'Revert Default',
-    wpApplyNoImg: 'Upload & select an image first',
-    wpApplyNoTarget: 'Select at least 1 client',
-    wpApplyReady: (n) => `Apply to ${n} Client${n === 1 ? '' : 's'}`,
-    wpApplyDry: (n) => `Dry Run (${n} Client${n === 1 ? '' : 's'})`,
-    wpUploaded: 'Wallpaper uploaded, nya!',
-    wpDeleted: 'Wallpaper deleted, nya~',
-    wpApplied: 'Custom background applied, nya! ✨',
-    wpReverted: 'Reverted to default background, nya~',
-    wpReceiptAppliedTitle: 'Background Applied',
-    wpReceiptDryTitle: 'Dry-Run Plan (No Files Written)',
-    wpReceiptRevertedTitle: 'Background Reverted',
-    wpReceiptIdeTip:
-      '💡 Tip: Neko Studio & Windows Terminal update instantly; for Antigravity / VS Code / Cursor, install the "Background" (shalldie.background) extension once and reload — future changes sync in one click!',
-    wpReceiptNativeTip: '🐾 Applied! Switch to your terminal or studio to see your custom background, nya~',
-    wpActiveBadge: 'Active',
-    railHint: 'Click to preview',
-    stage1Guide: 'Pick your favorite catgirl archetype, then tune voice & nickname next',
-    btnNextStep2: 'Next: Calibrate Voice',
-    step2Title: 'Calibrate Voice & Personalization',
-    promptLangLabel: 'LANGUAGE',
-    levelLabel: 'NEKO INTENSITY',
-    callMeLabel: 'HOW SHE ADDRESSES YOU',
-    advancedTitle: 'Advanced (Nickname · Catchphrase · Toggles · Extra Notes)',
+
+    stage1Eyebrow: 'Step 1 · Personality',
+    stage1TitleLead: 'Choose your companion.',
+    stage1TitleSub: 'Five distinct personalities. One engineering standard.',
+    pickerTitle: 'Five Personalities',
+    railHint: 'Select to preview',
+    voiceSampleLabel: 'Live voice sample',
+    voiceSampleLive: 'Live',
+    stage1Summary: (name) => `${name} selected — fine-tune language, address, and intensity next`,
+    btnNextStep2: 'Continue to Tone',
+
+    stage2Eyebrow: 'Step 2 · Tone & Voice',
+    stage2TitleLead: 'Fine-tuned to your style.',
+    stage2TitleSub: 'Shape every detail, previewed live.',
+    promptLangLabel: 'Conversation Language',
+    levelLabel: 'Persona Intensity',
+    callMeLabel: 'How she addresses you',
+    advancedTitle: 'More Personalization · Nickname, Catchphrase & Notes',
     advancedDefault: 'Default',
     advancedCount: (n) => `${n} Custom`,
-    nekoNameLabel: 'Catgirl Nickname (Optional)',
-    nekoNamePlaceholder: 'e.g. Mochi / Luna / Yuki',
+    nekoNameLabel: 'Nickname (Optional)',
+    nekoNamePlaceholder: 'e.g. Mochi, Luna, or Yuki',
     catchphraseLabel: 'Catchphrase (Optional)',
-    catchphrasePlaceholder: 'Preset default (e.g. nya~)',
-    allowActionsText: 'Action cues *(swishes tail)*',
-    allowKaomojiText: 'Kaomoji (=^･ω･^=)',
-    customNotesLabel: 'Extra Notes (Optional)',
-    customNotesPlaceholder: 'e.g. Remind me to hydrate after fixing bugs; keep answers concise.',
+    catchphrasePlaceholder: 'Leave blank for default (e.g. nya~)',
+    allowActionsText: 'Action cues',
+    allowActionsSub: 'e.g. *(swishes fluffy tail)*',
+    allowKaomojiText: 'Kaomoji',
+    allowKaomojiSub: 'e.g. (=^･ω･^=)',
+    customNotesLabel: 'Additional Guidance (Optional)',
+    customNotesPlaceholder: 'e.g. Remind me to hydrate after fixing bugs; keep answers crisp.',
     tabCommsLabel: 'Live Chat',
     tabPayloadLabel: 'Rule Source',
-    scenCoding: 'Debug',
+    scenarioLabel: 'Scenario',
+    scenCoding: 'Debugging',
     scenCasual: 'Greeting',
     guardrailNote:
-      'GUARDRAIL // Source code, commands, JSON, and error logs stay 100% clean & unpolluted.',
+      'Engineering Guardrails active — code, commands, JSON, and error logs stay 100% clean.',
+    payloadStats: (chars, tokens) => `${chars} chars · ~${tokens} tokens`,
     btnCopy: 'Copy Full Prompt',
-    copied: 'Persona prompt copied, nya~',
-    btnBackStep1: 'Back to Archetype',
-    btnNextStep3: 'Next: Choose Deploy Targets',
+    copied: 'Persona prompt copied',
+    btnBackStep1: 'Back to Persona',
+    btnNextStep3: 'Continue to Deploy',
+
+    stage3Eyebrow: 'Step 3 · Deploy',
+    stage3TitleLead: 'Ready everywhere you build.',
+    stage3TitleSub: 'Lossless, safe, and instantly reversible.',
+    recapKicker: 'Ready to sync',
     btnCopyCli: 'Copy CLI Command',
-    copiedCli: 'One-line CLI command copied, nya~',
-    btnEditConfig: 'Edit Persona',
-    scopeLabel: 'INSTALL SCOPE',
+    copiedCli: 'One-line CLI command copied',
+    btnEditConfig: 'Edit Settings',
+    scopeLabel: 'Install Scope',
     scopeGlobal: 'Global (Recommended)',
     scopeProject: 'Current Project',
-    scopeBoth: 'Global + Project',
-    cwdLabel: 'PROJECT PATH',
+    scopeBoth: 'Global & Project',
+    cwdLabel: 'Project Folder',
     btnRefresh: 'Rescan',
-    detectedHeading: (n) => `${n} Agents Detected on This Machine`,
-    detectedEmptyHeading: 'All Supported AI Agents (Desktop & CLI)',
+    rescanned: 'Rescanned installed clients',
+    detectedHeading: (n) => `${n} Clients Detected on This Machine`,
+    detectedEmptyHeading: 'All Supported AI Clients (Desktop & CLI)',
     detectedSub: 'Pre-selected automatically — click any card to toggle',
     btnDetected: 'Detected Only',
     btnClear: 'Clear',
-    moreAgentsTitle: (n) => `Show ${n} more supported AI Agents (Desktop & CLI)`,
+    moreAgentsTitle: (n) => `Show ${n} more supported AI clients`,
     btnDesktop: 'All Desktop',
     btnCli: 'All CLI',
     btnAll: 'All 14',
     filterAll: 'All',
     filterDesktop: 'Desktop',
     filterCli: 'CLI',
-    btnBackStep2: 'Back to Voice',
-    dryRunText: 'Dry Run (preview only)',
+    surfaceDesktop: 'Desktop',
+    surfaceCli: 'CLI',
+    btnBackStep2: 'Back to Tone',
+    dryRunText: 'Dry Run preview',
     btnUninstall: 'Revert All',
-    btnApply: (n) => `Deploy to ${n} Agent${n === 1 ? '' : 's'}`,
-    btnApplyEmpty: 'Select at least 1 Agent',
-    btnApplyDry: (n) => `Dry Run (${n} Agent${n === 1 ? '' : 's'})`,
-    activeSummary: (n) => `${String(n).padStart(2, '0')} ACTIVE`,
-    nodeActive: (code) => `Active · ${code}`,
+    btnApply: (n) => `Deploy to ${n} Client${n === 1 ? '' : 's'}`,
+    btnApplyEmpty: 'Select at least 1 client',
+    btnApplyDry: (n) => `Dry Run (${n} Client${n === 1 ? '' : 's'})`,
+    activeSummary: (n) => `${n} Active`,
+    nodeActive: (name) => `Active · ${name}`,
     nodeRemove: 'Revert',
-    bubbleUser: 'USER // TX',
-    bubbleNeko: 'OP // RX',
-    applyDone: 'Neko protocol deployed, nya!',
-    applyDryDone: 'Dry run complete (no disk writes)',
-    uninstallDone: 'Cleanly reverted original configs, nya~',
-    receiptApplyTitle: 'Deployment Complete',
-    receiptDryTitle: 'Dry-Run Simulation (No Disk Writes)',
-    receiptUninstallTitle: 'Reverted Cleanly',
-    receiptApplyTip: '🐾 Next: Start a new chat in your AI Agent to meet your catgirl!',
+    applyDone: 'Synced to selected clients',
+    applyDryDone: 'Dry run complete — no files modified',
+    uninstallDone: 'Original configurations restored',
+    receiptApplyTitle: 'Sync Complete',
+    receiptDryTitle: 'Dry-Run Plan (No Files Written)',
+    receiptUninstallTitle: 'Restored Cleanly',
+    receiptApplyTip: 'Start a new chat in your AI client to meet your companion.',
     receiptUninstallTip: 'Managed blocks removed while keeping all your existing rules intact.',
     receiptNoChange: 'No target files needed modification.',
-    footerTag: 'Zero-dependency local studio · 100% lossless & reversible',
-    themeLabelDark: 'PAPER',
-    themeLabelLight: 'CARBON',
-    step3Sub: (n) => `${n} selected`,
+
+    wpEyebrow: 'Appearance · Client Wallpaper',
+    wpTitleLead: 'Make your workspace yours.',
+    wpTitleSub: 'Preview live over code. Sync in one click.',
+    wpPreviewTitle: 'Live Code Overlay Preview',
+    wpPreviewSub: 'Click canvas or drop an image to upload — stored 100% locally',
+    wpBtnUpload: 'Upload Image',
+    wpLiveTag: 'Live Preview',
+    wpDropTitle: 'Drop or click to upload custom artwork (anime characters, portraits, etc.)',
+    wpDropSub: 'PNG, JPG, WEBP, GIF · Up to 15 MB · Stored locally only',
+    wpGalleryLabel: 'Uploaded Wallpapers',
+    wpGalleryCount: (n) => `${n} Image${n === 1 ? '' : 's'}`,
+    wpGalleryEmpty: 'No images uploaded yet — click above to add your favorite artwork.',
+    wpFitLabel: 'Layout & Framing',
+    wpFitCover: 'Fullscreen Cover',
+    wpFitRight: 'Corner Portrait',
+    wpFitContain: 'Centered Fit',
+    wpOpacityLabel: 'Visibility',
+    wpBlurLabel: 'Soft Blur',
+    wpTargetsLabel: 'Sync to Clients',
+    wpCopyExt: 'Copy IDE Extension ID',
+    wpCopiedExt: 'Copied "shalldie.background" — install once in your IDE marketplace',
+    wpMoreTargets: (n) => `Show ${n} more supported IDEs & terminals`,
+    wpBtnBack: 'Back to Persona',
+    wpBtnRevert: 'Restore Default',
+    wpApplyNoImg: 'Upload & select an image first',
+    wpApplyNoTarget: 'Select at least 1 client',
+    wpApplyReady: (n) => `Apply to ${n} Client${n === 1 ? '' : 's'}`,
+    wpApplyDry: (n) => `Dry Run (${n} Client${n === 1 ? '' : 's'})`,
+    wpUploaded: 'Image added to local wallpaper library',
+    wpDeleted: 'Image removed from library',
+    wpApplied: 'Custom client background applied',
+    wpReverted: 'Default background restored',
+    wpReceiptAppliedTitle: 'Background Applied',
+    wpReceiptDryTitle: 'Dry-Run Plan (No Files Written)',
+    wpReceiptRevertedTitle: 'Default Background Restored',
+    wpReceiptIdeTip:
+      'Neko Studio & Windows Terminal update immediately. For Antigravity, VS Code, or Cursor, install "Background" (shalldie.background) once and reload — future changes sync in one click.',
+    wpReceiptNativeTip: 'Applied! Switch back to your studio or terminal to enjoy it.',
+    wpActiveBadge: 'Active',
+
+    footerTag: 'Zero-dependency local studio · Safe, lossless & reversible',
+    themeToDark: 'Dark',
+    themeToLight: 'Light',
     actionLabels: {
-      created: 'CREATED',
-      updated: 'UPDATED',
-      unchanged: 'SYNCED',
-      deleted: 'REMOVED',
-      cleaned: 'CLEANED',
+      created: 'Created',
+      updated: 'Updated',
+      unchanged: 'Synced',
+      deleted: 'Removed',
+      cleaned: 'Restored',
+      skipped: 'Skipped',
     },
     levelMeta: {
       light: { title: 'Light', desc: 'Work-first · subtle charm' },
       medium: { title: 'Medium', desc: 'Balanced & natural' },
-      full: { title: 'Full', desc: 'Max neko energy' },
+      full: { title: 'Full', desc: 'Expressive & lively' },
     },
     traitPills: {
       ragdoll: ['Warm & comforting', 'Patient guidance', 'Zero code pollution'],
@@ -267,25 +323,17 @@ const I18N = {
     },
     notesPresets: [
       'Remind me to drink water after fixing bugs',
-      'Keep explanations concise and bullet-pointed',
+      'Keep explanations concise and well-structured',
       'Always summarize root cause before showing the fix',
     ],
   },
 };
 
-const PRESET_CODES = {
-  ragdoll: 'OP-01',
-  calico: 'OP-02',
-  kuudere: 'OP-03',
-  tabby: 'OP-04',
-  pro: 'OP-05',
-};
-
 const QUICK_CHIPS = {
   callMe: {
-    zh: ['主人', '博士', '管理员', '前辈', '老师'],
-    en: ['Master', 'Doctor', 'Endmin', 'Senpai', 'Captain'],
-    ja: ['ご主人様', 'ドクター', '管理人', '先輩'],
+    zh: ['主人', '前辈', '老师', '伙伴', '博士'],
+    en: ['Master', 'Senpai', 'Captain', 'Partner', 'Doctor'],
+    ja: ['ご主人様', '先輩', '先生', 'ドクター'],
   },
   nekoName: {
     zh: ['雪球', '小橘', '露娜', '奶糖'],
@@ -299,11 +347,31 @@ const QUICK_CHIPS = {
   },
 };
 
+const ICON_MOON = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 12.1A6.8 6.8 0 0 1 7.9 3.8a7.1 7.1 0 1 0 8.3 8.3z"/></svg>`;
+const ICON_SUN = `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3"/></svg>`;
+const CHECK_SVG = `<svg viewBox="0 0 20 20" aria-hidden="true"><path class="check-path" d="M4.8 10.4l3.4 3.4 7-7" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function getPersonaSvg(id, size = 20) {
+  const icons = {
+    ragdoll: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><circle cx="7.2" cy="9.2" r="2.1"/><circle cx="11.2" cy="6.6" r="2.1"/><circle cx="15.4" cy="7.4" r="2.0"/><circle cx="18.2" cy="10.8" r="1.9"/><path d="M12.2 11.4c-3.1 0-5.7 2.4-5.7 5 0 1.8 1.3 2.9 3 2.9 1.1 0 1.8-.4 2.7-.4s1.6.4 2.7.4c1.7 0 3-1.1 3-2.9 0-2.6-2.6-5-5.7-5z"/></svg>`,
+    calico: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="M12 3.2l1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9-4.9-1.8 4.9-1.8L12 3.2z"/><path d="M18.2 14.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" opacity="0.88"/></svg>`,
+    kuudere: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true"><path d="M19.2 14.6A7.6 7.6 0 0 1 9.4 4.8a8.2 8.2 0 1 0 9.8 9.8z"/><path d="M16.8 5.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" opacity="0.9"/></svg>`,
+    tabby: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>`,
+    pro: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.2 6.5l-2.4 11"/></svg>`,
+  };
+  return icons[id] || icons.ragdoll;
+}
+
+const VIEW_IDS = ['stage1', 'stage2', 'stage3', 'stageWallpaper'];
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 const state = {
   step: 1,
   view: 'persona', // 'persona' | 'wallpaper'
+  activeViewId: 'stage1',
   uiLang: 'zh',
-  theme: 'dark',
+  theme: 'light',
   surfaceFilter: 'all',
   inspectorTab: 'comms',
   commsScenario: 'coding',
@@ -340,6 +408,9 @@ const state = {
 };
 
 let previewTimer = null;
+let viewTransitionToken = 0;
+const previewCache = new Map();
+const activeElementAnims = new WeakMap();
 
 function t(key) {
   return I18N[state.uiLang][key];
@@ -360,74 +431,341 @@ function formatDialogueHtml(raw) {
   return html;
 }
 
+/* ── APPLE CORE ANIMATION ENGINE (INTERRUPTIBLE WAAPI + REAL DAMPED SPRINGS) ─ */
+function runFluidAnim(el, keyframes, options) {
+  if (!el || typeof el.animate !== 'function' || prefersReducedMotion()) return null;
+  const prev = activeElementAnims.get(el);
+  if (prev) {
+    try {
+      prev.cancel();
+    } catch {
+      // ignore
+    }
+  }
+  const anim = el.animate(keyframes, { fill: 'none', ...options });
+  activeElementAnims.set(el, anim);
+  anim.onfinish = () => {
+    if (activeElementAnims.get(el) === anim) activeElementAnims.delete(el);
+  };
+  return anim;
+}
+
+function springMoveThumb(thumb, targetX, targetW, { immediate = false } = {}) {
+  if (!thumb || targetW <= 0) return;
+  const alreadyMounted = thumb.dataset.mounted === '1';
+
+  if (immediate || !alreadyMounted || prefersReducedMotion()) {
+    thumb.classList.add('no-transition');
+    thumb.style.width = `${targetW}px`;
+    thumb.style.transform = `translate3d(${targetX}px, 0, 0)`;
+    thumb.classList.add('ready');
+    thumb.dataset.mounted = '1';
+    // Flush layout once so subsequent changes smoothly transition from this exact position
+    void thumb.offsetWidth;
+    thumb.classList.remove('no-transition');
+    return;
+  }
+
+  thumb.classList.remove('no-transition');
+  thumb.classList.add('ready');
+  thumb.style.width = `${targetW}px`;
+  thumb.style.transform = `translate3d(${targetX}px, 0, 0)`;
+}
+
+function positionNavPillThumb({ immediate = false } = {}) {
+  const bar = document.getElementById('mainNavPill');
+  const thumb = document.getElementById('navPillThumb');
+  if (!bar || !thumb) return;
+  const activeTab = bar.querySelector('.nav-tab.active');
+  if (!activeTab) return;
+  const w = activeTab.offsetWidth;
+  if (w <= 0) return;
+  springMoveThumb(thumb, activeTab.offsetLeft, w, { immediate });
+}
+
+function syncSegmentedThumb(container, { immediate = false } = {}) {
+  if (!container) return;
+  let thumb = container.querySelector('.seg-thumb');
+  if (!thumb) {
+    thumb = document.createElement('span');
+    thumb.className = 'seg-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    container.prepend(thumb);
+  }
+  const activeBtn = container.querySelector('.seg-btn.active');
+  if (!activeBtn) return;
+  const w = activeBtn.offsetWidth;
+  if (w <= 0) return;
+  springMoveThumb(thumb, activeBtn.offsetLeft, w, { immediate });
+}
+
+function syncAllVisibleThumbs({ immediate = false } = {}) {
+  requestAnimationFrame(() => {
+    positionNavPillThumb({ immediate });
+    for (const seg of document.querySelectorAll('.apple-segmented')) {
+      syncSegmentedThumb(seg, { immediate });
+    }
+  });
+}
+
+function syncRangeTrack(input) {
+  if (!input) return;
+  const min = Number(input.min || 0);
+  const max = Number(input.max || 100);
+  const val = Number(input.value || 0);
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  input.style.setProperty('--range-pct', `${pct}%`);
+}
+
 function showToast(message, isError = false) {
   const container = document.getElementById('toastContainer');
   const el = document.createElement('div');
   el.className = `toast${isError ? ' error' : ''}`;
-  el.textContent = message;
+  el.innerHTML = `<span class="toast-dot" aria-hidden="true"></span><span>${escapeHtml(message)}</span>`;
   container.appendChild(el);
+
+  runFluidAnim(
+    el,
+    [
+      { opacity: 0, transform: 'translate3d(0, -12px, 0) scale(0.94)' },
+      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+    ],
+    { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  );
+
   setTimeout(() => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(6px)';
-    el.style.transition = 'all 180ms ease';
-    setTimeout(() => el.remove(), 200);
-  }, 2600);
+    const out = runFluidAnim(
+      el,
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+        { opacity: 0, transform: 'translate3d(0, -10px, 0) scale(0.96)' },
+      ],
+      { duration: 240, easing: 'cubic-bezier(0.32, 0, 0.67, 0)', fill: 'forwards' },
+    );
+    if (out) out.onfinish = () => el.remove();
+    else el.remove();
+  }, 2500);
 }
 
+function revealPanelSmoothly(el) {
+  if (!el) return;
+  const wasHidden = el.classList.contains('hidden');
+  el.classList.remove('hidden');
+  if (wasHidden) {
+    runFluidAnim(
+      el,
+      [
+        { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(0.992)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+      ],
+      { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+  }
+}
+
+function hidePanelSmoothly(el) {
+  if (!el || el.classList.contains('hidden')) return;
+  const anim = runFluidAnim(
+    el,
+    [
+      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+      { opacity: 0, transform: 'translate3d(0, -4px, 0) scale(0.99)' },
+    ],
+    { duration: 200, easing: 'cubic-bezier(0.32, 0, 0.67, 0)', fill: 'forwards' },
+  );
+  if (anim) {
+    anim.onfinish = () => {
+      el.classList.add('hidden');
+      try {
+        anim.cancel();
+      } catch {
+        // ignore
+      }
+    };
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+/* ── PERSONA FINISH ACCENT COLOR ─────────────────────────────────────────── */
 function getPresetObj(id = state.form.preset) {
   return state.serverData?.presets?.find((p) => p.id === id);
 }
 
+function getPresetLabel(id = state.form.preset) {
+  const preset = getPresetObj(id);
+  const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
+  return preset ? preset.name[labelLang] || preset.name.en : id;
+}
+
 function getPresetAccent(preset) {
-  if (!preset) return '#ff5c97';
+  if (!preset) return state.theme === 'dark' ? '#ff375f' : '#ff2d55';
   return state.theme === 'dark' ? preset.accentDark || preset.accent : preset.accent;
 }
 
 function applyAccentColor() {
   const preset = getPresetObj();
   const accent = getPresetAccent(preset);
-  document.documentElement.style.setProperty('--op-accent', accent);
+  document.documentElement.style.setProperty('--finish-accent', accent);
   document.documentElement.style.setProperty(
-    '--op-soft',
-    `color-mix(in srgb, ${accent} 13%, transparent)`,
+    '--finish-soft',
+    `color-mix(in srgb, ${accent} ${state.theme === 'dark' ? '18%' : '11%'}, transparent)`,
   );
   document.documentElement.style.setProperty(
-    '--op-border',
-    `color-mix(in srgb, ${accent} 44%, transparent)`,
+    '--finish-border',
+    `color-mix(in srgb, ${accent} ${state.theme === 'dark' ? '38%' : '28%'}, transparent)`,
   );
+}
+
+/* ── DIRECTIONAL 0MS-OVERLAP CROSSFADE STAGE TRANSITIONS ─────────────────── */
+function cleanupAllExitingViews(exceptId = null) {
+  for (const id of VIEW_IDS) {
+    if (id === exceptId) continue;
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const anim = activeElementAnims.get(el);
+    if (anim) {
+      try {
+        anim.cancel();
+      } catch {
+        // ignore
+      }
+      activeElementAnims.delete(el);
+    }
+    el.classList.remove('is-exiting');
+    el.classList.add('hidden');
+  }
+}
+
+function transitionToView(targetViewId, onBeforeShow) {
+  const token = ++viewTransitionToken;
+  const prevViewId = state.activeViewId;
+  const prevIdx = VIEW_IDS.indexOf(prevViewId);
+  const nextIdx = VIEW_IDS.indexOf(targetViewId);
+  const dir = nextIdx >= prevIdx ? 1 : -1;
+
+  // Update top navigation active tab immediately so spring pill launches at 0ms!
+  document.getElementById('navWallpaperBtn').classList.toggle('active', targetViewId === 'stageWallpaper');
+  for (const s of [1, 2, 3]) {
+    document.getElementById(`navStep${s}`).classList.toggle('active', targetViewId === `stage${s}`);
+  }
+  positionNavPillThumb();
+
+  if (prevViewId === targetViewId) {
+    if (onBeforeShow) onBeforeShow();
+    return;
+  }
+
+  state.activeViewId = targetViewId;
+  const prevEl = document.getElementById(prevViewId);
+  const nextEl = document.getElementById(targetViewId);
+
+  // Clean up any older views that were mid-exit from rapid clicking
+  for (const id of VIEW_IDS) {
+    if (id !== prevViewId && id !== targetViewId) {
+      const other = document.getElementById(id);
+      if (other) {
+        const a = activeElementAnims.get(other);
+        if (a) {
+          try {
+            a.cancel();
+          } catch {
+            // ignore
+          }
+          activeElementAnims.delete(other);
+        }
+        other.classList.remove('is-exiting');
+        other.classList.add('hidden');
+      }
+    }
+  }
+
+  // Show incoming view at 0ms — true Apple continuous crossfade with zero blank gap!
+  nextEl.classList.remove('is-exiting', 'hidden');
+  if (onBeforeShow) onBeforeShow();
+
+  // Snap internal segmented thumbs immediately BEFORE gliding in so they never fly from 0px
+  for (const seg of nextEl.querySelectorAll('.apple-segmented')) {
+    syncSegmentedThumb(seg, { immediate: true });
+  }
+
+  if (prefersReducedMotion()) {
+    cleanupAllExitingViews(targetViewId);
+    return;
+  }
+
+  // Simultaneous outgoing dissolve (positioned absolute beneath incoming view so it never occludes clicks)
+  if (prevEl && !prevEl.classList.contains('hidden')) {
+    prevEl.classList.add('is-exiting');
+    const finishExit = () => {
+      if (state.activeViewId === prevViewId) return;
+      prevEl.classList.remove('is-exiting');
+      prevEl.classList.add('hidden');
+    };
+    const exitAnim = runFluidAnim(
+      prevEl,
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+        { opacity: 0, transform: `translate3d(${-20 * dir}px, 0, 0) scale(0.99)` },
+      ],
+      { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+    );
+    if (exitAnim) {
+      let cleaned = false;
+      const done = () => {
+        if (cleaned) return;
+        cleaned = true;
+        finishExit();
+        try {
+          exitAnim.cancel();
+        } catch {
+          // ignore
+        }
+      };
+      exitAnim.onfinish = done;
+      setTimeout(done, 260);
+    } else {
+      finishExit();
+    }
+  }
+
+  // Simultaneous incoming spring-out glide (instant takeoff, silky zero-cliff settle)
+  runFluidAnim(
+    nextEl,
+    [
+      { opacity: 0, transform: `translate3d(${24 * dir}px, 0, 0) scale(0.992)` },
+      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+    ],
+    { duration: 460, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  );
+
+  if (token === viewTransitionToken && window.scrollY > 8) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function goToStep(nextStep) {
   state.view = 'persona';
   state.step = Math.max(1, Math.min(3, nextStep));
-  document.getElementById('stageWallpaper').classList.add('hidden');
-  document.getElementById('navWallpaperBtn').classList.remove('active');
-  for (const s of [1, 2, 3]) {
-    document.getElementById(`stage${s}`).classList.toggle('hidden', state.step !== s);
-    const nav = document.getElementById(`navStep${s}`);
-    nav.classList.toggle('active', state.step === s);
-    nav.classList.toggle('done', s < state.step);
-  }
-  updateStepperSummaries();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  transitionToView(`stage${state.step}`, () => {
+    updateSummaries();
+  });
 }
 
 async function openWallpaperView() {
   state.view = 'wallpaper';
-  for (const s of [1, 2, 3]) {
-    document.getElementById(`stage${s}`).classList.add('hidden');
-    const nav = document.getElementById(`navStep${s}`);
-    nav.classList.remove('active');
-  }
-  document.getElementById('stageWallpaper').classList.remove('hidden');
-  document.getElementById('navWallpaperBtn').classList.add('active');
+  transitionToView('stageWallpaper', () => {
+    if (state.wallpaperData) {
+      renderWallpaperView();
+    }
+  });
 
   if (!state.wallpaperData) {
     await loadWallpaperState();
-  } else {
-    renderWallpaperView();
+    for (const seg of document.getElementById('stageWallpaper').querySelectorAll('.apple-segmented')) {
+      syncSegmentedThumb(seg, { immediate: true });
+    }
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function applyStudioWallpaperLayer(studioConfig) {
@@ -438,6 +776,7 @@ function applyStudioWallpaperLayer(studioConfig) {
   if (!studioConfig || !studioConfig.url) {
     layer.classList.add('hidden');
     layer.style.backgroundImage = '';
+    document.body.classList.remove('has-studio-wallpaper');
     if (navBtn) navBtn.classList.remove('has-wp');
     return;
   }
@@ -455,22 +794,19 @@ function applyStudioWallpaperLayer(studioConfig) {
   layer.style.opacity = String(studioConfig.opacity ?? 0.24);
   layer.style.filter = studioConfig.blur > 0 ? `blur(${studioConfig.blur}px)` : 'none';
   layer.classList.remove('hidden');
+  document.body.classList.add('has-studio-wallpaper');
   if (navBtn) navBtn.classList.add('has-wp');
 }
 
-function updateStepperSummaries() {
-  const preset = getPresetObj();
-  const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
-  const presetName = preset ? preset.name[labelLang] || preset.name.en : state.form.preset;
+/* ── SUMMARIES & TRANSLATIONS ────────────────────────────────────────────── */
+function updateSummaries() {
+  const presetName = getPresetLabel();
   const langShort = state.serverData?.languages?.[state.form.lang]?.shortLabel || state.form.lang;
   const levelTitle = t('levelMeta')[state.form.level]?.title || state.form.level;
 
-  document.getElementById('navStep1Sub').textContent = presetName;
-  document.getElementById('navStep2Sub').textContent = `${langShort} · ${levelTitle}`;
-  document.getElementById('navStep3Sub').textContent = t('step3Sub')(state.selectedAgents.size);
+  document.getElementById('stage1Summary').textContent = t('stage1Summary')(presetName);
 
-  // Also keep Stage 3 recap card in sync
-  document.getElementById('recapIcon').textContent = preset?.icon || '🐾';
+  document.getElementById('recapIcon').innerHTML = getPersonaSvg(state.form.preset, 19);
   const nameSuffix = state.form.nekoName ? ` (${state.form.nekoName})` : '';
   const callLabel = state.uiLang === 'zh' ? `称呼「${state.form.callMe}」` : `"${state.form.callMe}"`;
   document.getElementById('recapText').textContent =
@@ -479,9 +815,10 @@ function updateStepperSummaries() {
 
 function applyStaticTranslations() {
   document.documentElement.lang = state.uiLang === 'zh' ? 'zh-CN' : 'en';
-  document.getElementById('langSwitchBtn').textContent = state.uiLang === 'zh' ? 'EN' : '中';
-  document.getElementById('themeSwitchBtn').textContent =
-    state.theme === 'dark' ? t('themeLabelDark') : t('themeLabelLight');
+  document.getElementById('langSwitchLabel').textContent = state.uiLang === 'zh' ? 'EN' : '中文';
+  document.getElementById('themeIconSlot').innerHTML = state.theme === 'dark' ? ICON_SUN : ICON_MOON;
+  document.getElementById('themeSwitchLabel').textContent =
+    state.theme === 'dark' ? t('themeToLight') : t('themeToDark');
 
   for (const el of document.querySelectorAll('[data-i18n]')) {
     const key = el.getAttribute('data-i18n');
@@ -494,7 +831,6 @@ function applyStaticTranslations() {
   document.getElementById('nekoNameInput').placeholder = t('nekoNamePlaceholder');
   document.getElementById('catchphraseInput').placeholder = t('catchphrasePlaceholder');
   document.getElementById('customNotesInput').placeholder = t('customNotesPlaceholder');
-  document.getElementById('bubbleUserLabel').textContent = t('bubbleUser');
   updateAdvancedBadge();
 }
 
@@ -511,23 +847,60 @@ function updateAdvancedBadge() {
   badge.textContent = count > 0 ? t('advancedCount')(count) : t('advancedDefault');
 }
 
-function renderStage1Hero() {
+/* ── STAGE 01 : ZERO-REFLOW PERSONA SELECTION ────────────────────────────── */
+function renderStage1Hero(animate = false) {
   const preset = getPresetObj();
   if (!preset) return;
   const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
-  const code = PRESET_CODES[preset.id] || 'OP-01';
 
-  document.getElementById('heroWatermark').textContent = code;
-  document.getElementById('heroCodeTag').textContent = `ARCHETYPE // ${code} · ${preset.id.toUpperCase()}`;
   document.getElementById('heroBadge').textContent = preset.badge[labelLang] || preset.badge.en;
-  document.getElementById('heroIcon').textContent = preset.icon;
+  document.getElementById('heroIcon').innerHTML = getPersonaSvg(preset.id, 30);
   document.getElementById('heroTitle').textContent = preset.name[labelLang] || preset.name.en;
   document.getElementById('heroDesc').textContent = preset.tagline[labelLang] || preset.tagline.en;
 
   const pills = t('traitPills')[preset.id] || [];
   document.getElementById('heroTraits').innerHTML = pills
-    .map((label) => `<span class="trait-tag">${escapeHtml(label)}</span>`)
+    .map((label) => `<span class="trait-pill">${escapeHtml(label)}</span>`)
     .join('');
+
+  if (animate) {
+    const medallion = document.querySelector('.spotlight-medallion');
+    const copy = document.querySelector('.spotlight-copy');
+    const traits = document.getElementById('heroTraits');
+    runFluidAnim(
+      medallion,
+      [
+        { transform: 'scale(0.92)', opacity: 0.72 },
+        { transform: 'scale(1)', opacity: 1 },
+      ],
+      { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+    runFluidAnim(
+      copy,
+      [
+        { opacity: 0.35, transform: 'translate3d(0, 6px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+      ],
+      { duration: 340, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+    runFluidAnim(
+      traits,
+      [
+        { opacity: 0.4, transform: 'translate3d(0, 4px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+      ],
+      { duration: 360, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+  }
+}
+
+function syncPresetSelectionInPlace() {
+  const list = document.getElementById('presetGrid');
+  for (const btn of list.querySelectorAll('.persona-option')) {
+    const selected = btn.dataset.preset === state.form.preset;
+    btn.classList.toggle('selected', selected);
+    btn.setAttribute('aria-checked', String(selected));
+  }
 }
 
 function renderPresets() {
@@ -539,80 +912,93 @@ function renderPresets() {
     .map((p) => {
       const selected = p.id === state.form.preset;
       const accent = getPresetAccent(p);
-      const code = PRESET_CODES[p.id] || 'OP-00';
       return `
         <button
           type="button"
-          class="op-item${selected ? ' selected' : ''}"
+          class="persona-option${selected ? ' selected' : ''}"
           role="radio"
           aria-checked="${selected}"
           data-preset="${p.id}"
-          style="--item-accent: ${accent}; --item-border: color-mix(in srgb, ${accent} 44%, transparent);"
+          style="--item-accent: ${accent};"
         >
-          <div class="op-item-left">
-            <span class="op-item-code">${code}</span>
-            <span>
-              <span class="op-item-name">${p.icon} ${escapeHtml(p.name[labelLang] || p.name.en)}</span>
-              <span class="op-item-tag">${escapeHtml(p.badge[labelLang] || p.badge.en)}</span>
+          <div class="persona-opt-left">
+            <span class="persona-opt-avatar" aria-hidden="true">${getPersonaSvg(p.id, 18)}</span>
+            <span class="persona-opt-text">
+              <span class="persona-opt-name">
+                <span class="persona-finish-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(p.name[labelLang] || p.name.en)}</span>
+              </span>
+              <span class="persona-opt-sub">${escapeHtml(p.badge[labelLang] || p.badge.en)}</span>
             </span>
           </div>
-          <span class="op-item-arrow" aria-hidden="true">→</span>
+          <span class="apple-check-circle" aria-hidden="true">${CHECK_SVG}</span>
         </button>
       `;
     })
     .join('');
 
-  for (const btn of list.querySelectorAll('.op-item')) {
+  for (const btn of list.querySelectorAll('.persona-option')) {
     btn.addEventListener('click', () => {
+      if (state.form.preset === btn.dataset.preset) return;
       state.form.preset = btn.dataset.preset;
       applyAccentColor();
-      renderStage1Hero();
-      renderPresets();
-      updateStepperSummaries();
-      schedulePreview();
+      syncPresetSelectionInPlace(); // Zero DOM destruction — smooth CSS transitions!
+      renderStage1Hero(true);
+      updateSummaries();
+      fetchPreviewImmediateOrScheduled(true);
     });
   }
 
-  renderStage1Hero();
+  renderStage1Hero(false);
 }
 
+/* ── STAGE 02 & 03 SEGMENTED CONTROLS (ZERO REBUILD ON CLICK) ────────────── */
 function renderSegmentedControls() {
   // Language
   const langEl = document.getElementById('langSegmented');
   const langs = Object.values(state.serverData?.languages || {});
-  langEl.innerHTML = langs
-    .map(
-      (l) => `
+  langEl.innerHTML =
+    `<span class="seg-thumb" aria-hidden="true"></span>` +
+    langs
+      .map(
+        (l) => `
       <button type="button" class="seg-btn${state.form.lang === l.id ? ' active' : ''}" role="radio" aria-checked="${state.form.lang === l.id}" data-lang="${l.id}">
-        ${escapeHtml(l.shortLabel)}
+        ${escapeHtml(l.id === 'en' ? 'English' : l.shortLabel)}
       </button>
     `,
-    )
-    .join('');
+      )
+      .join('');
 
   for (const btn of langEl.querySelectorAll('.seg-btn')) {
     btn.addEventListener('click', () => {
       const prevDefault = state.serverData.languages[state.form.lang]?.defaultCallMe;
       const nextLang = btn.dataset.lang;
+      if (state.form.lang === nextLang) return;
       state.form.lang = nextLang;
       if (!state.form.callMe || state.form.callMe === prevDefault) {
         state.form.callMe = state.serverData.languages[nextLang]?.defaultCallMe || '';
         document.getElementById('callMeInput').value = state.form.callMe;
       }
-      renderSegmentedControls();
+      for (const b of langEl.querySelectorAll('.seg-btn')) {
+        const active = b.dataset.lang === nextLang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-checked', String(active));
+      }
+      syncSegmentedThumb(langEl);
       renderQuickChips();
-      updateStepperSummaries();
-      schedulePreview();
+      updateSummaries();
+      fetchPreviewImmediateOrScheduled(true);
     });
   }
+  syncSegmentedThumb(langEl, { immediate: true });
 
-  // Intensity 3-tier cards
+  // Intensity 3-tier tiles
   const levelEl = document.getElementById('levelSegmented');
   const meta = t('levelMeta');
   levelEl.innerHTML = ['light', 'medium', 'full']
     .map(
       (lv) => `
-      <button type="button" class="level-card${state.form.level === lv ? ' active' : ''}" role="radio" aria-checked="${state.form.level === lv}" data-level="${lv}">
+      <button type="button" class="intensity-card${state.form.level === lv ? ' active' : ''}" role="radio" aria-checked="${state.form.level === lv}" data-level="${lv}">
         <strong>${escapeHtml(meta[lv].title)}</strong>
         <span>${escapeHtml(meta[lv].desc)}</span>
       </button>
@@ -620,12 +1006,17 @@ function renderSegmentedControls() {
     )
     .join('');
 
-  for (const btn of levelEl.querySelectorAll('.level-card')) {
+  for (const btn of levelEl.querySelectorAll('.intensity-card')) {
     btn.addEventListener('click', () => {
+      if (state.form.level === btn.dataset.level) return;
       state.form.level = btn.dataset.level;
-      renderSegmentedControls();
-      updateStepperSummaries();
-      schedulePreview();
+      for (const b of levelEl.querySelectorAll('.intensity-card')) {
+        const active = b.dataset.level === state.form.level;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-checked', String(active));
+      }
+      updateSummaries();
+      fetchPreviewImmediateOrScheduled(true);
     });
   }
 
@@ -636,27 +1027,38 @@ function renderSegmentedControls() {
     { id: 'project', label: t('scopeProject') },
     { id: 'both', label: t('scopeBoth') },
   ];
-  scopeEl.innerHTML = scopes
-    .map(
-      (sc) => `
+  scopeEl.innerHTML =
+    `<span class="seg-thumb" aria-hidden="true"></span>` +
+    scopes
+      .map(
+        (sc) => `
       <button type="button" class="seg-btn${state.form.scope === sc.id ? ' active' : ''}" role="radio" aria-checked="${state.form.scope === sc.id}" data-scope="${sc.id}">
         ${escapeHtml(sc.label)}
       </button>
     `,
-    )
-    .join('');
+      )
+      .join('');
 
   for (const btn of scopeEl.querySelectorAll('.seg-btn')) {
     btn.addEventListener('click', () => {
+      if (state.form.scope === btn.dataset.scope) return;
       state.form.scope = btn.dataset.scope;
-      // Only show project path input when project scope is actually needed!
-      document.getElementById('cwdGroup').classList.toggle('hidden', state.form.scope === 'global');
-      renderSegmentedControls();
-      renderAgents();
+      const cwdGroup = document.getElementById('cwdGroup');
+      if (state.form.scope === 'global') hidePanelSmoothly(cwdGroup);
+      else revealPanelSmoothly(cwdGroup);
+
+      for (const b of scopeEl.querySelectorAll('.seg-btn')) {
+        const active = b.dataset.scope === state.form.scope;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-checked', String(active));
+      }
+      syncSegmentedThumb(scopeEl);
+      syncAgentPathsInPlace();
       updateApplyButton();
     });
   }
   document.getElementById('cwdGroup').classList.toggle('hidden', state.form.scope === 'global');
+  syncSegmentedThumb(scopeEl, { immediate: true });
 }
 
 function renderQuickChips() {
@@ -674,16 +1076,16 @@ function renderQuickChips() {
   fillChips('callMeChips', QUICK_CHIPS.callMe[promptLang] || QUICK_CHIPS.callMe.zh, (v) => {
     state.form.callMe = v;
     document.getElementById('callMeInput').value = v;
-    updateStepperSummaries();
-    schedulePreview();
+    updateSummaries();
+    fetchPreviewImmediateOrScheduled(true);
   });
 
   fillChips('nekoNameChips', QUICK_CHIPS.nekoName[promptLang] || QUICK_CHIPS.nekoName.zh, (v) => {
     state.form.nekoName = v;
     document.getElementById('nekoNameInput').value = v;
     updateAdvancedBadge();
-    updateStepperSummaries();
-    schedulePreview();
+    updateSummaries();
+    fetchPreviewImmediateOrScheduled(true);
   });
 
   fillChips(
@@ -693,7 +1095,7 @@ function renderQuickChips() {
       state.form.catchphrase = v;
       document.getElementById('catchphraseInput').value = v;
       updateAdvancedBadge();
-      schedulePreview();
+      fetchPreviewImmediateOrScheduled(true);
     },
   );
 
@@ -712,6 +1114,7 @@ function updateNotesCounter() {
   document.getElementById('notesCounter').textContent = `${state.form.customNotes.length} / 400`;
 }
 
+/* ── STAGE 03 : ZERO-REFLOW CLIENT CARDS ─────────────────────────────────── */
 function getAgentDisplayPath(agent, scope) {
   if (scope === 'global') return agent.scopes.global.displayPath;
   if (scope === 'project') return agent.scopes.project.displayPath;
@@ -741,38 +1144,46 @@ function renderSurfaceFilters() {
   bar.innerHTML = tabs
     .map(
       (tab) => `
-      <button type="button" class="filter-pill${state.surfaceFilter === tab.id ? ' active' : ''}" role="tab" aria-selected="${state.surfaceFilter === tab.id}" data-surface="${tab.id}">
+      <button type="button" class="pill-toggle${state.surfaceFilter === tab.id ? ' active' : ''}" role="tab" aria-selected="${state.surfaceFilter === tab.id}" data-surface="${tab.id}">
         ${escapeHtml(tab.label)}
       </button>
     `,
     )
     .join('');
 
-  for (const btn of bar.querySelectorAll('.filter-pill')) {
+  for (const btn of bar.querySelectorAll('.pill-toggle')) {
     btn.addEventListener('click', () => {
+      if (state.surfaceFilter === btn.dataset.surface) return;
       state.surfaceFilter = btn.dataset.surface;
-      renderSurfaceFilters();
-      renderAgents();
+      for (const b of bar.querySelectorAll('.pill-toggle')) {
+        const active = b.dataset.surface === state.surfaceFilter;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      }
+      renderOtherAgentsOnly();
     });
   }
 }
 
-function buildNodeCardHtml(a) {
+function buildClientCardHtml(a) {
   const selected = state.selectedAgents.has(a.id);
   const surfaces = a.surfaces || [];
   const surfaceTags = surfaces
-    .map((s) => `<span class="surface-tag">${s === 'desktop' ? 'DESKTOP' : 'CLI'}</span>`)
+    .map(
+      (s) =>
+        `<span class="surface-pill">${escapeHtml(s === 'desktop' ? t('surfaceDesktop') : t('surfaceCli'))}</span>`,
+    )
     .join('');
 
-  const installedMeta =
-    a.scopes.global?.installed
-      ? a.scopes.global.metadata
-      : a.scopes.project?.installed
-        ? a.scopes.project.metadata
-        : null;
+  const installedMeta = a.scopes.global?.installed
+    ? a.scopes.global.metadata
+    : a.scopes.project?.installed
+      ? a.scopes.project.metadata
+      : null;
 
+  const activePresetLabel = installedMeta ? getPresetLabel(installedMeta.preset) : '';
   const activeTag = installedMeta
-    ? `<span class="node-active-tag">${escapeHtml(t('nodeActive')(PRESET_CODES[installedMeta.preset] || 'OP'))}</span>`
+    ? `<span class="active-status-pill">${escapeHtml(t('nodeActive')(activePresetLabel))}</span>`
     : '';
 
   const removeBtn = installedMeta
@@ -782,16 +1193,16 @@ function buildNodeCardHtml(a) {
   const pathText = getAgentDisplayPath(a, state.form.scope);
 
   return `
-    <div class="node-card${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-agent-id="${a.id}">
-      <div class="node-main">
-        <div class="node-check">${selected ? '✓' : ''}</div>
-        <div class="node-copy">
-          <div class="node-title-row">
-            <span class="node-name">${escapeHtml(a.name)}</span>
+    <div class="client-card${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-agent-id="${a.id}">
+      <div class="client-main">
+        <span class="apple-check-circle" aria-hidden="true">${CHECK_SVG}</span>
+        <div class="client-copy">
+          <div class="client-title-row">
+            <span class="client-name">${escapeHtml(a.name)}</span>
             ${surfaceTags}
             ${activeTag}
           </div>
-          <div class="node-path" title="${escapeHtml(pathText)}">${escapeHtml(pathText)}</div>
+          <div class="client-path" title="${escapeHtml(pathText)}">${escapeHtml(pathText)}</div>
         </div>
       </div>
       ${removeBtn}
@@ -799,15 +1210,60 @@ function buildNodeCardHtml(a) {
   `;
 }
 
-function bindNodeCardEvents(container) {
-  for (const card of container.querySelectorAll('.node-card')) {
+function getAgentTiers() {
+  const allAgents = state.serverData?.agents || [];
+  const detectedAgents = allAgents.filter(
+    (a) => a.detected || a.scopes.global?.installed || a.scopes.project?.installed,
+  );
+  const otherAgents = allAgents.filter((a) => !detectedAgents.includes(a));
+  return {
+    allAgents,
+    detectedAgents,
+    primaryList: detectedAgents.length > 0 ? detectedAgents : allAgents,
+    secondaryList: detectedAgents.length > 0 ? otherAgents : [],
+  };
+}
+
+function updateMoreAgentsBadge() {
+  const { secondaryList } = getAgentTiers();
+  const badge = document.getElementById('moreAgentsBadge');
+  if (!badge) return;
+  const selectedInMore = secondaryList.filter((a) => state.selectedAgents.has(a.id)).length;
+  badge.textContent = selectedInMore > 0 ? `+${selectedInMore}` : String(secondaryList.length);
+  badge.classList.toggle('has-custom', selectedInMore > 0);
+}
+
+function syncAgentSelectionInPlace() {
+  for (const card of document.querySelectorAll('#detectedAgentGrid .client-card, #otherAgentGrid .client-card')) {
+    const selected = state.selectedAgents.has(card.dataset.agentId);
+    card.classList.toggle('selected', selected);
+    card.setAttribute('aria-checked', String(selected));
+  }
+  updateMoreAgentsBadge();
+  updateApplyButton();
+}
+
+function syncAgentPathsInPlace() {
+  const byId = new Map((state.serverData?.agents || []).map((a) => [a.id, a]));
+  for (const card of document.querySelectorAll('#detectedAgentGrid .client-card, #otherAgentGrid .client-card')) {
+    const agent = byId.get(card.dataset.agentId);
+    if (!agent) continue;
+    const pathEl = card.querySelector('.client-path');
+    if (pathEl) {
+      const nextPath = getAgentDisplayPath(agent, state.form.scope);
+      pathEl.textContent = nextPath;
+      pathEl.title = nextPath;
+    }
+  }
+}
+
+function bindClientCardEvents(container) {
+  for (const card of container.querySelectorAll('.client-card')) {
     const toggle = () => {
       const id = card.dataset.agentId;
       if (state.selectedAgents.has(id)) state.selectedAgents.delete(id);
       else state.selectedAgents.add(id);
-      renderAgents();
-      updateApplyButton();
-      updateStepperSummaries();
+      syncAgentSelectionInPlace(); // Zero DOM destruction — silky SVG checkmark draw!
     };
     card.addEventListener('click', (e) => {
       if (e.target.closest('.node-remove-btn')) return;
@@ -829,15 +1285,24 @@ function bindNodeCardEvents(container) {
   }
 }
 
-function renderAgents() {
-  const allAgents = state.serverData?.agents || [];
-  const detectedAgents = allAgents.filter(
-    (a) => a.detected || a.scopes.global?.installed || a.scopes.project?.installed,
-  );
-  const otherAgents = allAgents.filter((a) => !detectedAgents.includes(a));
+function renderOtherAgentsOnly() {
+  const { secondaryList } = getAgentTiers();
+  const filteredOther =
+    state.surfaceFilter === 'all'
+      ? secondaryList
+      : secondaryList.filter((a) => (a.surfaces || []).includes(state.surfaceFilter));
 
-  const primaryList = detectedAgents.length > 0 ? detectedAgents : allAgents;
-  const secondaryList = detectedAgents.length > 0 ? otherAgents : [];
+  const otherGrid = document.getElementById('otherAgentGrid');
+  otherGrid.innerHTML = filteredOther.map(buildClientCardHtml).join('');
+  bindClientCardEvents(otherGrid);
+  runFluidAnim(otherGrid, [{ opacity: 0.45 }, { opacity: 1 }], {
+    duration: 240,
+    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+  });
+}
+
+function renderAgents() {
+  const { detectedAgents, primaryList, secondaryList } = getAgentTiers();
 
   document.getElementById('detectedHeading').textContent =
     detectedAgents.length > 0
@@ -845,8 +1310,8 @@ function renderAgents() {
       : t('detectedEmptyHeading');
 
   const detectedGrid = document.getElementById('detectedAgentGrid');
-  detectedGrid.innerHTML = primaryList.map(buildNodeCardHtml).join('');
-  bindNodeCardEvents(detectedGrid);
+  detectedGrid.innerHTML = primaryList.map(buildClientCardHtml).join('');
+  bindClientCardEvents(detectedGrid);
 
   const moreDrawer = document.getElementById('moreAgentsDrawer');
   if (secondaryList.length === 0) {
@@ -854,19 +1319,8 @@ function renderAgents() {
   } else {
     moreDrawer.classList.remove('hidden');
     document.getElementById('moreAgentsTitle').textContent = t('moreAgentsTitle')(secondaryList.length);
-    const selectedInMore = secondaryList.filter((a) => state.selectedAgents.has(a.id)).length;
-    const badge = document.getElementById('moreAgentsBadge');
-    badge.textContent = selectedInMore > 0 ? `+${selectedInMore}` : String(secondaryList.length);
-    badge.classList.toggle('has-custom', selectedInMore > 0);
-
-    const filteredOther =
-      state.surfaceFilter === 'all'
-        ? secondaryList
-        : secondaryList.filter((a) => (a.surfaces || []).includes(state.surfaceFilter));
-
-    const otherGrid = document.getElementById('otherAgentGrid');
-    otherGrid.innerHTML = filteredOther.map(buildNodeCardHtml).join('');
-    bindNodeCardEvents(otherGrid);
+    updateMoreAgentsBadge();
+    renderOtherAgentsOnly();
   }
 
   renderActiveSummary();
@@ -929,38 +1383,136 @@ function updateApplyButton() {
   updateGeneratedCliCmd();
 }
 
-function renderDialogueScenario() {
+/* ── LIVE DIALOGUE & PROMPT PREVIEW (WITH INSTANT CACHE) ─────────────────── */
+function renderDialogueScenario(animate = false) {
   if (!state.latestSample) return;
   const active =
     state.commsScenario === 'casual' && state.latestSample.casual
       ? state.latestSample.casual
       : state.latestSample;
+
   document.getElementById('previewUserAsk').textContent = active.userAsk;
   document.getElementById('previewNekoReply').innerHTML = formatDialogueHtml(active.nekoReply);
   document.getElementById('scenCodingBtn').classList.toggle('active', state.commsScenario === 'coding');
   document.getElementById('scenCasualBtn').classList.toggle('active', state.commsScenario === 'casual');
-  document.getElementById('heroSampleQuote').innerHTML = formatDialogueHtml(state.latestSample.nekoReply);
+
+  const quoteEl = document.getElementById('heroSampleQuote');
+  const nextQuoteHtml = formatDialogueHtml(state.latestSample.nekoReply);
+  if (quoteEl.innerHTML !== nextQuoteHtml) {
+    quoteEl.innerHTML = nextQuoteHtml;
+    if (animate && state.activeViewId === 'stage1') {
+      runFluidAnim(
+        quoteEl,
+        [
+          { opacity: 0.4, transform: 'translate3d(0, 4px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ],
+        { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    }
+  }
+
+  if (animate && state.activeViewId === 'stage2') {
+    const userRow = document.querySelector('#imessageThread .from-user');
+    const nekoRow = document.querySelector('#imessageThread .from-neko');
+    runFluidAnim(
+      userRow,
+      [
+        { opacity: 0, transform: 'translate3d(8px, 6px, 0) scale(0.97)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+      ],
+      { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+    runFluidAnim(
+      nekoRow,
+      [
+        { opacity: 0, transform: 'translate3d(-8px, 6px, 0) scale(0.97)' },
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+      ],
+      { duration: 380, delay: 45, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+  }
 }
 
 function switchInspectorTab(tab) {
+  if (state.inspectorTab === tab) return;
   state.inspectorTab = tab;
   const isComms = tab === 'comms';
   document.getElementById('tabComms').classList.toggle('active', isComms);
   document.getElementById('tabComms').setAttribute('aria-selected', String(isComms));
   document.getElementById('tabPayload').classList.toggle('active', !isComms);
   document.getElementById('tabPayload').setAttribute('aria-selected', String(!isComms));
-  document.getElementById('paneComms').classList.toggle('hidden', !isComms);
-  document.getElementById('panePayload').classList.toggle('hidden', isComms);
+  syncSegmentedThumb(document.getElementById('monitorTabs'));
+
+  const showPane = document.getElementById(isComms ? 'paneComms' : 'panePayload');
+  const hidePane = document.getElementById(isComms ? 'panePayload' : 'paneComms');
+  hidePane.classList.add('hidden');
+  showPane.classList.remove('hidden');
+  runFluidAnim(
+    showPane,
+    [
+      { opacity: 0, transform: 'translate3d(0, 5px, 0)' },
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+    ],
+    { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  );
+}
+
+function applyPreviewData(data, animate = false) {
+  state.latestPrompt = data.prompt;
+  state.latestSample = data.sample;
+
+  const presetName = getPresetLabel(data.config.preset);
+  const langLabel = state.serverData.languages[data.config.lang]?.shortLabel || data.config.lang;
+  const levelLabel = t('levelMeta')[data.config.level]?.title || data.config.level;
+
+  document.getElementById('previewAvatar').innerHTML = getPersonaSvg(data.config.preset, 17);
+  document.getElementById('previewTitle').textContent =
+    presetName + (data.config.nekoName ? ` · ${data.config.nekoName}` : '');
+  document.getElementById('previewMeta').textContent = `${langLabel} · ${levelLabel} · ${data.config.callMe}`;
+  document.getElementById('bubbleNekoLabel').textContent = data.config.nekoName || presetName;
+  document.getElementById('promptCode').textContent = data.prompt;
+
+  const approxTokens = Math.max(1, Math.round(data.prompt.length / 2.2));
+  document.getElementById('payloadStats').textContent = t('payloadStats')(data.prompt.length, approxTokens);
+
+  renderDialogueScenario(animate);
+}
+
+function previewCacheKey(form) {
+  return JSON.stringify([
+    form.preset,
+    form.lang,
+    form.level,
+    form.callMe,
+    form.nekoName,
+    form.catchphrase,
+    form.allowActions,
+    form.allowKaomoji,
+    form.customNotes,
+  ]);
+}
+
+function fetchPreviewImmediateOrScheduled(animate = false) {
+  updateGeneratedCliCmd();
+  const key = previewCacheKey(state.form);
+  if (previewCache.has(key)) {
+    applyPreviewData(previewCache.get(key), animate);
+    return;
+  }
+  if (previewTimer) clearTimeout(previewTimer);
+  fetchPreview(animate);
 }
 
 function schedulePreview() {
   updateGeneratedCliCmd();
   if (previewTimer) clearTimeout(previewTimer);
-  previewTimer = setTimeout(fetchPreview, 65);
+  previewTimer = setTimeout(() => fetchPreview(false), 60);
 }
 
-async function fetchPreview() {
+async function fetchPreview(animate = false) {
   try {
+    const key = previewCacheKey(state.form);
     const res = await fetch('/api/preview', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -969,35 +1521,20 @@ async function fetchPreview() {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error);
 
-    state.latestPrompt = data.prompt;
-    state.latestSample = data.sample;
-
-    const preset = getPresetObj(data.config.preset);
-    const labelLang = state.uiLang === 'zh' ? 'zh' : 'en';
-    const langLabel = state.serverData.languages[data.config.lang]?.shortLabel || data.config.lang;
-    const levelLabel = t('levelMeta')[data.config.level]?.title || data.config.level;
-    const code = PRESET_CODES[data.config.preset] || 'OP-01';
-
-    document.getElementById('previewAvatar').textContent = preset?.icon || '🐾';
-    document.getElementById('previewCode').textContent = `${code} // ${data.config.preset.toUpperCase()}`;
-    document.getElementById('previewTitle').textContent =
-      (preset?.name[labelLang] || preset?.name.en) +
-      (data.config.nekoName ? ` · ${data.config.nekoName}` : '');
-    document.getElementById('previewMeta').textContent = `${langLabel} · ${levelLabel} · ${data.config.callMe}`;
-    document.getElementById('bubbleNekoLabel').textContent = data.config.nekoName
-      ? `${code} // ${data.config.nekoName}`
-      : `${code} // RX`;
-    document.getElementById('promptCode').textContent = data.prompt;
-
-    const approxTokens = Math.max(1, Math.round(data.prompt.length / 2.2));
-    document.getElementById('payloadStats').textContent = `${data.prompt.length} CHARS · ~${approxTokens} TOKENS`;
-
-    renderDialogueScenario();
+    previewCache.set(key, data);
+    if (previewCache.size > 40) {
+      const oldest = previewCache.keys().next().value;
+      previewCache.delete(oldest);
+    }
+    if (previewCacheKey(state.form) === key) {
+      applyPreviewData(data, animate);
+    }
   } catch (err) {
     showToast(err.message || 'Preview error', true);
   }
 }
 
+/* ── APPLY & REVERT RECEIPTS ─────────────────────────────────────────────── */
 function renderReceipt({ mode, outcome }) {
   const card = document.getElementById('receiptCard');
   const title = document.getElementById('receiptTitle');
@@ -1026,7 +1563,7 @@ function renderReceipt({ mode, outcome }) {
           <strong>${escapeHtml(r.agentNames.join(' + '))}</strong>
           <span class="receipt-path"> · ${escapeHtml(r.displayPath)}</span>
         </div>
-        <span class="node-active-tag">${escapeHtml(tag)}</span>
+        <span class="active-status-pill">${escapeHtml(tag)}</span>
       </div>
     `;
   });
@@ -1036,7 +1573,7 @@ function renderReceipt({ mode, outcome }) {
       ? rows.join('')
       : `<div class="receipt-row">${escapeHtml(t('receiptNoChange'))}</div>`;
 
-  card.classList.remove('hidden');
+  revealPanelSmoothly(card);
 }
 
 async function runApply() {
@@ -1123,15 +1660,13 @@ async function loadState(customCwd = null, preserveSelection = false) {
   if (!preserveSelection) {
     const savedTheme = (() => {
       try {
-        return localStorage.getItem('neko_studio_theme');
+        return localStorage.getItem('neko_studio_apple_theme');
       } catch {
         return null;
       }
     })();
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      state.theme = savedTheme;
-      document.documentElement.setAttribute('data-theme', state.theme);
-    }
+    state.theme = savedTheme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
 
     state.uiLang = data.defaultUiLang === 'en' ? 'en' : 'zh';
     state.form.cwd = data.cwd;
@@ -1173,12 +1708,36 @@ async function loadState(customCwd = null, preserveSelection = false) {
   renderSurfaceFilters();
   renderAgents();
   updateApplyButton();
-  updateStepperSummaries();
+  updateSummaries();
   applyStudioWallpaperLayer(data.studioWallpaper || null);
-  await fetchPreview();
+  syncAllVisibleThumbs({ immediate: true });
+  await fetchPreview(false);
+  warmPresetPreviewCache();
 }
 
-/* ── WALLPAPER STUDIO CONTROLLER ─────────────────────────────────────────── */
+function warmPresetPreviewCache() {
+  const presets = state.serverData?.presets || [];
+  setTimeout(() => {
+    for (const p of presets) {
+      if (p.id === state.form.preset) continue;
+      const candidate = { ...state.form, preset: p.id };
+      const key = previewCacheKey(candidate);
+      if (previewCache.has(key)) continue;
+      fetch('/api/preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(candidate),
+      })
+        .then((r) => r.json())
+        .then((d) => {
+          if (d?.ok) previewCache.set(key, d);
+        })
+        .catch(() => {});
+    }
+  }, 300);
+}
+
+/* ── WALLPAPER STUDIO CONTROLLER (ZERO REFLOW) ───────────────────────────── */
 async function loadWallpaperState(preserveTargetSelection = false) {
   const res = await fetch('/api/wallpapers');
   const data = await res.json();
@@ -1206,10 +1765,14 @@ async function loadWallpaperState(preserveTargetSelection = false) {
     state.selectedWpTargets = new Set(detected.length > 0 ? detected : ['neko-studio']);
   }
 
-  document.getElementById('wpOpacityRange').value = String(Math.round(state.wpForm.opacity * 100));
+  const opacitySlider = document.getElementById('wpOpacityRange');
+  const blurSlider = document.getElementById('wpBlurRange');
+  opacitySlider.value = String(Math.round(state.wpForm.opacity * 100));
   document.getElementById('wpOpacityVal').textContent = `${Math.round(state.wpForm.opacity * 100)}%`;
-  document.getElementById('wpBlurRange').value = String(state.wpForm.blur);
+  blurSlider.value = String(state.wpForm.blur);
   document.getElementById('wpBlurVal').textContent = `${state.wpForm.blur}px`;
+  syncRangeTrack(opacitySlider);
+  syncRangeTrack(blurSlider);
 
   renderWallpaperView();
 }
@@ -1221,23 +1784,32 @@ function renderWallpaperFitSegmented() {
     { id: 'character-right', label: t('wpFitRight') },
     { id: 'contain', label: t('wpFitContain') },
   ];
-  el.innerHTML = modes
-    .map(
-      (m) => `
+  el.innerHTML =
+    `<span class="seg-thumb" aria-hidden="true"></span>` +
+    modes
+      .map(
+        (m) => `
       <button type="button" class="seg-btn${state.wpForm.fit === m.id ? ' active' : ''}" role="radio" aria-checked="${state.wpForm.fit === m.id}" data-wp-fit="${m.id}">
         ${escapeHtml(m.label)}
       </button>
     `,
-    )
-    .join('');
+      )
+      .join('');
 
   for (const btn of el.querySelectorAll('.seg-btn')) {
     btn.addEventListener('click', () => {
+      if (state.wpForm.fit === btn.dataset.wpFit) return;
       state.wpForm.fit = btn.dataset.wpFit;
-      renderWallpaperFitSegmented();
+      for (const b of el.querySelectorAll('.seg-btn')) {
+        const active = b.dataset.wpFit === state.wpForm.fit;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-checked', String(active));
+      }
+      syncSegmentedThumb(el);
       updateWallpaperLivePreview();
     });
   }
+  syncSegmentedThumb(el, { immediate: true });
 }
 
 function updateWallpaperLivePreview() {
@@ -1270,10 +1842,16 @@ function updateWallpaperLivePreview() {
   mockCode.classList.remove('hidden');
 }
 
+function syncWpGallerySelectionInPlace() {
+  for (const item of document.querySelectorAll('#wpGalleryStrip .wp-thumb')) {
+    item.classList.toggle('selected', item.dataset.wpId === state.wpForm.wallpaperId);
+  }
+}
+
 function renderWallpaperGallery() {
   const strip = document.getElementById('wpGalleryStrip');
   const list = state.wallpaperData?.wallpapers || [];
-  document.getElementById('wpGalleryCount').textContent = `${list.length} IMAGE${list.length === 1 ? '' : 'S'}`;
+  document.getElementById('wpGalleryCount').textContent = t('wpGalleryCount')(list.length);
 
   if (list.length === 0) {
     strip.innerHTML = `<span class="wp-gallery-empty">${escapeHtml(t('wpGalleryEmpty'))}</span>`;
@@ -1285,7 +1863,7 @@ function renderWallpaperGallery() {
       (w) => `
       <div class="wp-thumb${w.id === state.wpForm.wallpaperId ? ' selected' : ''}" data-wp-id="${w.id}" title="${escapeHtml(w.label)}">
         <img src="${w.url}" alt="${escapeHtml(w.label)}" />
-        <button type="button" class="wp-thumb-del" data-wp-del="${w.id}" title="Delete">✕</button>
+        <button type="button" class="wp-thumb-del" data-wp-del="${w.id}" title="Delete" aria-label="Delete">✕</button>
       </div>
     `,
     )
@@ -1294,8 +1872,9 @@ function renderWallpaperGallery() {
   for (const item of strip.querySelectorAll('.wp-thumb')) {
     item.addEventListener('click', (e) => {
       if (e.target.closest('.wp-thumb-del')) return;
+      if (state.wpForm.wallpaperId === item.dataset.wpId) return;
       state.wpForm.wallpaperId = item.dataset.wpId;
-      renderWallpaperGallery();
+      syncWpGallerySelectionInPlace(); // Zero image reload/flicker!
       updateWallpaperLivePreview();
       updateWallpaperApplyBtn();
     });
@@ -1328,23 +1907,42 @@ function buildWpTargetHtml(tg) {
   const selected = state.selectedWpTargets.has(tg.id);
   const modeText = tg.modeLabel?.[state.uiLang] || tg.modeLabel?.en || '';
   const activeTag = tg.active
-    ? `<span class="node-active-tag">${escapeHtml(t('wpActiveBadge'))}</span>`
+    ? `<span class="active-status-pill">${escapeHtml(t('wpActiveBadge'))}</span>`
     : '';
   return `
     <div class="wp-target-item${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-wp-target="${tg.id}">
-      <div class="wp-target-left">
-        <div class="node-check">${selected ? '✓' : ''}</div>
-        <div class="wp-target-meta">
-          <div class="wp-target-name">
-            <span>${escapeHtml(tg.name)}</span>
-            <span class="wp-mode-tag${tg.mode === 'extension' ? ' ext' : ''}">${escapeHtml(modeText)}</span>
-            ${activeTag}
-          </div>
-          <div class="wp-target-sub">${escapeHtml(tg.displayPath || '')}</div>
+      <span class="apple-check-circle" aria-hidden="true">${CHECK_SVG}</span>
+      <div class="wp-target-meta">
+        <div class="wp-target-name">
+          <span>${escapeHtml(tg.name)}</span>
+          <span class="wp-mode-pill${tg.mode === 'extension' ? ' ext' : ''}">${escapeHtml(modeText)}</span>
+          ${activeTag}
         </div>
+        <div class="wp-target-sub">${escapeHtml(tg.displayPath || '')}</div>
       </div>
     </div>
   `;
+}
+
+function updateWpMoreBadge() {
+  const targets = state.wallpaperData?.targets || [];
+  const primary = targets.filter((tg) => tg.detected || tg.active);
+  const secondary = targets.filter((tg) => !primary.includes(tg));
+  const badge = document.getElementById('wpMoreTargetsBadge');
+  if (!badge) return;
+  const selectedMore = secondary.filter((tg) => state.selectedWpTargets.has(tg.id)).length;
+  badge.textContent = selectedMore > 0 ? `+${selectedMore}` : String(secondary.length);
+  badge.classList.toggle('has-custom', selectedMore > 0);
+}
+
+function syncWpTargetSelectionInPlace() {
+  for (const row of document.querySelectorAll('#wpTargetList .wp-target-item, #wpOtherTargetList .wp-target-item')) {
+    const selected = state.selectedWpTargets.has(row.dataset.wpTarget);
+    row.classList.toggle('selected', selected);
+    row.setAttribute('aria-checked', String(selected));
+  }
+  updateWpMoreBadge();
+  updateWallpaperApplyBtn();
 }
 
 function bindWpTargetEvents(container) {
@@ -1353,8 +1951,7 @@ function bindWpTargetEvents(container) {
       const id = row.dataset.wpTarget;
       if (state.selectedWpTargets.has(id)) state.selectedWpTargets.delete(id);
       else state.selectedWpTargets.add(id);
-      renderWallpaperTargets();
-      updateWallpaperApplyBtn();
+      syncWpTargetSelectionInPlace(); // Zero DOM destruction — smooth SVG check!
     };
     row.addEventListener('click', toggle);
     row.addEventListener('keydown', (e) => {
@@ -1381,10 +1978,7 @@ function renderWallpaperTargets() {
   } else {
     moreDrawer.classList.remove('hidden');
     document.getElementById('wpMoreTargetsTitle').textContent = t('wpMoreTargets')(secondary.length);
-    const selectedMore = secondary.filter((tg) => state.selectedWpTargets.has(tg.id)).length;
-    const badge = document.getElementById('wpMoreTargetsBadge');
-    badge.textContent = selectedMore > 0 ? `+${selectedMore}` : String(secondary.length);
-    badge.classList.toggle('has-custom', selectedMore > 0);
+    updateWpMoreBadge();
 
     const otherList = document.getElementById('wpOtherTargetList');
     otherList.innerHTML = secondary.map(buildWpTargetHtml).join('');
@@ -1444,6 +2038,7 @@ function renderWallpaperReceipt({ mode, outcome }) {
   const title = document.getElementById('wpReceiptTitle');
   const list = document.getElementById('wpReceiptList');
   const tip = document.getElementById('wpReceiptTip');
+  const labels = t('actionLabels');
 
   if (mode === 'apply') {
     title.textContent = outcome.dryRun ? t('wpReceiptDryTitle') : t('wpReceiptAppliedTitle');
@@ -1458,20 +2053,24 @@ function renderWallpaperReceipt({ mode, outcome }) {
     tip.textContent = '';
   }
 
-  const rows = (outcome.results || []).map(
-    (r) => `
+  const rows = (outcome.results || []).map((r) => {
+    const tag = labels[r.action] || String(r.action || '').toUpperCase();
+    return `
       <div class="receipt-row">
         <div>
           <strong>${escapeHtml(r.name)}</strong>
           <span class="receipt-path"> · ${escapeHtml(r.displayPath || '')}</span>
         </div>
-        <span class="node-active-tag">${escapeHtml(String(r.action || '').toUpperCase())}</span>
+        <span class="active-status-pill">${escapeHtml(tag)}</span>
       </div>
-    `,
-  );
+    `;
+  });
 
-  list.innerHTML = rows.length > 0 ? rows.join('') : `<div class="receipt-row">${escapeHtml(t('receiptNoChange'))}</div>`;
-  card.classList.remove('hidden');
+  list.innerHTML =
+    rows.length > 0
+      ? rows.join('')
+      : `<div class="receipt-row">${escapeHtml(t('receiptNoChange'))}</div>`;
+  revealPanelSmoothly(card);
 }
 
 async function runApplyWallpaper() {
@@ -1530,8 +2129,50 @@ async function runRevertWallpaper() {
   }
 }
 
+/* ── APPEARANCE SWITCH WITH INTERRUPTIBLE VIEW TRANSITION API ────────────── */
+let activeThemeTransition = null;
+
+function toggleAppearanceSmoothly() {
+  const applyChange = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    try {
+      localStorage.setItem('neko_studio_apple_theme', state.theme);
+    } catch {
+      // ignore
+    }
+    applyAccentColor();
+    applyStaticTranslations();
+    for (const btn of document.querySelectorAll('#presetGrid .persona-option')) {
+      const p = getPresetObj(btn.dataset.preset);
+      if (p) btn.style.setProperty('--item-accent', getPresetAccent(p));
+    }
+  };
+
+  if (typeof document.startViewTransition === 'function' && !prefersReducedMotion()) {
+    if (activeThemeTransition) {
+      try {
+        activeThemeTransition.skipTransition();
+      } catch {
+        // ignore
+      }
+    }
+    const vt = document.startViewTransition(applyChange);
+    activeThemeTransition = vt;
+    vt.finished.finally(() => {
+      if (activeThemeTransition === vt) activeThemeTransition = null;
+    });
+  } else {
+    applyChange();
+  }
+}
+
+/* ── EVENT WIRING & KEYBOARD ACCESSIBILITY ───────────────────────────────── */
 function bindEvents() {
-  // Step navigation
+  document.getElementById('brandHomeBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    goToStep(1);
+  });
   for (const btn of document.querySelectorAll('[data-goto-step]')) {
     btn.addEventListener('click', () => goToStep(Number(btn.dataset.gotoStep)));
   }
@@ -1542,8 +2183,7 @@ function bindEvents() {
   document.getElementById('editConfigBtn').addEventListener('click', () => goToStep(2));
   document.getElementById('activeSummaryPill').addEventListener('click', () => goToStep(3));
   document.getElementById('navWallpaperBtn').addEventListener('click', () => {
-    if (state.view === 'wallpaper') goToStep(state.step);
-    else openWallpaperView().catch((err) => showToast(err.message, true));
+    openWallpaperView().catch((err) => showToast(err.message, true));
   });
   document.getElementById('wpBackBtn').addEventListener('click', () => goToStep(state.step));
 
@@ -1552,6 +2192,12 @@ function bindEvents() {
   const wpDropZone = document.getElementById('wpDropZone');
   document.getElementById('wpUploadBtn').addEventListener('click', () => wpFileInput.click());
   wpDropZone.addEventListener('click', () => wpFileInput.click());
+  wpDropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      wpFileInput.click();
+    }
+  });
   wpFileInput.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (file) await uploadWallpaperFile(file);
@@ -1569,37 +2215,49 @@ function bindEvents() {
     if (file) await uploadWallpaperFile(file);
   });
 
-  document.getElementById('wpOpacityRange').addEventListener('input', (e) => {
+  // Apple Range Sliders with dynamic filled progress
+  const wpOpacityRange = document.getElementById('wpOpacityRange');
+  const wpBlurRange = document.getElementById('wpBlurRange');
+  syncRangeTrack(wpOpacityRange);
+  syncRangeTrack(wpBlurRange);
+
+  wpOpacityRange.addEventListener('input', (e) => {
     const pct = Number(e.target.value);
     state.wpForm.opacity = Number((pct / 100).toFixed(2));
     document.getElementById('wpOpacityVal').textContent = `${pct}%`;
+    syncRangeTrack(e.target);
     updateWallpaperLivePreview();
   });
-  document.getElementById('wpBlurRange').addEventListener('input', (e) => {
+
+  wpBlurRange.addEventListener('input', (e) => {
     const px = Number(e.target.value);
     state.wpForm.blur = px;
     document.getElementById('wpBlurVal').textContent = `${px}px`;
+    syncRangeTrack(e.target);
     updateWallpaperLivePreview();
   });
+
   document.getElementById('wpDryRunToggle').addEventListener('change', (e) => {
     state.wpForm.dryRun = e.target.checked;
     updateWallpaperApplyBtn();
   });
+
   document.getElementById('wpMoreTargetsBtn').addEventListener('click', () => {
     state.wpMoreTargetsOpen = !state.wpMoreTargetsOpen;
     document.getElementById('wpMoreTargetsDrawer').classList.toggle('open', state.wpMoreTargetsOpen);
-    document.getElementById('wpMoreTargetsBody').classList.toggle('hidden', !state.wpMoreTargetsOpen);
     document.getElementById('wpMoreTargetsBtn').setAttribute('aria-expanded', String(state.wpMoreTargetsOpen));
   });
+
   document.getElementById('wpCopyExtBtn').addEventListener('click', () => {
     copyText('shalldie.background', t('wpCopiedExt'));
   });
   document.getElementById('wpApplyBtn').addEventListener('click', runApplyWallpaper);
   document.getElementById('wpRevertBtn').addEventListener('click', runRevertWallpaper);
   document.getElementById('wpCloseReceiptBtn').addEventListener('click', () => {
-    document.getElementById('wpReceiptCard').classList.add('hidden');
+    hidePanelSmoothly(document.getElementById('wpReceiptCard'));
   });
 
+  // Language & Theme Switchers
   document.getElementById('langSwitchBtn').addEventListener('click', () => {
     state.uiLang = state.uiLang === 'zh' ? 'en' : 'zh';
     applyStaticTranslations();
@@ -1609,59 +2267,52 @@ function bindEvents() {
     renderSurfaceFilters();
     renderAgents();
     updateApplyButton();
-    updateStepperSummaries();
+    updateSummaries();
     if (state.wallpaperData) renderWallpaperView();
-    schedulePreview();
+    fetchPreviewImmediateOrScheduled(false);
+    syncAllVisibleThumbs();
   });
 
-  document.getElementById('themeSwitchBtn').addEventListener('click', () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', state.theme);
-    try {
-      localStorage.setItem('neko_studio_theme', state.theme);
-    } catch {
-      // ignore
-    }
-    applyAccentColor();
-    applyStaticTranslations();
-    renderPresets();
-  });
+  document.getElementById('themeSwitchBtn').addEventListener('click', toggleAppearanceSmoothly);
 
+  // Smooth macOS Disclosures
   document.getElementById('advancedDrawerBtn').addEventListener('click', () => {
     state.advancedOpen = !state.advancedOpen;
     document.getElementById('advancedDrawer').classList.toggle('open', state.advancedOpen);
-    document.getElementById('advancedBody').classList.toggle('hidden', !state.advancedOpen);
     document.getElementById('advancedDrawerBtn').setAttribute('aria-expanded', String(state.advancedOpen));
   });
 
   document.getElementById('moreAgentsBtn').addEventListener('click', () => {
     state.moreAgentsOpen = !state.moreAgentsOpen;
     document.getElementById('moreAgentsDrawer').classList.toggle('open', state.moreAgentsOpen);
-    document.getElementById('moreAgentsBody').classList.toggle('hidden', !state.moreAgentsOpen);
     document.getElementById('moreAgentsBtn').setAttribute('aria-expanded', String(state.moreAgentsOpen));
   });
 
+  // Preview window tabs & scenarios
   document.getElementById('tabComms').addEventListener('click', () => switchInspectorTab('comms'));
   document.getElementById('tabPayload').addEventListener('click', () => switchInspectorTab('payload'));
   document.getElementById('scenCodingBtn').addEventListener('click', () => {
+    if (state.commsScenario === 'coding') return;
     state.commsScenario = 'coding';
-    renderDialogueScenario();
+    renderDialogueScenario(true);
   });
   document.getElementById('scenCasualBtn').addEventListener('click', () => {
+    if (state.commsScenario === 'casual') return;
     state.commsScenario = 'casual';
-    renderDialogueScenario();
+    renderDialogueScenario(true);
   });
 
+  // Form inputs
   document.getElementById('callMeInput').addEventListener('input', (e) => {
     state.form.callMe = e.target.value;
-    updateStepperSummaries();
+    updateSummaries();
     schedulePreview();
   });
 
   document.getElementById('nekoNameInput').addEventListener('input', (e) => {
     state.form.nekoName = e.target.value;
     updateAdvancedBadge();
-    updateStepperSummaries();
+    updateSummaries();
     schedulePreview();
   });
 
@@ -1674,13 +2325,13 @@ function bindEvents() {
   document.getElementById('allowActionsToggle').addEventListener('change', (e) => {
     state.form.allowActions = e.target.checked;
     updateAdvancedBadge();
-    schedulePreview();
+    fetchPreviewImmediateOrScheduled(true);
   });
 
   document.getElementById('allowKaomojiToggle').addEventListener('change', (e) => {
     state.form.allowKaomoji = e.target.checked;
     updateAdvancedBadge();
-    schedulePreview();
+    fetchPreviewImmediateOrScheduled(true);
   });
 
   document.getElementById('customNotesInput').addEventListener('input', (e) => {
@@ -1704,7 +2355,7 @@ function bindEvents() {
     state.form.cwd = nextCwd;
     try {
       await loadState(nextCwd, true);
-      showToast(state.uiLang === 'zh' ? '已重新扫描节点状态喵~' : 'Rescanned agent nodes, nya~');
+      showToast(t('rescanned'));
     } catch (err) {
       showToast(err.message, true);
     }
@@ -1713,9 +2364,7 @@ function bindEvents() {
   document.getElementById('selectDetectedBtn').addEventListener('click', () => {
     const detected = (state.serverData?.agents || []).filter((a) => a.detected).map((a) => a.id);
     state.selectedAgents = new Set(detected);
-    renderAgents();
-    updateApplyButton();
-    updateStepperSummaries();
+    syncAgentSelectionInPlace();
   });
 
   document.getElementById('selectDesktopBtn').addEventListener('click', () => {
@@ -1723,9 +2372,7 @@ function bindEvents() {
       .filter((a) => (a.surfaces || []).includes('desktop'))
       .map((a) => a.id);
     state.selectedAgents = new Set(desktop);
-    renderAgents();
-    updateApplyButton();
-    updateStepperSummaries();
+    syncAgentSelectionInPlace();
   });
 
   document.getElementById('selectCliBtn').addEventListener('click', () => {
@@ -1733,23 +2380,17 @@ function bindEvents() {
       .filter((a) => (a.surfaces || []).includes('cli'))
       .map((a) => a.id);
     state.selectedAgents = new Set(cli);
-    renderAgents();
-    updateApplyButton();
-    updateStepperSummaries();
+    syncAgentSelectionInPlace();
   });
 
   document.getElementById('selectAllBtn').addEventListener('click', () => {
     state.selectedAgents = new Set((state.serverData?.agents || []).map((a) => a.id));
-    renderAgents();
-    updateApplyButton();
-    updateStepperSummaries();
+    syncAgentSelectionInPlace();
   });
 
   document.getElementById('clearSelectBtn').addEventListener('click', () => {
     state.selectedAgents.clear();
-    renderAgents();
-    updateApplyButton();
-    updateStepperSummaries();
+    syncAgentSelectionInPlace();
   });
 
   document.getElementById('applyBtn').addEventListener('click', runApply);
@@ -1764,7 +2405,21 @@ function bindEvents() {
   });
 
   document.getElementById('closeReceiptBtn').addEventListener('click', () => {
-    document.getElementById('receiptCard').classList.add('hidden');
+    hidePanelSmoothly(document.getElementById('receiptCard'));
+  });
+
+  // Responsive thumb recalculation & Keyboard shortcuts (Alt+1..4, Esc)
+  window.addEventListener('resize', () => syncAllVisibleThumbs({ immediate: true }));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hidePanelSmoothly(document.getElementById('receiptCard'));
+      hidePanelSmoothly(document.getElementById('wpReceiptCard'));
+    } else if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      if (e.key === '1') goToStep(1);
+      else if (e.key === '2') goToStep(2);
+      else if (e.key === '3') goToStep(3);
+      else if (e.key === '4') openWallpaperView().catch((err) => showToast(err.message, true));
+    }
   });
 }
 

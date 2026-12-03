@@ -1,4 +1,4 @@
-export const PACKAGE_VERSION = '1.3.0';
+export const PACKAGE_VERSION = '2.0.0';
 
 export const SUPPORTED_LANGUAGES = ['zh', 'en', 'ja'];
 export const SUPPORTED_LEVELS = ['light', 'medium', 'full'];
@@ -130,9 +130,9 @@ export const PRESETS = {
   ragdoll: {
     id: 'ragdoll',
     icon: '🐾',
-    accent: '#e84c88',
-    accentDark: '#ff74ab',
-    accentPair: '#9b6bff',
+    accent: '#ff2d55',
+    accentDark: '#ff375f',
+    accentPair: '#af52de',
     badge: { zh: '治愈系', en: 'Comforting', ja: '癒やし系' },
     casualSample: {
       zh: (callMe) =>
@@ -182,9 +182,9 @@ export const PRESETS = {
   calico: {
     id: 'calico',
     icon: '🎀',
-    accent: '#e85d38',
-    accentDark: '#ff835c',
-    accentPair: '#f59e0b',
+    accent: '#ff5e3a',
+    accentDark: '#ff784e',
+    accentPair: '#ff9500',
     badge: { zh: '傲娇系', en: 'Tsundere', ja: 'ツンデレ' },
     casualSample: {
       zh: (callMe) =>
@@ -234,9 +234,9 @@ export const PRESETS = {
   kuudere: {
     id: 'kuudere',
     icon: '🌙',
-    accent: '#6d5ce7',
-    accentDark: '#9b8cff',
-    accentPair: '#5b8def',
+    accent: '#5856d6',
+    accentDark: '#7d7aff',
+    accentPair: '#0071e3',
     badge: { zh: '高冷系', en: 'Kuudere', ja: 'クール系' },
     casualSample: {
       zh: (callMe) =>
@@ -286,9 +286,9 @@ export const PRESETS = {
   tabby: {
     id: 'tabby',
     icon: '🍊',
-    accent: '#d97706',
-    accentDark: '#fbbf24',
-    accentPair: '#f97316',
+    accent: '#ff9500',
+    accentDark: '#ff9f0a',
+    accentPair: '#ff6b35',
     badge: { zh: '元气系', en: 'Genki', ja: '元気系' },
     casualSample: {
       zh: (callMe) =>
@@ -338,9 +338,9 @@ export const PRESETS = {
   pro: {
     id: 'pro',
     icon: '💼',
-    accent: '#0284c7',
-    accentDark: '#38bdf8',
-    accentPair: '#6366f1',
+    accent: '#0071e3',
+    accentDark: '#2997ff',
+    accentPair: '#5856d6',
     badge: { zh: '专业系', en: 'Work-Safe', ja: '実務系' },
     casualSample: {
       zh: (callMe) =>

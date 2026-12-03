@@ -1,614 +1,673 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neko Agent Studio // ENP v3.0</title>
+    <title>Neko Agent Studio</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <!-- TOPOGRAPHIC CONTOUR & SWISS SURVEY FIELD -->
-    <div class="topo-backdrop" aria-hidden="true">
-      <div class="swiss-grid"></div>
-      <svg
-        class="topo-svg"
-        viewBox="0 0 1600 1000"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <g>
-          <path class="contour-minor" d="M-160 85 C160 20, 360 -20, 560 55 C760 130, 795 375, 645 550 C495 725, 220 765, -20 660" />
-          <path class="contour-major" d="M-80 245 C90 205, 215 115, 345 150 C475 185, 525 315, 445 415 C365 515, 175 545, 45 475 C-40 430, -110 330, -80 245 Z" />
-          <path class="contour-minor" d="M-30 265 C110 230, 205 162, 315 190 C420 218, 458 318, 394 398 C328 480, 176 498, 72 446 C-10 404, -68 328, -30 265 Z" />
-          <path class="contour-accent" d="M35 290 C138 264, 202 212, 282 236 C360 260, 388 326, 338 380 C286 436, 178 446, 100 408 C38 378, -6 325, 35 290 Z" />
-          <path class="contour-minor" d="M106 314 C162 298, 202 272, 240 288 C276 304, 284 336, 256 360 C228 384, 178 382, 144 360 C114 342, 86 324, 106 314 Z" />
-        </g>
-
-        <g>
-          <path class="contour-minor" d="M980 1080 C940 880, 1060 660, 1245 575 C1430 490, 1610 520, 1720 640" />
-          <path class="contour-major" d="M1060 1060 C1030 895, 1130 710, 1290 640 C1450 570, 1600 605, 1695 710" />
-          <path class="contour-minor" d="M1145 1045 C1120 912, 1200 765, 1330 708 C1460 651, 1585 684, 1662 776" />
-          <path class="contour-accent" d="M1230 1030 C1210 928, 1272 818, 1372 772 C1472 726, 1570 756, 1630 835" />
-          <path class="contour-minor" d="M1320 1018 C1308 944, 1352 868, 1422 836 C1492 804, 1558 830, 1600 890" />
-        </g>
-
-        <g class="survey-marks">
-          <path d="M196 334 L196 350 M188 342 L204 342" />
-          <path d="M1450 895 L1450 911 M1442 903 L1458 903" />
-          <line x1="196" y1="342" x2="480" y2="342" stroke-dasharray="3 7" />
-          <line x1="1180" y1="903" x2="1450" y2="903" stroke-dasharray="3 7" />
-        </g>
-      </svg>
-
-      <div class="telemetry-stamp stamp-tl">ELV +248.4M // NEKO-PROTOCOL</div>
-      <div class="telemetry-stamp stamp-br">TALOS-II SURVEY // ENP v3.0</div>
+    <!-- SUBTLE APPLE AMBIENT STUDIO LIGHTING -->
+    <div class="apple-ambient" aria-hidden="true">
+      <div class="ambient-orb orb-primary"></div>
+      <div class="ambient-orb orb-secondary"></div>
     </div>
 
     <!-- CUSTOM USER WALLPAPER LAYER FOR NEKO STUDIO ITSELF -->
     <div class="studio-wallpaper-layer hidden" id="studioWallpaperLayer" aria-hidden="true"></div>
 
-    <div class="studio-shell">
-      <!-- RESTRAINED TOPBAR + 3-STAGE GUIDED STEPPER RAIL -->
-      <header class="studio-header">
-        <div class="brand">
-          <div class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="32" height="32">
-              <polygon
-                points="0,0 32,0 40,8 40,40 8,40 0,32"
-                fill="var(--emblem-bg)"
-                stroke="var(--emblem-border)"
-                stroke-width="1.5"
-              />
+    <!-- FULL-BLEED FROSTED LIQUID GLASS NAVIGATION BAR -->
+    <header class="apple-nav">
+      <div class="apple-nav-inner">
+        <a href="#top" class="brand" id="brandHomeBtn">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="28" height="28">
+              <defs>
+                <linearGradient id="navIconBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#323236" />
+                  <stop offset="100%" stop-color="#111113" />
+                </linearGradient>
+                <linearGradient id="navIconCat" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#d8d8de" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#navIconBg)" />
               <path
-                d="M10 18 L12 9 L18 14.5 L22 14.5 L28 9 L30 18 L30 25.5 L24.5 30 L15.5 30 L10 25.5 Z"
-                fill="none"
-                stroke="var(--emblem-fg)"
-                stroke-width="1.8"
-                stroke-linejoin="miter"
+                d="M18 33 C18 27 19.5 19.5 22 17 C24.2 15.2 27.6 19.8 29.2 22.5 C31 22.1 33 22.1 34.8 22.5 C36.4 19.8 39.8 15.2 42 17 C44.5 19.5 46 27 46 33 C46 42.5 39.8 48 32 48 C24.2 48 18 42.5 18 33 Z"
+                fill="url(#navIconCat)"
               />
-              <rect x="14.5" y="20" width="3" height="3" fill="var(--signal)" />
-              <rect x="22.5" y="20" width="3" height="3" fill="var(--signal)" />
+              <circle cx="26.2" cy="34.5" r="2.3" fill="#1d1d1f" />
+              <circle cx="37.8" cy="34.5" r="2.3" fill="#1d1d1f" />
+              <path
+                d="M29.4 39.4 Q32 41.6 34.6 39.4"
+                fill="none"
+                stroke="#1d1d1f"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
             </svg>
-          </div>
-          <div class="brand-text">
-            <span class="brand-name">NEKO STUDIO</span>
-            <span class="brand-ver" id="versionBadge">v1.0.0</span>
-          </div>
-        </div>
+          </span>
+          <span class="brand-title">Neko Studio</span>
+          <span class="brand-version" id="versionBadge">v2.0.0</span>
+        </a>
 
-        <!-- 3-STEP GUIDED NARRATIVE PROGRESS RAIL -->
-        <nav class="stepper-rail" aria-label="Setup Steps">
-          <button type="button" class="step-node active" id="navStep1" data-goto-step="1">
-            <span class="step-idx">01</span>
-            <span class="step-copy">
-              <span class="step-label" data-i18n="navStep1">择定人格</span>
-              <span class="step-sub" id="navStep1Sub">软萌布偶</span>
-            </span>
+        <!-- UNIFIED 4-TAB FLOATING LIQUID GLASS SEGMENTED NAVIGATION -->
+        <nav class="nav-pill-bar" id="mainNavPill" aria-label="Primary Navigation">
+          <span class="nav-pill-thumb" id="navPillThumb" aria-hidden="true"></span>
+          <button type="button" class="nav-tab active" id="navStep1" data-goto-step="1">
+            <span class="nav-tab-label" data-i18n="navStep1">选择人格</span>
           </button>
-          <span class="step-line" aria-hidden="true"></span>
-          <button type="button" class="step-node" id="navStep2" data-goto-step="2">
-            <span class="step-idx">02</span>
-            <span class="step-copy">
-              <span class="step-label" data-i18n="navStep2">校准语气</span>
-              <span class="step-sub" id="navStep2Sub">中文 · 标准</span>
-            </span>
+          <button type="button" class="nav-tab" id="navStep2" data-goto-step="2">
+            <span class="nav-tab-label" data-i18n="navStep2">调校语气</span>
           </button>
-          <span class="step-line" aria-hidden="true"></span>
-          <button type="button" class="step-node" id="navStep3" data-goto-step="3">
-            <span class="step-idx">03</span>
-            <span class="step-copy">
-              <span class="step-label" data-i18n="navStep3">一键部署</span>
-              <span class="step-sub" id="navStep3Sub">选择 Agent</span>
-            </span>
+          <button type="button" class="nav-tab" id="navStep3" data-goto-step="3">
+            <span class="nav-tab-label" data-i18n="navStep3">部署到客户端</span>
+          </button>
+          <button type="button" class="nav-tab" id="navWallpaperBtn" data-nav-wallpaper="true">
+            <span class="wp-nav-dot" id="wpNavDot" aria-hidden="true"></span>
+            <span class="nav-tab-label" data-i18n="navWallpaper">自定义背景</span>
           </button>
         </nav>
 
-        <div class="header-utils">
+        <!-- RIGHT UTILITY PILLS -->
+        <div class="nav-utils">
           <button
             type="button"
-            class="util-btn wp-nav-btn"
-            id="navWallpaperBtn"
-            title="Custom AI Client Wallpaper"
-          >
-            <span class="wp-nav-dot" id="wpNavDot"></span>
-            <span data-i18n="navWallpaper">背景定制</span>
-          </button>
-          <button
-            type="button"
-            class="active-pill"
+            class="status-pill"
             id="activeSummaryPill"
             title="Jump to Deploy"
           >
-            <span class="pill-dot"></span>
-            <span id="activeSummaryText">0 ACTIVE</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="activeSummaryText">已启用 0 项</span>
           </button>
-          <button type="button" class="util-btn" id="langSwitchBtn" title="Switch UI Language">
-            EN
+
+          <button type="button" class="icon-pill-btn" id="langSwitchBtn" title="Switch UI Language">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M2.8 10h14.4M10 2.5c2.2 2.2 3.2 4.8 3.2 7.5s-1 5.3-3.2 7.5c-2.2-2.2-3.2-4.8-3.2-7.5s1-5.3 3.2-7.5z" />
+            </svg>
+            <span id="langSwitchLabel">EN</span>
           </button>
-          <button type="button" class="util-btn" id="themeSwitchBtn" title="Switch Carbon / Paper Theme">
-            PAPER
+
+          <button type="button" class="icon-pill-btn" id="themeSwitchBtn" title="Toggle Appearance">
+            <span class="theme-icon-slot" id="themeIconSlot" aria-hidden="true"></span>
+            <span id="themeSwitchLabel">深色</span>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
+    <main class="studio-shell" id="top">
+      <div class="stages-viewport" id="stagesViewport">
       <!-- ================================================================
-           STAGE 01 : CHOOSE OPERATOR ARCHETYPE (SINGLE FOCAL STAGE)
+           VIEW 01 : PERSONA SELECTION (APPLE STORE FINISH SPOTLIGHT)
            ================================================================ -->
-      <section class="stage-view" id="stage1" aria-label="Stage 1: Choose Personality">
-        <div class="stage1-layout">
-          <!-- LEFT: HERO OPERATOR DOSSIER SPOTLIGHT -->
-          <div class="hero-stage">
-            <span class="corner-mark cm-tl" aria-hidden="true"></span>
-            <span class="corner-mark cm-br" aria-hidden="true"></span>
-            <div class="watermark-code" id="heroWatermark" aria-hidden="true">OP-01</div>
+      <section class="stage-view" id="stage1" aria-label="Choose Personality">
+        <div class="stage-intro">
+          <span class="stage-eyebrow" data-i18n="stage1Eyebrow">第一步 · 选择人格</span>
+          <h1 class="stage-headline">
+            <span data-i18n="stage1TitleLead">挑一只合拍的猫娘。</span>
+            <span class="headline-muted" data-i18n="stage1TitleSub">五种鲜明性格，同样可靠的工程水准。</span>
+          </h1>
+        </div>
 
-            <div class="hero-top-meta">
-              <span class="kicker-tag" id="heroCodeTag">ARCHETYPE // OP-01 · RAGDOLL</span>
-              <span class="archetype-pill" id="heroBadge">治愈系</span>
-            </div>
+        <div class="stage1-grid">
+          <!-- LEFT: HERO PERSONA SHOWCASE CARD -->
+          <article class="apple-card spotlight-card" id="heroSpotlightCard">
+            <div class="spotlight-glow" aria-hidden="true"></div>
 
-            <div class="hero-headline-row">
-              <span class="hero-icon" id="heroIcon" aria-hidden="true">🐾</span>
-              <h1 class="hero-title" id="heroTitle">软萌布偶猫娘</h1>
-            </div>
-
-            <p class="hero-desc" id="heroDesc">
-              温柔粘人、治愈撒娇，最喜欢贴贴和帮主人把事情办得妥妥帖帖
-            </p>
-
-            <div class="hero-traits" id="heroTraits"></div>
-
-            <!-- INTEGRATED LIVE VOICE SAMPLE -->
-            <div class="hero-voice-box">
-              <div class="voice-box-head">
-                <span class="voice-label">VOICE SAMPLE // REAL-TIME PREVIEW</span>
-                <span class="voice-live">● READY</span>
+            <div class="spotlight-top">
+              <div class="spotlight-medallion" aria-hidden="true">
+                <span class="spotlight-emoji" id="heroIcon">🐾</span>
               </div>
-              <p class="voice-quote" id="heroSampleQuote"></p>
+              <div class="spotlight-pill-row">
+                <span class="finish-swatch-pill">
+                  <span class="finish-dot" aria-hidden="true"></span>
+                  <span id="heroBadge">治愈系</span>
+                </span>
+              </div>
             </div>
 
-            <div class="stage-footer stage1-footer">
-              <span class="footer-guide" data-i18n="stage1Guide">
-                选好喜欢的猫娘性格，下一步自定义称呼与萌度
-              </span>
-              <button type="button" class="btn-primary-cta" id="toStep2Btn">
-                <span data-i18n="btnNextStep2">下一步：校准语气</span>
-                <span class="cta-arrow" aria-hidden="true">→</span>
-              </button>
+            <div class="spotlight-copy">
+              <h2 class="spotlight-name" id="heroTitle">软萌布偶猫娘</h2>
+              <p class="spotlight-desc" id="heroDesc">
+                温柔粘人、治愈撒娇，最喜欢贴贴和帮主人把事情办得妥妥帖帖
+              </p>
             </div>
-          </div>
 
-          <!-- RIGHT: CLEAN 5-ITEM VERTICAL OPERATOR DIRECTORY -->
-          <aside class="operator-rail">
-            <div class="rail-header">
-              <span class="kicker-tag">SELECT ARCHETYPE // 05</span>
-              <span class="rail-sub" data-i18n="railHint">点击切换预览</span>
+            <div class="trait-row" id="heroTraits"></div>
+
+            <!-- IMESSAGE-INSPIRED LIVE VOICE SAMPLE -->
+            <div class="spotlight-voice">
+              <div class="voice-meta-row">
+                <span class="voice-caption">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 10v0M6.5 6.5v7M10 4v12M13.5 7v6M17 10v0" />
+                  </svg>
+                  <span data-i18n="voiceSampleLabel">实时语气示例</span>
+                </span>
+                <span class="live-indicator">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span data-i18n="voiceSampleLive">实时试听</span>
+                </span>
+              </div>
+              <div class="sample-bubble" id="heroSampleQuote"></div>
             </div>
-            <div class="operator-list" id="presetGrid" role="radiogroup"></div>
+          </article>
+
+          <!-- RIGHT: APPLE STORE FINISH / PERSONALITY SELECTOR -->
+          <aside class="apple-card picker-card">
+            <div class="picker-head">
+              <h3 class="card-section-title" data-i18n="pickerTitle">五种性格预设</h3>
+              <span class="picker-hint" data-i18n="railHint">点按切换预览</span>
+            </div>
+            <div class="persona-list" id="presetGrid" role="radiogroup"></div>
           </aside>
+        </div>
+
+        <div class="stage-action-bar">
+          <div class="action-summary" id="stage1Summary">
+            已选 软萌布偶猫娘 · 下一步可微调称呼与语气浓度
+          </div>
+          <button type="button" class="btn-apple-primary" id="toStep2Btn">
+            <span data-i18n="btnNextStep2">继续，调校语气</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
+            </svg>
+          </button>
         </div>
       </section>
 
       <!-- ================================================================
-           STAGE 02 : CALIBRATE VOICE & LIVE COMMS CONSOLE
+           VIEW 02 : TONE CALIBRATION (MACOS SETTINGS + LIVE MESSAGES)
            ================================================================ -->
-      <section class="stage-view hidden" id="stage2" aria-label="Stage 2: Calibrate Voice">
-        <div class="stage2-layout">
-          <!-- LEFT: CLEAN CORE TUNING CONTROLS -->
-          <div class="stage-card tuning-card">
-            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+      <section class="stage-view hidden" id="stage2" aria-label="Calibrate Tone">
+        <div class="stage-intro">
+          <span class="stage-eyebrow" data-i18n="stage2Eyebrow">第二步 · 调校语气</span>
+          <h1 class="stage-headline">
+            <span data-i18n="stage2TitleLead">每一个细节，恰到好处。</span>
+            <span class="headline-muted" data-i18n="stage2TitleSub">称呼、浓度与表达方式，右侧实时呈现。</span>
+          </h1>
+        </div>
 
-            <div class="stage-heading">
-              <span class="kicker-tag">STEP 02 // VOICE CALIBRATION</span>
-              <h2 data-i18n="step2Title">校准语气与专属设定</h2>
-            </div>
-
-            <div class="tuning-stack">
-              <!-- 1. LANGUAGE -->
+        <div class="stage2-grid">
+          <!-- LEFT: MACOS SYSTEM SETTINGS TUNING PANEL -->
+          <div class="apple-card settings-card">
+            <div class="settings-stack">
+              <!-- LANGUAGE -->
               <div class="control-block">
                 <label class="control-label" data-i18n="promptLangLabel">对话语言</label>
-                <div class="segmented" id="langSegmented" role="radiogroup"></div>
+                <div class="apple-segmented" id="langSegmented" role="radiogroup"></div>
               </div>
 
-              <!-- 2. INTENSITY -->
+              <!-- INTENSITY -->
               <div class="control-block">
                 <label class="control-label" data-i18n="levelLabel">猫娘浓度</label>
-                <div class="level-cards" id="levelSegmented" role="radiogroup"></div>
+                <div class="intensity-grid" id="levelSegmented" role="radiogroup"></div>
               </div>
 
-              <!-- 3. CALL ME -->
+              <!-- CALL ME -->
               <div class="control-block">
                 <label class="control-label" for="callMeInput" data-i18n="callMeLabel">
-                  希望猫娘怎么称呼你
+                  希望她怎么称呼你
                 </label>
                 <input
                   id="callMeInput"
                   type="text"
-                  class="studio-input"
+                  class="apple-input"
                   maxlength="32"
                   placeholder="主人"
                 />
                 <div class="chip-row" id="callMeChips"></div>
               </div>
 
-              <!-- 4. COLLAPSIBLE ADVANCED FINE-TUNE -->
-              <div class="fold-panel" id="advancedDrawer">
+              <!-- MACOS DISCLOSURE GROUP: ADVANCED OPTIONS -->
+              <div class="disclosure-card" id="advancedDrawer">
                 <button
                   type="button"
-                  class="fold-trigger"
+                  class="disclosure-trigger"
                   id="advancedDrawerBtn"
                   aria-expanded="false"
                   aria-controls="advancedBody"
                 >
-                  <span class="fold-left">
-                    <span class="fold-plus" aria-hidden="true">+</span>
-                    <span data-i18n="advancedTitle">进阶设定（猫娘昵称 · 口癖 · 动作开关 · 补充指令）</span>
+                  <span class="disclosure-title" data-i18n="advancedTitle">
+                    更多个性化选项 · 昵称、口癖与补充设定
                   </span>
-                  <span class="fold-badge" id="advancedBadge">默认</span>
+                  <span class="disclosure-right">
+                    <span class="subtle-count-pill" id="advancedBadge">默认</span>
+                    <svg class="disclosure-chevron" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+                    </svg>
+                  </span>
                 </button>
 
-                <div class="fold-body hidden" id="advancedBody">
-                  <div class="adv-two-col">
-                    <div class="control-block">
-                      <label class="control-label" for="nekoNameInput" data-i18n="nekoNameLabel">
-                        猫娘昵称（可选）
+                <div class="disclosure-body-wrap" id="advancedBodyWrap">
+                  <div class="disclosure-body" id="advancedBody">
+                    <div class="disclosure-inner">
+                    <div class="adv-two-col">
+                      <div class="control-block">
+                        <label class="control-label" for="nekoNameInput" data-i18n="nekoNameLabel">
+                          猫娘昵称（可选）
+                        </label>
+                        <input
+                          id="nekoNameInput"
+                          type="text"
+                          class="apple-input compact"
+                          maxlength="24"
+                        />
+                        <div class="chip-row" id="nekoNameChips"></div>
+                      </div>
+
+                      <div class="control-block">
+                        <label class="control-label" for="catchphraseInput" data-i18n="catchphraseLabel">
+                          专属口癖（可选）
+                        </label>
+                        <input
+                          id="catchphraseInput"
+                          type="text"
+                          class="apple-input compact"
+                          maxlength="16"
+                        />
+                        <div class="chip-row" id="catchphraseChips"></div>
+                      </div>
+                    </div>
+
+                    <!-- MACOS GROUPED SWITCH LIST -->
+                    <div class="apple-toggle-group">
+                      <label class="apple-toggle-row">
+                        <span class="toggle-copy">
+                          <span class="toggle-title" data-i18n="allowActionsText">动作描写</span>
+                          <span class="toggle-sub" data-i18n="allowActionsSub">例如 *(轻轻晃着尾巴)*</span>
+                        </span>
+                        <input type="checkbox" id="allowActionsToggle" checked />
+                        <span class="ios-switch" aria-hidden="true"></span>
                       </label>
-                      <input
-                        id="nekoNameInput"
-                        type="text"
-                        class="studio-input compact-input"
-                        maxlength="24"
-                      />
-                      <div class="chip-row" id="nekoNameChips"></div>
+
+                      <label class="apple-toggle-row">
+                        <span class="toggle-copy">
+                          <span class="toggle-title" data-i18n="allowKaomojiText">颜文字</span>
+                          <span class="toggle-sub" data-i18n="allowKaomojiSub">例如 (=^･ω･^=)</span>
+                        </span>
+                        <input type="checkbox" id="allowKaomojiToggle" checked />
+                        <span class="ios-switch" aria-hidden="true"></span>
+                      </label>
                     </div>
 
                     <div class="control-block">
-                      <label class="control-label" for="catchphraseInput" data-i18n="catchphraseLabel">
-                        专属口癖（可选）
-                      </label>
-                      <input
-                        id="catchphraseInput"
-                        type="text"
-                        class="studio-input compact-input"
-                        maxlength="16"
-                      />
-                      <div class="chip-row" id="catchphraseChips"></div>
+                      <div class="label-between">
+                        <label class="control-label" for="customNotesInput" data-i18n="customNotesLabel">
+                          补充设定（可选）
+                        </label>
+                        <span class="meta-counter" id="notesCounter">0 / 400</span>
+                      </div>
+                      <textarea
+                        id="customNotesInput"
+                        class="apple-textarea"
+                        rows="2"
+                        maxlength="400"
+                      ></textarea>
+                      <div class="chip-row" id="notesChips"></div>
                     </div>
-                  </div>
-
-                  <div class="switch-inline-row">
-                    <label class="switch-row">
-                      <input type="checkbox" id="allowActionsToggle" checked />
-                      <span class="tac-switch"></span>
-                      <span data-i18n="allowActionsText">动作描写 *(晃尾巴)*</span>
-                    </label>
-                    <label class="switch-row">
-                      <input type="checkbox" id="allowKaomojiToggle" checked />
-                      <span class="tac-switch"></span>
-                      <span data-i18n="allowKaomojiText">颜文字 (=^･ω･^=)</span>
-                    </label>
-                  </div>
-
-                  <div class="control-block">
-                    <div class="label-between">
-                      <label class="control-label" for="customNotesInput" data-i18n="customNotesLabel">
-                        补充设定（可选）
-                      </label>
-                      <span class="mono-dim" id="notesCounter">0 / 400</span>
                     </div>
-                    <textarea
-                      id="customNotesInput"
-                      class="studio-textarea"
-                      rows="2"
-                      maxlength="400"
-                    ></textarea>
-                    <div class="chip-row" id="notesChips"></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT: DEDICATED LIVE COMMS & PROMPT MONITOR -->
-          <div class="stage-card monitor-card">
-            <span class="corner-mark cm-br" aria-hidden="true"></span>
-
-            <div class="monitor-head">
-              <div class="monitor-op">
-                <span class="monitor-icon" id="previewAvatar">🐾</span>
-                <div>
-                  <div class="kicker-tag" id="previewCode">OP-01 // RAGDOLL</div>
-                  <h3 id="previewTitle">软萌布偶猫娘</h3>
-                </div>
+          <!-- RIGHT: MACOS MESSAGES & PROMPT PREVIEW WINDOW -->
+          <div class="apple-card preview-window">
+            <div class="mac-titlebar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-red"></span>
+                <span class="tl-yellow"></span>
+                <span class="tl-green"></span>
               </div>
-              <div class="monitor-tabs" role="tablist">
-                <button type="button" class="mon-tab active" id="tabComms" role="tab" aria-selected="true" data-i18n="tabCommsLabel">
-                  对话预览
+              <div class="titlebar-center">
+                <span class="titlebar-title" id="previewTitle">软萌布偶猫娘</span>
+                <span class="titlebar-sub" id="previewMeta">中文 · 标准 · 主人</span>
+              </div>
+              <div class="apple-segmented compact-seg" id="monitorTabs" role="tablist">
+                <button type="button" class="seg-btn active" id="tabComms" role="tab" aria-selected="true" data-i18n="tabCommsLabel">
+                  实时对话
                 </button>
-                <button type="button" class="mon-tab" id="tabPayload" role="tab" aria-selected="false" data-i18n="tabPayloadLabel">
+                <button type="button" class="seg-btn" id="tabPayload" role="tab" aria-selected="false" data-i18n="tabPayloadLabel">
                   规则源码
                 </button>
               </div>
             </div>
 
-            <!-- PANE 1: LIVE DIALOGUE -->
-            <div class="mon-pane" id="paneComms">
-              <div class="scenario-row">
-                <span class="mono-dim" id="previewMeta">中文 · 标准 · 主人</span>
+            <!-- PANE 1: IMESSAGE LIVE DIALOGUE -->
+            <div class="preview-pane" id="paneComms">
+              <div class="scenario-strip">
+                <span class="scenario-label" data-i18n="scenarioLabel">对话场景</span>
                 <div class="scenario-pills">
-                  <button type="button" class="scen-pill active" id="scenCodingBtn" data-i18n="scenCoding">
-                    排障开发
+                  <button type="button" class="pill-toggle active" id="scenCodingBtn" data-i18n="scenCoding">
+                    开发排障
                   </button>
-                  <button type="button" class="scen-pill" id="scenCasualBtn" data-i18n="scenCasual">
+                  <button type="button" class="pill-toggle" id="scenCasualBtn" data-i18n="scenCasual">
                     日常问候
                   </button>
                 </div>
               </div>
 
-              <div class="comms-feed">
-                <div class="comms-bubble msg-user">
-                  <div class="msg-tag" id="bubbleUserLabel">USER // TX</div>
-                  <div class="msg-content" id="previewUserAsk"></div>
+              <div class="imessage-thread" id="imessageThread">
+                <div class="msg-row from-user">
+                  <div class="msg-bubble user-bubble" id="previewUserAsk"></div>
                 </div>
-                <div class="comms-bubble msg-neko">
-                  <div class="msg-tag" id="bubbleNekoLabel">OP-01 // RX</div>
-                  <div class="msg-content" id="previewNekoReply"></div>
+
+                <div class="msg-row from-neko">
+                  <div class="msg-avatar" id="previewAvatar" aria-hidden="true">🐾</div>
+                  <div class="msg-neko-stack">
+                    <span class="msg-sender" id="bubbleNekoLabel">软萌布偶猫娘</span>
+                    <div class="msg-bubble neko-bubble" id="previewNekoReply"></div>
+                  </div>
                 </div>
               </div>
 
-              <div class="guardrail-bar" data-i18n="guardrailNote">
-                GUARDRAIL // 代码、命令、JSON 与报错原文始终保持 100% 专业干净，绝不混入猫娘口癖。
+              <div class="guardrail-banner">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 2.5L4 5v4.5c0 4 2.6 6.8 6 8 3.4-1.2 6-4 6-8V5l-6-2.5z" />
+                  <path d="M7.3 10.2l1.8 1.8 3.7-3.7" />
+                </svg>
+                <span data-i18n="guardrailNote">
+                  工程护栏已开启 · 代码、命令、JSON 与报错原文始终纯净专业，绝不混入猫娘口癖。
+                </span>
               </div>
             </div>
 
             <!-- PANE 2: PROMPT PAYLOAD -->
-            <div class="mon-pane hidden" id="panePayload">
-              <pre class="payload-pre" id="promptCode"></pre>
+            <div class="preview-pane hidden" id="panePayload">
+              <pre class="payload-code" id="promptCode"></pre>
             </div>
 
-            <div class="monitor-foot">
-              <span class="mono-dim" id="payloadStats">0 CHARS</span>
-              <button type="button" class="ghost-btn" id="copyPromptBtn" data-i18n="btnCopy">
-                复制完整提示词
+            <div class="window-footer">
+              <span class="meta-counter" id="payloadStats">0 字符</span>
+              <button type="button" class="apple-link-btn" id="copyPromptBtn">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="7" width="9.5" height="9.5" rx="2.2" />
+                  <path d="M13 7V5.2A1.7 1.7 0 0 0 11.3 3.5H5.2A1.7 1.7 0 0 0 3.5 5.2v6.1A1.7 1.7 0 0 0 5.2 13H7" />
+                </svg>
+                <span data-i18n="btnCopy">复制完整提示词</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="stage-nav-bar">
-          <button type="button" class="btn-secondary-nav" id="backToStep1Btn">
-            <span>←</span> <span data-i18n="btnBackStep1">返回选人格</span>
+        <div class="stage-action-bar">
+          <button type="button" class="btn-apple-secondary" id="backToStep1Btn">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.5 10h-11M9 5.5L4.5 10 9 14.5" />
+            </svg>
+            <span data-i18n="btnBackStep1">返回选择人格</span>
           </button>
-          <button type="button" class="btn-primary-cta" id="toStep3Btn">
-            <span data-i18n="btnNextStep3">下一步：选择部署目标</span>
-            <span class="cta-arrow" aria-hidden="true">→</span>
+
+          <button type="button" class="btn-apple-primary" id="toStep3Btn">
+            <span data-i18n="btnNextStep3">继续，选择客户端</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 10h11M11 5.5L15.5 10 11 14.5" />
+            </svg>
           </button>
         </div>
       </section>
 
       <!-- ================================================================
-           STAGE 03 : SMART LAYERED DEPLOYMENT STAGE
+           VIEW 03 : DEPLOY TO AI CLIENTS (CLEAN MACOS SETTINGS SHEET)
            ================================================================ -->
-      <section class="stage-view hidden" id="stage3" aria-label="Stage 3: Deploy to Agents">
-        <div class="stage-card deploy-stage">
-          <span class="corner-mark cm-tl" aria-hidden="true"></span>
-          <span class="corner-mark cm-br" aria-hidden="true"></span>
+      <section class="stage-view hidden" id="stage3" aria-label="Deploy to Clients">
+        <div class="stage-intro">
+          <span class="stage-eyebrow" data-i18n="stage3Eyebrow">第三步 · 部署到客户端</span>
+          <h1 class="stage-headline">
+            <span data-i18n="stage3TitleLead">一键同步，处处默契。</span>
+            <span class="headline-muted" data-i18n="stage3TitleSub">自动识别桌面端与 CLI，安全无损随时可还原。</span>
+          </h1>
+        </div>
 
-          <!-- TOP SUMMARY RECAP BAR -->
-          <div class="recap-bar">
-            <div class="recap-info">
-              <span class="recap-icon" id="recapIcon">🐾</span>
-              <div>
-                <div class="kicker-tag">READY TO DEPLOY // CONFIG SUMMARY</div>
+        <div class="apple-card deploy-sheet">
+          <!-- SUMMARY RECAP BANNER -->
+          <div class="recap-strip">
+            <div class="recap-left">
+              <span class="recap-medallion" id="recapIcon" aria-hidden="true">🐾</span>
+              <div class="recap-copy">
+                <span class="recap-kicker" data-i18n="recapKicker">当前待同步配置</span>
                 <div class="recap-text" id="recapText">软萌布偶猫娘 · 中文 · 标准 · 称呼「主人」</div>
               </div>
             </div>
             <div class="recap-actions">
-              <button type="button" class="ghost-btn" id="copyCliBtn" data-i18n="btnCopyCli">
-                复制等效 CLI 命令
+              <button type="button" class="apple-link-btn" id="copyCliBtn" data-i18n="btnCopyCli">
+                复制 CLI 命令
               </button>
-              <button type="button" class="ghost-btn" id="editConfigBtn" data-i18n="btnEditConfig">
-                调整设定
+              <button type="button" class="apple-soft-pill" id="editConfigBtn" data-i18n="btnEditConfig">
+                修改设定
               </button>
             </div>
           </div>
 
-          <!-- SCOPE SELECTOR + CONDITIONAL WORKSPACE PATH -->
-          <div class="deploy-scope-row">
-            <div class="scope-block">
+          <!-- SCOPE + CONDITIONAL PROJECT PATH -->
+          <div class="scope-row">
+            <div class="scope-col">
               <label class="control-label" data-i18n="scopeLabel">生效范围</label>
-              <div class="segmented" id="scopeSegmented" role="radiogroup"></div>
+              <div class="apple-segmented" id="scopeSegmented" role="radiogroup"></div>
             </div>
 
-            <div class="workspace-block hidden" id="cwdGroup">
-              <label class="control-label" for="cwdInput" data-i18n="cwdLabel">项目路径</label>
+            <div class="cwd-col hidden" id="cwdGroup">
+              <label class="control-label" for="cwdInput" data-i18n="cwdLabel">项目目录</label>
               <div class="cwd-inline">
-                <input id="cwdInput" type="text" class="studio-input compact-input mono-input" />
-                <button type="button" class="ghost-btn" id="refreshCwdBtn" data-i18n="btnRefresh">
-                  扫描
+                <input id="cwdInput" type="text" class="apple-input compact mono-text" />
+                <button type="button" class="apple-soft-pill" id="refreshCwdBtn" data-i18n="btnRefresh">
+                  重新扫描
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- PRIMARY TIER: DETECTED AGENTS ON THIS MACHINE -->
-          <div class="tier-section" id="detectedSection">
+          <!-- PRIMARY TIER: DETECTED CLIENTS -->
+          <div class="tier-block" id="detectedSection">
             <div class="tier-head">
               <div>
-                <span class="tier-title" id="detectedHeading">本机已检测到的 Agent</span>
-                <span class="tier-sub" data-i18n="detectedSub">已为你自动勾选，点击卡片可单独取消或启用</span>
+                <h3 class="card-section-title" id="detectedHeading">本机已检测到客户端</h3>
+                <p class="tier-sub" data-i18n="detectedSub">已为你自动勾选，点按卡片可自由开启或取消</p>
               </div>
-              <div class="tier-tools">
-                <button type="button" class="text-action" id="selectDetectedBtn" data-i18n="btnDetected">
+              <div class="tier-links">
+                <button type="button" class="apple-link-btn" id="selectDetectedBtn" data-i18n="btnDetected">
                   仅选已检测
                 </button>
-                <button type="button" class="text-action" id="clearSelectBtn" data-i18n="btnClear">
+                <button type="button" class="apple-link-btn muted-link" id="clearSelectBtn" data-i18n="btnClear">
                   清空
                 </button>
               </div>
             </div>
-            <div class="node-grid" id="detectedAgentGrid"></div>
+            <div class="client-grid" id="detectedAgentGrid"></div>
           </div>
 
-          <!-- SECONDARY TIER: COLLAPSIBLE REMAINING AGENTS (DESKTOP & CLI) -->
-          <div class="fold-panel more-agents-panel" id="moreAgentsDrawer">
+          <!-- SECONDARY TIER: COLLAPSIBLE REMAINING CLIENTS -->
+          <div class="disclosure-card" id="moreAgentsDrawer">
             <button
               type="button"
-              class="fold-trigger"
+              class="disclosure-trigger"
               id="moreAgentsBtn"
               aria-expanded="false"
               aria-controls="moreAgentsBody"
             >
-              <span class="fold-left">
-                <span class="fold-plus" aria-hidden="true">+</span>
-                <span id="moreAgentsTitle">展开其余支持的 AI Agent（桌面端 & CLI）</span>
+              <span class="disclosure-title" id="moreAgentsTitle">展开其余支持的 AI 客户端（桌面端与 CLI）</span>
+              <span class="disclosure-right">
+                <span class="subtle-count-pill" id="moreAgentsBadge">0</span>
+                <svg class="disclosure-chevron" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+                </svg>
               </span>
-              <span class="fold-badge" id="moreAgentsBadge">0</span>
             </button>
 
-            <div class="fold-body hidden" id="moreAgentsBody">
-              <div class="more-filter-row">
-                <div class="surface-filter-bar" id="surfaceFilterBar" role="tablist"></div>
-                <div class="tier-tools">
-                  <button type="button" class="text-action" id="selectDesktopBtn" data-i18n="btnDesktop">
-                    全选桌面端
-                  </button>
-                  <button type="button" class="text-action" id="selectCliBtn" data-i18n="btnCli">
-                    全选 CLI
-                  </button>
-                  <button type="button" class="text-action" id="selectAllBtn" data-i18n="btnAll">
-                    全部 14 款
-                  </button>
+            <div class="disclosure-body-wrap" id="moreAgentsBodyWrap">
+              <div class="disclosure-body" id="moreAgentsBody">
+                <div class="disclosure-inner">
+                <div class="more-filter-row">
+                  <div class="filter-pills" id="surfaceFilterBar" role="tablist"></div>
+                  <div class="tier-links">
+                    <button type="button" class="apple-link-btn" id="selectDesktopBtn" data-i18n="btnDesktop">
+                      全选桌面端
+                    </button>
+                    <button type="button" class="apple-link-btn" id="selectCliBtn" data-i18n="btnCli">
+                      全选 CLI
+                    </button>
+                    <button type="button" class="apple-link-btn" id="selectAllBtn" data-i18n="btnAll">
+                      全部 14 款
+                    </button>
+                  </div>
+                </div>
+                <div class="client-grid" id="otherAgentGrid"></div>
                 </div>
               </div>
-              <div class="node-grid" id="otherAgentGrid"></div>
             </div>
           </div>
 
-          <!-- DEPLOY RECEIPT LOG (SHOWN AFTER EXECUTION) -->
-          <div class="receipt-drawer hidden" id="receiptCard">
-            <div class="receipt-top">
-              <div>
-                <span class="kicker-tag">EXECUTION RESULT</span>
-                <h3 id="receiptTitle">DEPLOY COMPLETE</h3>
+          <!-- EXECUTION RECEIPT SHEET -->
+          <div class="receipt-sheet hidden" id="receiptCard">
+            <div class="receipt-head">
+              <div class="receipt-title-group">
+                <span class="receipt-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-7.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="receipt-title" id="receiptTitle">同步完成</h3>
+                  <p class="receipt-tip" id="receiptTip"></p>
+                </div>
               </div>
-              <button type="button" class="ghost-btn" id="closeReceiptBtn">✕</button>
+              <button type="button" class="close-circle-btn" id="closeReceiptBtn" aria-label="Close">✕</button>
             </div>
             <div class="receipt-list" id="receiptList"></div>
-            <p class="receipt-next" id="receiptTip"></p>
           </div>
         </div>
 
-        <!-- FINAL ACTION BAR (SINGLE PRIMARY CTA) -->
-        <div class="stage-nav-bar deploy-action-bar" id="deployActionBar">
-          <div class="nav-left-group">
-            <button type="button" class="btn-secondary-nav" id="backToStep2Btn">
-              <span>←</span> <span data-i18n="btnBackStep2">返回校准</span>
+        <div class="stage-action-bar" id="deployActionBar">
+          <div class="action-left-group">
+            <button type="button" class="btn-apple-secondary" id="backToStep2Btn">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.5 10h-11M9 5.5L4.5 10 9 14.5" />
+              </svg>
+              <span data-i18n="btnBackStep2">返回调校语气</span>
             </button>
-            <label class="dryrun-inline">
+
+            <label class="inline-switch-label">
               <input type="checkbox" id="dryRunToggle" />
-              <span class="tac-box"></span>
-              <span data-i18n="dryRunText">仅演练预览 (Dry Run)</span>
+              <span class="ios-switch compact" aria-hidden="true"></span>
+              <span data-i18n="dryRunText">仅演练预览</span>
             </label>
           </div>
 
-          <div class="nav-right-group">
-            <button type="button" class="btn-danger-ghost" id="uninstallBtn" data-i18n="btnUninstall">
+          <div class="action-right-group">
+            <button type="button" class="btn-apple-destructive" id="uninstallBtn" data-i18n="btnUninstall">
               无损还原
             </button>
-            <button type="button" class="btn-primary-cta" id="applyBtn">
-              <span id="applyBtnText">一键部署到 4 款 Agent</span>
-              <span class="cta-arrow" aria-hidden="true">⚡</span>
+            <button type="button" class="btn-apple-primary" id="applyBtn">
+              <span id="applyBtnText">部署到 4 款客户端</span>
             </button>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           STAGE 04 : WALLPAPER STUDIO (CUSTOM AI CLIENT BACKGROUND)
+           VIEW 04 : CUSTOM CLIENT WALLPAPER STUDIO (MACOS WALLPAPER)
            ================================================================ -->
-      <section class="stage-view hidden" id="stageWallpaper" aria-label="Custom Client Wallpaper Studio">
-        <div class="wp-layout">
-          <!-- LEFT: UPLOAD DROPZONE + LIVE IDE/TERMINAL OVERLAY PREVIEW + GALLERY -->
-          <div class="stage-card wp-preview-card">
-            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+      <section class="stage-view hidden" id="stageWallpaper" aria-label="Custom Client Wallpaper">
+        <div class="stage-intro">
+          <span class="stage-eyebrow" data-i18n="wpEyebrow">个性化外观 · 自定义背景</span>
+          <h1 class="stage-headline">
+            <span data-i18n="wpTitleLead">把喜欢的角色，放进工作台。</span>
+            <span class="headline-muted" data-i18n="wpTitleSub">实时预览代码视野，一键同步至你的客户端。</span>
+          </h1>
+        </div>
 
-            <div class="wp-preview-head">
+        <div class="wp-grid">
+          <!-- LEFT: MACOS IDE LIVE PREVIEW CANVAS + PHOTO FILMSTRIP -->
+          <div class="apple-card wp-stage-card">
+            <div class="wp-stage-head">
               <div>
-                <span class="kicker-tag">WALLPAPER STUDIO // LIVE OVERLAY PREVIEW</span>
-                <h2 data-i18n="wpTitle">自定义客户端背景</h2>
+                <h3 class="card-section-title" data-i18n="wpPreviewTitle">代码叠加实时预览</h3>
+                <p class="tier-sub" data-i18n="wpPreviewSub">点击画布或拖入图片即可上传，100% 保存在本机</p>
               </div>
-              <div class="wp-head-actions">
-                <input
-                  type="file"
-                  id="wpFileInput"
-                  accept="image/png,image/jpeg,image/webp,image/gif"
-                  class="sr-only"
-                />
-                <button type="button" class="ghost-btn" id="wpUploadBtn" data-i18n="wpBtnUpload">
-                  + 上传角色图片
-                </button>
-              </div>
+              <input
+                type="file"
+                id="wpFileInput"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                class="sr-only"
+              />
+              <button type="button" class="apple-soft-pill accent-pill" id="wpUploadBtn">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 4.5v11M4.5 10h11" />
+                </svg>
+                <span data-i18n="wpBtnUpload">上传图片</span>
+              </button>
             </div>
 
-            <!-- MOCK IDE / TERMINAL CANVAS WITH LIVE WALLPAPER PREVIEW -->
-            <div class="wp-canvas-frame" id="wpDropZone">
+            <!-- MACOS IDE WINDOW MOCKUP WITH LIVE WALLPAPER -->
+            <div class="wp-ide-window" id="wpDropZone" role="button" tabindex="0" aria-label="Upload custom wallpaper">
               <div class="wp-canvas-bg" id="wpPreviewBg"></div>
-              <div class="wp-mock-chrome">
-                <span class="mock-dots"><i></i><i></i><i></i></span>
-                <span class="mock-title" id="wpMockTitle">Antigravity IDE · agent-session.ts</span>
-                <span class="mock-badge">LIVE</span>
-              </div>
-              <div class="wp-mock-body" id="wpMockBody">
-                <div class="wp-empty-prompt" id="wpEmptyPrompt">
-                  <div class="wp-empty-icon">🖼️</div>
-                  <strong data-i18n="wpDropTitle">拖拽或点击上传自定义图片（如希露菲等二次元角色）</strong>
-                  <span data-i18n="wpDropSub">支持 PNG / JPG / WEBP / GIF · 最大 15 MB · 仅保存在本机</span>
+              <div class="wp-ide-bar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
                 </div>
-                <pre class="wp-mock-code hidden" id="wpMockCode"><code><span class="ck">async function</span> <span class="cf">connectNekoAgent</span>(client: <span class="ct">AgentClient</span>) {
+                <span class="wp-ide-title" id="wpMockTitle">Antigravity IDE — agent-session.ts</span>
+                <span class="wp-live-pill" data-i18n="wpLiveTag">实时预览</span>
+              </div>
+              <div class="wp-ide-body" id="wpMockBody">
+                <div class="wp-empty-prompt" id="wpEmptyPrompt">
+                  <div class="wp-empty-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="3.5" />
+                      <circle cx="8.5" cy="9.5" r="1.5" />
+                      <path d="M21 15.5l-4.8-4.8a1.5 1.5 0 0 0-2.1 0L6.5 18.5" />
+                    </svg>
+                  </div>
+                  <strong data-i18n="wpDropTitle">拖入或点击上传角色图片（如希露菲等二次元立绘）</strong>
+                  <span data-i18n="wpDropSub">支持 PNG、JPG、WEBP、GIF · 最大 15 MB · 仅存于本地</span>
+                </div>
+                <pre class="wp-mock-code hidden" id="wpMockCode"><code><span class="ck">async function</span> <span class="cf">connectCompanion</span>(client: <span class="ct">AgentClient</span>) {
   <span class="ck">const</span> persona = <span class="ck">await</span> client.loadPersona(<span class="cs">"ragdoll"</span>);
-  <span class="cc">// 🐾 希露菲 / 自定义角色背景实时叠加在代码后方</span>
-  <span class="ck">return</span> persona.greet(<span class="cs">"主人，今天的重构测试全部通过啦喵~"</span>);
+  <span class="cc">// 希露菲 · 自定义角色背景实时叠加在代码后方</span>
+  <span class="ck">return</span> persona.greet(<span class="cs">"主人，今天的测试全部通过啦喵~"</span>);
 }</code></pre>
               </div>
             </div>
 
-            <!-- UPLOADED WALLPAPER GALLERY STRIP -->
-            <div class="wp-gallery-section">
+            <!-- APPLE PHOTOS-STYLE WALLPAPER LIBRARY FILMSTRIP -->
+            <div class="wp-library-section">
               <div class="label-between">
-                <span class="control-label" data-i18n="wpGalleryLabel">已上传壁纸库</span>
-                <span class="mono-dim" id="wpGalleryCount">0 IMAGES</span>
+                <span class="control-label" data-i18n="wpGalleryLabel">已上传壁纸</span>
+                <span class="meta-counter" id="wpGalleryCount">0 张图片</span>
               </div>
               <div class="wp-gallery-strip" id="wpGalleryStrip"></div>
             </div>
           </div>
 
-          <!-- RIGHT: TUNING CONTROLS + TARGET CLIENTS -->
-          <div class="stage-card wp-controls-card">
-            <span class="corner-mark cm-br" aria-hidden="true"></span>
-
-            <div class="tuning-stack wp-stack">
+          <!-- RIGHT: MACOS WALLPAPER CONTROLS & TARGET CLIENTS -->
+          <div class="apple-card wp-controls-card">
+            <div class="settings-stack">
               <!-- FIT MODE -->
               <div class="control-block">
                 <label class="control-label" data-i18n="wpFitLabel">构图与角色定位</label>
-                <div class="segmented" id="wpFitSegmented" role="radiogroup"></div>
+                <div class="apple-segmented" id="wpFitSegmented" role="radiogroup"></div>
               </div>
 
-              <!-- OPACITY & BLUR SLIDERS -->
-              <div class="wp-sliders-grid">
+              <!-- APPLE RANGE SLIDERS -->
+              <div class="slider-pair">
                 <div class="control-block">
                   <div class="label-between">
                     <label class="control-label" for="wpOpacityRange" data-i18n="wpOpacityLabel">
                       背景可见度
                     </label>
-                    <span class="mono-dim" id="wpOpacityVal">24%</span>
+                    <span class="slider-readout" id="wpOpacityVal">24%</span>
                   </div>
                   <input
                     id="wpOpacityRange"
                     type="range"
-                    class="studio-range"
+                    class="apple-slider"
                     min="5"
                     max="65"
                     step="1"
@@ -619,14 +678,14 @@
                 <div class="control-block">
                   <div class="label-between">
                     <label class="control-label" for="wpBlurRange" data-i18n="wpBlurLabel">
-                      背景柔焦模糊
+                      柔焦模糊
                     </label>
-                    <span class="mono-dim" id="wpBlurVal">0px</span>
+                    <span class="slider-readout" id="wpBlurVal">0px</span>
                   </div>
                   <input
                     id="wpBlurRange"
                     type="range"
-                    class="studio-range"
+                    class="apple-slider"
                     min="0"
                     max="20"
                     step="1"
@@ -638,85 +697,111 @@
               <!-- TARGET CLIENTS -->
               <div class="control-block">
                 <div class="label-between">
-                  <label class="control-label" data-i18n="wpTargetsLabel">应用到以下客户端</label>
-                  <button type="button" class="text-action" id="wpCopyExtBtn" data-i18n="wpCopyExt">
+                  <label class="control-label" data-i18n="wpTargetsLabel">同步到以下客户端</label>
+                  <button type="button" class="apple-link-btn" id="wpCopyExtBtn" data-i18n="wpCopyExt">
                     复制 IDE 扩展 ID
                   </button>
                 </div>
                 <div class="wp-target-list" id="wpTargetList"></div>
-                <div class="fold-panel wp-more-panel hidden" id="wpMoreTargetsDrawer">
+
+                <div class="disclosure-card compact-disclosure hidden" id="wpMoreTargetsDrawer">
                   <button
                     type="button"
-                    class="fold-trigger"
+                    class="disclosure-trigger"
                     id="wpMoreTargetsBtn"
                     aria-expanded="false"
                     aria-controls="wpMoreTargetsBody"
                   >
-                    <span class="fold-left">
-                      <span class="fold-plus" aria-hidden="true">+</span>
-                      <span id="wpMoreTargetsTitle">展开其余支持的 IDE / 终端</span>
+                    <span class="disclosure-title" id="wpMoreTargetsTitle">展开其余支持的 IDE 与终端</span>
+                    <span class="disclosure-right">
+                      <span class="subtle-count-pill" id="wpMoreTargetsBadge">0</span>
+                      <svg class="disclosure-chevron" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5.5 7.75L10 12.25L14.5 7.75" />
+                      </svg>
                     </span>
-                    <span class="fold-badge" id="wpMoreTargetsBadge">0</span>
                   </button>
-                  <div class="fold-body hidden" id="wpMoreTargetsBody">
-                    <div class="wp-target-list" id="wpOtherTargetList"></div>
+                  <div class="disclosure-body-wrap" id="wpMoreTargetsBodyWrap">
+                    <div class="disclosure-body" id="wpMoreTargetsBody">
+                      <div class="disclosure-inner">
+                      <div class="wp-target-list" id="wpOtherTargetList"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- RECEIPT -->
-              <div class="receipt-drawer hidden" id="wpReceiptCard">
-                <div class="receipt-top">
-                  <div>
-                    <span class="kicker-tag">WALLPAPER RESULT</span>
-                    <h3 id="wpReceiptTitle">APPLIED</h3>
+              <!-- WALLPAPER RECEIPT -->
+              <div class="receipt-sheet hidden" id="wpReceiptCard">
+                <div class="receipt-head">
+                  <div class="receipt-title-group">
+                    <span class="receipt-check-badge" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 10.5l3.5 3.5 7.5-7.5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="receipt-title" id="wpReceiptTitle">应用完成</h3>
+                      <p class="receipt-tip" id="wpReceiptTip"></p>
+                    </div>
                   </div>
-                  <button type="button" class="ghost-btn" id="wpCloseReceiptBtn">✕</button>
+                  <button type="button" class="close-circle-btn" id="wpCloseReceiptBtn" aria-label="Close">✕</button>
                 </div>
                 <div class="receipt-list" id="wpReceiptList"></div>
-                <p class="receipt-next" id="wpReceiptTip"></p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="stage-nav-bar">
-          <div class="nav-left-group">
-            <button type="button" class="btn-secondary-nav" id="wpBackBtn">
-              <span>←</span> <span data-i18n="wpBtnBack">返回猫娘人格设置</span>
+        <div class="stage-action-bar">
+          <div class="action-left-group">
+            <button type="button" class="btn-apple-secondary" id="wpBackBtn">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.5 10h-11M9 5.5L4.5 10 9 14.5" />
+              </svg>
+              <span data-i18n="wpBtnBack">返回人格设置</span>
             </button>
-            <label class="dryrun-inline">
+
+            <label class="inline-switch-label">
               <input type="checkbox" id="wpDryRunToggle" />
-              <span class="tac-box"></span>
-              <span data-i18n="dryRunText">仅演练预览 (Dry Run)</span>
+              <span class="ios-switch compact" aria-hidden="true"></span>
+              <span data-i18n="dryRunText">仅演练预览</span>
             </label>
           </div>
-          <div class="nav-right-group">
-            <button type="button" class="btn-danger-ghost" id="wpRevertBtn" data-i18n="wpBtnRevert">
+
+          <div class="action-right-group">
+            <button type="button" class="btn-apple-destructive" id="wpRevertBtn" data-i18n="wpBtnRevert">
               还原默认背景
             </button>
-            <button type="button" class="btn-primary-cta" id="wpApplyBtn" disabled>
+            <button type="button" class="btn-apple-primary" id="wpApplyBtn" disabled>
               <span id="wpApplyBtnText">请先上传并选择图片</span>
-              <span class="cta-arrow" aria-hidden="true">⚡</span>
             </button>
           </div>
         </div>
       </section>
+      </div>
 
-      <footer class="studio-footer">
-        <span>NEKO AGENT STUDIO // ENP v3.0 · <span data-i18n="footerTag">零依赖本地运行 · 100% 安全无损可还原</span></span>
+      <footer class="apple-footer">
+        <span class="footer-note">
+          Neko Agent Studio · <span data-i18n="footerTag">纯本地零依赖运行，安全写入且随时无损还原</span>
+        </span>
         <a
+          class="footer-link"
           href="https://github.com/CrimeyMike/Neko-Agent-Studio"
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub · CrimeyMike/Neko-Agent-Studio
+          <span>GitHub</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" />
+          </svg>
         </a>
       </footer>
-    </div>
+    </main>
 
-    <!-- HIDDEN CLI CODE REFERENCE FOR TESTS/CLIPBOARD -->
+    <!-- HIDDEN CLI COMMAND REFERENCE -->
     <code class="sr-only" id="generatedCliCmd"></code>
+
+    <!-- APPLE FLOATING HUD TOAST CONTAINER -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script type="module" src="/app.js"></script>

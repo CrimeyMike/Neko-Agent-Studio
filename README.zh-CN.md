@@ -36,50 +36,50 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 ---
 
-## 📸 可视化面板实机预览（三幕聚焦引导控制台）
+## 📸 可视化面板实机预览（完整 Apple 人机界面设计语言）
 
-运行一条命令即可在本地（`127.0.0.1`）拉起 **Neko Agent Studio** —— 基于 **Endfield Neko Protocol (ENP v3.0)** 打造，告别繁杂平铺大表单，采用**一屏一焦点、留白充沛的等高线工业美学**与三阶叙事引导（`01 择定人格 → 02 校准语气 → 03 一键部署`）。
+运行一条命令即可在本地（`127.0.0.1`）拉起 **Neko Agent Studio** —— 完整遵循 **Apple Human Interface Guidelines（macOS Sequoia / Liquid Glass）** 打造：原汁原味的 **Apple Studio Light（浅色银白）** 与 **Obsidian Dark（曜石纯黑）** 双外观、Apple Focus 风格矢量人格徽章、带真实物理滑块的液态玻璃分段导航，以及清晰克制的四视图体验（`选择人格 · 调校语气 · 部署到客户端 · 自定义背景`）。
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/studio-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/studio-light.png" />
-    <img src="./docs/assets/studio-dark.png" alt="Neko Agent Studio 可视化控制台" width="96%" />
+    <img src="./docs/assets/studio-light.png" alt="Neko Agent Studio 可视化控制台" width="96%" />
   </picture>
 </div>
 
 <details open>
-<summary>🎬 浏览三幕聚焦流程与双工业主题（<strong>⚡ Endfield Carbon 暗夜碳黑</strong> · <strong>📐 Talos Paper 工业陶白</strong>）</summary>
+<summary>🎬 浏览全套 Apple 风格视图与双外观（<strong>浅色 Studio Light</strong> · <strong>深色 Obsidian Dark</strong>）</summary>
 <br />
 <table>
   <tr>
-    <th align="center">01 · 择定人格舞台（暗夜碳黑）</th>
-    <th align="center">01 · 择定人格舞台（工业陶白）</th>
+    <th align="center">01 · 选择人格（浅色 Studio Light）</th>
+    <th align="center">01 · 选择人格（深色 Obsidian Dark）</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/studio-dark.png" alt="第 1 幕 暗夜碳黑" /></td>
-    <td><img src="./docs/assets/studio-light.png" alt="第 1 幕 工业陶白" /></td>
+    <td><img src="./docs/assets/studio-light.png" alt="第 1 幕 浅色模式" /></td>
+    <td><img src="./docs/assets/studio-dark.png" alt="第 1 幕 深色模式" /></td>
   </tr>
   <tr>
-    <th align="center">02 · 校准语气与实时通信终端</th>
-    <th align="center">03 · 智能分层一键部署（桌面端 & CLI）</th>
+    <th align="center">02 · 调校语气与 iMessage 实时对话窗</th>
+    <th align="center">03 · 桌面端 & CLI 客户端一键同步</th>
   </tr>
   <tr>
-    <td><img src="./docs/assets/stage-2-dark.png" alt="第 2 幕 校准语气" /></td>
-    <td><img src="./docs/assets/stage-3-dark.png" alt="第 3 幕 一键部署" /></td>
+    <td><img src="./docs/assets/stage-2-light.png" alt="第 2 幕 调校语气" /></td>
+    <td><img src="./docs/assets/stage-3-light.png" alt="第 3 幕 部署到客户端" /></td>
   </tr>
 </table>
 </details>
 
-### 🖼️ v1.3.0 新增 · 一键自定义 AI 客户端背景
+### 🖼️ 一键自定义 AI 客户端背景
 
-点击顶部 **`背景定制`**，直接上传你喜欢的二次元角色立绘或壁纸（比如希露菲等任意本地 `PNG` / `JPG` / `WEBP` / `GIF` 图片），在代码叠加画布中实时调节 **可见度**、**柔焦模糊** 与 **构图定位**（`全屏铺满` / `右下立绘` / `居中适应`），一键同步到 **Neko Agent Studio**、**Windows Terminal**、**Kitty**、**Ghostty** 以及 **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro**（通过官方 `User/settings.json` 与自动备份安全写入，绝不篡改软件签名本体，随时一键无损还原！）。
+点击顶部液态玻璃导航中的 **`自定义背景`**，直接上传你喜欢的二次元角色立绘或壁纸（比如希露菲等任意本地 `PNG` / `JPG` / `WEBP` / `GIF` 图片），在 macOS IDE 实时代码视野中调节 **背景可见度**、**柔焦模糊** 与 **构图定位**（`全屏铺满` / `右下立绘` / `居中适应`），一键同步到 **Neko Agent Studio**（自动开启毛玻璃通透质感）、**Windows Terminal**、**Kitty**、**Ghostty** 以及 **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro**（通过官方 `User/settings.json` 与自动备份安全写入，绝不篡改软件签名本体，随时一键无损还原！）。
 
 <div align="center">
-  <img src="./docs/assets/wallpaper-studio-dark.png" alt="一键自定义 AI 客户端背景" width="96%" />
+  <img src="./docs/assets/wallpaper-studio-light.png" alt="一键自定义 AI 客户端背景" width="96%" />
 </div>
 
-> 🎨 遵循 **Endfield Neko Protocol (ENP v3.0)** 高级视觉引导与终末地工业机能设计规范（矢量等高线地形、45° 切角几何、单屏单一主焦点法则）。查看完整设计系统文档：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
+> 🎨 完整遵循 **Apple Human Interface Design System (v2.0)**（平面几何、液态玻璃材质、Apple 编排文案与弹簧动效物理）。查看完整设计系统规范：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
 
 ---
 
@@ -87,7 +87,7 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 | 特性 | 亮点说明 |
 | :--- | :--- |
-| 🎨 **高颜值可视化控制台** | 本地打开即用，Endfield Carbon 暗夜碳黑 / Talos Paper 工业陶白双主题、三幕聚焦引导、实时通信终端模拟器、随性格联动的主题色，以及每个 Agent 独立的 **应用 / 还原**。 |
+| 🎨 **完整 Apple 风格可视化面板** | 本地打开即用，Studio Light 浅色银白 / Obsidian Dark 曜石纯黑双外观、液态玻璃导航与真实滑块动效、Apple Focus 矢量人格徽章、iMessage 实时对话窗，以及每个客户端独立的 **应用 / 还原**。 |
 | 🖼️ **自定义 AI 客户端背景** | 支持手动上传本地二次元角色立绘 / 自定义图片（纯本地保存），代码叠加实时预览、**右下立绘 / 全屏铺满 / 居中适应** 构图与透明度调节，一键同步并无损还原 10 款 IDE 与终端背景！ |
 | 🖥️ **桌面端 & CLI 全家桶** | **14 款主流 AI 工具**全部支持 **全局（Global）+ 项目（Project）** 双模式一键应用：Antigravity、Claude、Codex、Cursor、VS Code Copilot、Windsurf、Trae IDE、Kiro IDE、Zed、Cline、Roo Code、Gemini CLI、OpenCode CLI、Qwen Code CLI。 |
 | 🎀 **5 种鲜活猫娘性格** | 软萌布偶、傲娇三花、高冷黑猫、元气橘猫、职场轻猫娘，台词灵魂各具特色，随时一键切换！ |
