@@ -71,6 +71,14 @@ npx github:CrimeyMike/Neko-Agent-Studio
 </table>
 </details>
 
+### 🖼️ v1.3.0 新增 · 一键自定义 AI 客户端背景
+
+点击顶部 **`背景定制`**，直接上传你喜欢的二次元角色立绘或壁纸（比如希露菲等任意本地 `PNG` / `JPG` / `WEBP` / `GIF` 图片），在代码叠加画布中实时调节 **可见度**、**柔焦模糊** 与 **构图定位**（`全屏铺满` / `右下立绘` / `居中适应`），一键同步到 **Neko Agent Studio**、**Windows Terminal**、**Kitty**、**Ghostty** 以及 **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro**（通过官方 `User/settings.json` 与自动备份安全写入，绝不篡改软件签名本体，随时一键无损还原！）。
+
+<div align="center">
+  <img src="./docs/assets/wallpaper-studio-dark.png" alt="一键自定义 AI 客户端背景" width="96%" />
+</div>
+
 > 🎨 遵循 **Endfield Neko Protocol (ENP v3.0)** 高级视觉引导与终末地工业机能设计规范（矢量等高线地形、45° 切角几何、单屏单一主焦点法则）。查看完整设计系统文档：[docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md)。
 
 ---
@@ -79,7 +87,8 @@ npx github:CrimeyMike/Neko-Agent-Studio
 
 | 特性 | 亮点说明 |
 | :--- | :--- |
-| 🎨 **高颜值可视化控制台** | 本地打开即用，自带实时对话气泡模拟器、随性格联动的主题色、樱花亮色 / 暗夜黑猫双主题、一键生成并复制 CLI 命令，以及每个 Agent 独立的 **⚡ 应用 / ✕ 还原**。 |
+| 🎨 **高颜值可视化控制台** | 本地打开即用，Endfield Carbon 暗夜碳黑 / Talos Paper 工业陶白双主题、三幕聚焦引导、实时通信终端模拟器、随性格联动的主题色，以及每个 Agent 独立的 **应用 / 还原**。 |
+| 🖼️ **自定义 AI 客户端背景** | 支持手动上传本地二次元角色立绘 / 自定义图片（纯本地保存），代码叠加实时预览、**右下立绘 / 全屏铺满 / 居中适应** 构图与透明度调节，一键同步并无损还原 10 款 IDE 与终端背景！ |
 | 🖥️ **桌面端 & CLI 全家桶** | **14 款主流 AI 工具**全部支持 **全局（Global）+ 项目（Project）** 双模式一键应用：Antigravity、Claude、Codex、Cursor、VS Code Copilot、Windsurf、Trae IDE、Kiro IDE、Zed、Cline、Roo Code、Gemini CLI、OpenCode CLI、Qwen Code CLI。 |
 | 🎀 **5 种鲜活猫娘性格** | 软萌布偶、傲娇三花、高冷黑猫、元气橘猫、职场轻猫娘，台词灵魂各具特色，随时一键切换！ |
 | 🎚️ **自由细调你的专属猫娘** | 3 档猫娘浓度（微甜 / 标准 / 全糖）、中 / 英 / 日三语提示词、专属称呼（`主人` / `前辈` / `Master` / `ご主人様`）、猫娘昵称、自定义口癖、动作描写与颜文字开关、自由补充设定。 |

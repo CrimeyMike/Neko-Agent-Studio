@@ -19,6 +19,15 @@ import {
   renderPersonaPrompt,
   renderSamplePreview,
 } from './presets.js';
+import {
+  MAX_WALLPAPER_BYTES,
+  applyWallpaper,
+  deleteWallpaper,
+  listWallpaperState,
+  resolveWallpaperFile,
+  revertWallpaper,
+  saveUploadedWallpaper,
+} from './wallpaper.js';
 
 let seaModulePromise = null;
 
@@ -82,6 +91,24 @@ function sendJson(res, statusCode, payload) {
     'X-Content-Type-Options': 'nosniff',
   });
   res.end(body);
+}
+
+function readRawBody(req, maxBytes = MAX_WALLPAPER_BYTES) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > maxBytes) {
+        reject(new Error('Image exceeds maximum size of 15 MB.'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
 }
 
 function readJsonBody(req) {
@@ -187,6 +214,7 @@ export function createStudioServer({
       if (req.method === 'GET' && pathname === '/api/state') {
         const targetCwd = resolveSafeCwd(url.searchParams.get('cwd'), cwd);
         const agents = inspectStatus({ homeDir, cwd: targetCwd });
+        const wallpaperState = listWallpaperState({ homeDir });
         sendJson(res, 200, {
           ok: true,
           version: PACKAGE_VERSION,
@@ -198,7 +226,102 @@ export function createStudioServer({
           levels: LEVELS,
           agents,
           activeConfig: findActiveConfig(agents),
+          studioWallpaper: wallpaperState.studio,
         });
+        return;
+      }
+
+      if (req.method === 'GET' && pathname === '/api/wallpapers') {
+        const wallpaperState = listWallpaperState({ homeDir });
+        sendJson(res, 200, { ok: true, ...wallpaperState });
+        return;
+      }
+
+      if (req.method === 'GET' && pathname.startsWith('/api/wallpapers/file/')) {
+        const id = decodeURIComponent(pathname.slice('/api/wallpapers/file/'.length));
+        const resolved = resolveWallpaperFile({ id, homeDir });
+        const data = fs.readFileSync(resolved.filePath);
+        res.writeHead(200, {
+          'Content-Type': resolved.mimeType,
+          'Content-Length': data.length,
+          'Cache-Control': 'private, max-age=3600',
+          'X-Content-Type-Options': 'nosniff',
+        });
+        res.end(data);
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/api/wallpapers/upload') {
+        const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+        let buffer;
+        let filename = 'wallpaper.png';
+        let mimeType = contentType;
+
+        if (contentType === 'application/json') {
+          const body = await readJsonBody(req);
+          if (typeof body.dataUrl === 'string') {
+            const match = body.dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+            if (!match) throw new Error('Invalid image data URL.');
+            mimeType = match[1];
+            buffer = Buffer.from(match[2], 'base64');
+          } else if (typeof body.base64 === 'string') {
+            mimeType = body.mimeType || 'image/png';
+            buffer = Buffer.from(body.base64, 'base64');
+          } else {
+            throw new Error('Missing image payload.');
+          }
+          filename = body.filename || filename;
+        } else {
+          buffer = await readRawBody(req, MAX_WALLPAPER_BYTES);
+          const rawHeaderName = req.headers['x-filename'];
+          if (typeof rawHeaderName === 'string' && rawHeaderName.trim()) {
+            try {
+              filename = decodeURIComponent(rawHeaderName.trim());
+            } catch {
+              filename = rawHeaderName.trim();
+            }
+          }
+        }
+
+        const saved = saveUploadedWallpaper({ filename, mimeType, buffer, homeDir });
+        const wallpaperState = listWallpaperState({ homeDir });
+        sendJson(res, 200, { ok: true, wallpaper: saved, ...wallpaperState });
+        return;
+      }
+
+      if (req.method === 'DELETE' && pathname.startsWith('/api/wallpapers/')) {
+        const id = decodeURIComponent(pathname.slice('/api/wallpapers/'.length));
+        deleteWallpaper({ id, homeDir });
+        const wallpaperState = listWallpaperState({ homeDir });
+        sendJson(res, 200, { ok: true, ...wallpaperState });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/api/wallpapers/apply') {
+        const body = await readJsonBody(req);
+        const outcome = applyWallpaper({
+          wallpaperId: body.wallpaperId,
+          targetIds: body.targetIds,
+          opacity: body.opacity,
+          blur: body.blur,
+          fit: body.fit,
+          homeDir,
+          dryRun: Boolean(body.dryRun),
+        });
+        const wallpaperState = listWallpaperState({ homeDir });
+        sendJson(res, 200, { ok: true, outcome, ...wallpaperState });
+        return;
+      }
+
+      if (req.method === 'POST' && pathname === '/api/wallpapers/revert') {
+        const body = await readJsonBody(req);
+        const outcome = revertWallpaper({
+          targetIds: Array.isArray(body.targetIds) && body.targetIds.length > 0 ? body.targetIds : undefined,
+          homeDir,
+          dryRun: Boolean(body.dryRun),
+        });
+        const wallpaperState = listWallpaperState({ homeDir });
+        sendJson(res, 200, { ok: true, outcome, ...wallpaperState });
         return;
       }
 
@@ -282,7 +405,12 @@ export function createStudioServer({
 
       sendJson(res, 404, { ok: false, error: 'Not found' });
     } catch (err) {
-      const status = err && /Unknown|Unsupported|Invalid|Please select/.test(err.message) ? 400 : 500;
+      const status =
+        err && /Unknown|Unsupported|Invalid|Please select|Empty|exceeds|not found|Missing/i.test(err.message)
+          ? err.message.includes('not found')
+            ? 404
+            : 400
+          : 500;
       sendJson(res, status, { ok: false, error: err?.message || 'Internal server error' });
     }
   });

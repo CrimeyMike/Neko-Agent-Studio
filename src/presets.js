@@ -1,4 +1,4 @@
-export const PACKAGE_VERSION = '1.2.0';
+export const PACKAGE_VERSION = '1.3.0';
 
 export const SUPPORTED_LANGUAGES = ['zh', 'en', 'ja'];
 export const SUPPORTED_LEVELS = ['light', 'medium', 'full'];

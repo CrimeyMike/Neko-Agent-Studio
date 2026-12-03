@@ -71,6 +71,14 @@ Launch **Neko Agent Studio** locally (`127.0.0.1`) — redesigned around **Endfi
 </table>
 </details>
 
+### 🖼️ New in v1.3.0 · Custom Client Wallpaper Studio
+
+Upload your favorite anime character or illustration (e.g., Sylphy / 希露菲 or any local `PNG`/`JPG`/`WEBP`/`GIF`), preview it live behind mock IDE code, tune **Opacity**, **Blur**, and **Fit Mode** (`Fullscreen Cover` / `Corner Portrait` / `Centered Contain`), and apply or revert in one click across **Neko Agent Studio**, **Windows Terminal**, **Kitty**, **Ghostty**, and **Antigravity IDE / VS Code / Cursor / Windsurf / Trae / Kiro** (safely via `User/settings.json` with automatic backups — zero tampering with signed app files!).
+
+<div align="center">
+  <img src="./docs/assets/wallpaper-studio-dark.png" alt="Custom Client Wallpaper Studio" width="96%" />
+</div>
+
 > 🎨 Built on the **Endfield Neko Protocol (ENP v3.0)** guided visual hierarchy & tactical industrial design system (topographic SVG contours, 45° chamfered panels, single-focal-CTA grammar). Read the full specification in [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md).
 
 ---
@@ -79,7 +87,8 @@ Launch **Neko Agent Studio** locally (`127.0.0.1`) — redesigned around **Endfi
 
 | Feature | What You Get |
 | :--- | :--- |
-| 🎨 **Visual Control Studio** | Local web dashboard (`127.0.0.1`) with live chat-bubble simulator, dynamic persona accent themes, Sakura Light / Midnight Dark mode, one-click CLI command builder, and per-agent Apply & Revert. |
+| 🎨 **Visual Control Studio** | Local web dashboard (`127.0.0.1`) with Endfield Carbon / Talos Paper themes, 3-stage guided flow, live comms simulator, dynamic persona accent colors, and per-agent Apply & Revert. |
+| 🖼️ **Custom Client Wallpapers** | Upload any custom character art (`PNG`/`JPG`/`WEBP`/`GIF`, stored 100% locally), live-preview code overlay with `Cover` / `Corner Portrait` / `Contain` modes, and one-click sync & revert across 10 AI IDEs & terminals. |
 | 🖥️ **Desktop & CLI Unified** | **14 major AI tools** supported across **both Global and Project scopes**—Antigravity, Claude, Codex, Cursor, VS Code Copilot, Windsurf, Trae IDE, Kiro IDE, Zed, Cline, Roo Code, Gemini CLI, OpenCode CLI, and Qwen Code CLI. |
 | 🎀 **5 Handcrafted Personas** | Soft Ragdoll, Tsundere Calico, Cool Black Cat, Energetic Orange Tabby, and Work-Safe Pro Neko—each with tailored traits, mannerisms, and dialogue samples. |
 | 🎚️ **Deep Customization** | 3 intensity levels (`light` / `medium` / `full`), trilingual prompts (`zh` / `en` / `ja`), custom form of address, catgirl nickname, custom catchphrase, action/kaomoji toggles, and free-form extra notes. |

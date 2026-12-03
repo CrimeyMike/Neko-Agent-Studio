@@ -46,6 +46,9 @@
       <div class="telemetry-stamp stamp-br">TALOS-II SURVEY // ENP v3.0</div>
     </div>
 
+    <!-- CUSTOM USER WALLPAPER LAYER FOR NEKO STUDIO ITSELF -->
+    <div class="studio-wallpaper-layer hidden" id="studioWallpaperLayer" aria-hidden="true"></div>
+
     <div class="studio-shell">
       <!-- RESTRAINED TOPBAR + 3-STAGE GUIDED STEPPER RAIL -->
       <header class="studio-header">
@@ -103,6 +106,15 @@
         </nav>
 
         <div class="header-utils">
+          <button
+            type="button"
+            class="util-btn wp-nav-btn"
+            id="navWallpaperBtn"
+            title="Custom AI Client Wallpaper"
+          >
+            <span class="wp-nav-dot" id="wpNavDot"></span>
+            <span data-i18n="navWallpaper">背景定制</span>
+          </button>
           <button
             type="button"
             class="active-pill"
@@ -508,6 +520,183 @@
             </button>
             <button type="button" class="btn-primary-cta" id="applyBtn">
               <span id="applyBtnText">一键部署到 4 款 Agent</span>
+              <span class="cta-arrow" aria-hidden="true">⚡</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           STAGE 04 : WALLPAPER STUDIO (CUSTOM AI CLIENT BACKGROUND)
+           ================================================================ -->
+      <section class="stage-view hidden" id="stageWallpaper" aria-label="Custom Client Wallpaper Studio">
+        <div class="wp-layout">
+          <!-- LEFT: UPLOAD DROPZONE + LIVE IDE/TERMINAL OVERLAY PREVIEW + GALLERY -->
+          <div class="stage-card wp-preview-card">
+            <span class="corner-mark cm-tl" aria-hidden="true"></span>
+
+            <div class="wp-preview-head">
+              <div>
+                <span class="kicker-tag">WALLPAPER STUDIO // LIVE OVERLAY PREVIEW</span>
+                <h2 data-i18n="wpTitle">自定义客户端背景</h2>
+              </div>
+              <div class="wp-head-actions">
+                <input
+                  type="file"
+                  id="wpFileInput"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  class="sr-only"
+                />
+                <button type="button" class="ghost-btn" id="wpUploadBtn" data-i18n="wpBtnUpload">
+                  + 上传角色图片
+                </button>
+              </div>
+            </div>
+
+            <!-- MOCK IDE / TERMINAL CANVAS WITH LIVE WALLPAPER PREVIEW -->
+            <div class="wp-canvas-frame" id="wpDropZone">
+              <div class="wp-canvas-bg" id="wpPreviewBg"></div>
+              <div class="wp-mock-chrome">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-title" id="wpMockTitle">Antigravity IDE · agent-session.ts</span>
+                <span class="mock-badge">LIVE</span>
+              </div>
+              <div class="wp-mock-body" id="wpMockBody">
+                <div class="wp-empty-prompt" id="wpEmptyPrompt">
+                  <div class="wp-empty-icon">🖼️</div>
+                  <strong data-i18n="wpDropTitle">拖拽或点击上传自定义图片（如希露菲等二次元角色）</strong>
+                  <span data-i18n="wpDropSub">支持 PNG / JPG / WEBP / GIF · 最大 15 MB · 仅保存在本机</span>
+                </div>
+                <pre class="wp-mock-code hidden" id="wpMockCode"><code><span class="ck">async function</span> <span class="cf">connectNekoAgent</span>(client: <span class="ct">AgentClient</span>) {
+  <span class="ck">const</span> persona = <span class="ck">await</span> client.loadPersona(<span class="cs">"ragdoll"</span>);
+  <span class="cc">// 🐾 希露菲 / 自定义角色背景实时叠加在代码后方</span>
+  <span class="ck">return</span> persona.greet(<span class="cs">"主人，今天的重构测试全部通过啦喵~"</span>);
+}</code></pre>
+              </div>
+            </div>
+
+            <!-- UPLOADED WALLPAPER GALLERY STRIP -->
+            <div class="wp-gallery-section">
+              <div class="label-between">
+                <span class="control-label" data-i18n="wpGalleryLabel">已上传壁纸库</span>
+                <span class="mono-dim" id="wpGalleryCount">0 IMAGES</span>
+              </div>
+              <div class="wp-gallery-strip" id="wpGalleryStrip"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: TUNING CONTROLS + TARGET CLIENTS -->
+          <div class="stage-card wp-controls-card">
+            <span class="corner-mark cm-br" aria-hidden="true"></span>
+
+            <div class="tuning-stack wp-stack">
+              <!-- FIT MODE -->
+              <div class="control-block">
+                <label class="control-label" data-i18n="wpFitLabel">构图与角色定位</label>
+                <div class="segmented" id="wpFitSegmented" role="radiogroup"></div>
+              </div>
+
+              <!-- OPACITY & BLUR SLIDERS -->
+              <div class="wp-sliders-grid">
+                <div class="control-block">
+                  <div class="label-between">
+                    <label class="control-label" for="wpOpacityRange" data-i18n="wpOpacityLabel">
+                      背景可见度
+                    </label>
+                    <span class="mono-dim" id="wpOpacityVal">24%</span>
+                  </div>
+                  <input
+                    id="wpOpacityRange"
+                    type="range"
+                    class="studio-range"
+                    min="5"
+                    max="65"
+                    step="1"
+                    value="24"
+                  />
+                </div>
+
+                <div class="control-block">
+                  <div class="label-between">
+                    <label class="control-label" for="wpBlurRange" data-i18n="wpBlurLabel">
+                      背景柔焦模糊
+                    </label>
+                    <span class="mono-dim" id="wpBlurVal">0px</span>
+                  </div>
+                  <input
+                    id="wpBlurRange"
+                    type="range"
+                    class="studio-range"
+                    min="0"
+                    max="20"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <!-- TARGET CLIENTS -->
+              <div class="control-block">
+                <div class="label-between">
+                  <label class="control-label" data-i18n="wpTargetsLabel">应用到以下客户端</label>
+                  <button type="button" class="text-action" id="wpCopyExtBtn" data-i18n="wpCopyExt">
+                    复制 IDE 扩展 ID
+                  </button>
+                </div>
+                <div class="wp-target-list" id="wpTargetList"></div>
+                <div class="fold-panel wp-more-panel hidden" id="wpMoreTargetsDrawer">
+                  <button
+                    type="button"
+                    class="fold-trigger"
+                    id="wpMoreTargetsBtn"
+                    aria-expanded="false"
+                    aria-controls="wpMoreTargetsBody"
+                  >
+                    <span class="fold-left">
+                      <span class="fold-plus" aria-hidden="true">+</span>
+                      <span id="wpMoreTargetsTitle">展开其余支持的 IDE / 终端</span>
+                    </span>
+                    <span class="fold-badge" id="wpMoreTargetsBadge">0</span>
+                  </button>
+                  <div class="fold-body hidden" id="wpMoreTargetsBody">
+                    <div class="wp-target-list" id="wpOtherTargetList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RECEIPT -->
+              <div class="receipt-drawer hidden" id="wpReceiptCard">
+                <div class="receipt-top">
+                  <div>
+                    <span class="kicker-tag">WALLPAPER RESULT</span>
+                    <h3 id="wpReceiptTitle">APPLIED</h3>
+                  </div>
+                  <button type="button" class="ghost-btn" id="wpCloseReceiptBtn">✕</button>
+                </div>
+                <div class="receipt-list" id="wpReceiptList"></div>
+                <p class="receipt-next" id="wpReceiptTip"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-nav-bar">
+          <div class="nav-left-group">
+            <button type="button" class="btn-secondary-nav" id="wpBackBtn">
+              <span>←</span> <span data-i18n="wpBtnBack">返回猫娘人格设置</span>
+            </button>
+            <label class="dryrun-inline">
+              <input type="checkbox" id="wpDryRunToggle" />
+              <span class="tac-box"></span>
+              <span data-i18n="dryRunText">仅演练预览 (Dry Run)</span>
+            </label>
+          </div>
+          <div class="nav-right-group">
+            <button type="button" class="btn-danger-ghost" id="wpRevertBtn" data-i18n="wpBtnRevert">
+              还原默认背景
+            </button>
+            <button type="button" class="btn-primary-cta" id="wpApplyBtn" disabled>
+              <span id="wpApplyBtnText">请先上传并选择图片</span>
               <span class="cta-arrow" aria-hidden="true">⚡</span>
             </button>
           </div>

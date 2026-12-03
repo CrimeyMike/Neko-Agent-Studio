@@ -2,6 +2,16 @@
 
 All notable changes to **Neko Agent Studio** are documented in this file.
 
+## [1.3.0] - 2026-12-03
+
+### Added
+- **Custom Client Wallpaper Studio (`src/wallpaper.js`)**: Upload custom local images (`PNG` / `JPG` / `WEBP` / `GIF`, up to 15 MB) such as anime character portraits (e.g., Sylphy / 希露菲) directly inside Neko Agent Studio (`背景定制` / `Wallpaper` view).
+- **Live IDE Code Overlay Preview & Controls**: Preview custom wallpapers behind mock editor code in real time with `Cover` / `Corner Portrait` / `Contain` fit modes, opacity (`5%–65%`) and blur (`0–16px`) sliders, and local wallpaper library management.
+- **10 Wallpaper Targets with One-Click Apply & Revert**:
+  - Native instant support for **Neko Agent Studio**, **Windows Terminal** (`settings.json`), **Kitty** (`kitty.conf`), and **Ghostty** (`config`).
+  - Safe, non-invasive `User/settings.json` configuration (`shalldie.background` schema) + helper CSS (`~/.neko-agent/styles/neko-wallpaper.css`) for **Antigravity IDE**, **VS Code**, **Cursor**, **Windsurf**, **Trae IDE**, and **Kiro IDE** — zero tampering with signed app binaries, automatic backups in `~/.neko-agent/backups/`, Dry Run preview, and clean one-click revert.
+- **Wallpaper REST API & Test Suite**: Added `/api/wallpapers*` endpoints in `src/server.js`, public ESM exports in `src/index.js`, and comprehensive automated tests in `test/wallpaper.test.js`.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added

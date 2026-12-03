@@ -3,6 +3,40 @@ const I18N = {
     navStep1: '择定人格',
     navStep2: '校准语气',
     navStep3: '一键部署',
+    navWallpaper: '背景定制',
+    wpTitle: '自定义客户端背景',
+    wpBtnUpload: '+ 上传角色图片',
+    wpDropTitle: '拖拽或点击上传自定义图片（如希露菲等二次元角色）',
+    wpDropSub: '支持 PNG / JPG / WEBP / GIF · 最大 15 MB · 仅保存在本机',
+    wpGalleryLabel: '已上传壁纸库',
+    wpGalleryEmpty: '还没有上传图片，点击上方区域选择你喜欢的角色壁纸喵~',
+    wpFitLabel: '构图与角色定位',
+    wpFitCover: '全屏铺满',
+    wpFitRight: '右下立绘',
+    wpFitContain: '居中适应',
+    wpOpacityLabel: '背景可见度',
+    wpBlurLabel: '背景柔焦模糊',
+    wpTargetsLabel: '应用到以下客户端',
+    wpCopyExt: '复制 IDE 扩展 ID',
+    wpCopiedExt: '已复制 shalldie.background，在 IDE 扩展商店搜索安装即可喵~',
+    wpMoreTargets: (n) => `展开其余 ${n} 款支持的 IDE / 终端`,
+    wpBtnBack: '返回猫娘人格设置',
+    wpBtnRevert: '还原默认背景',
+    wpApplyNoImg: '请先上传并选择图片',
+    wpApplyNoTarget: '请至少选择 1 个客户端',
+    wpApplyReady: (n) => `一键应用到 ${n} 个客户端`,
+    wpApplyDry: (n) => `演练预览（${n} 个客户端）`,
+    wpUploaded: '图片上传成功喵！',
+    wpDeleted: '已移除该壁纸喵~',
+    wpApplied: '自定义背景已一键应用喵！✨',
+    wpReverted: '已无损还原默认背景喵~',
+    wpReceiptAppliedTitle: '背景应用完成',
+    wpReceiptDryTitle: '演练计划（未写入文件）',
+    wpReceiptRevertedTitle: '已还原默认背景',
+    wpReceiptIdeTip:
+      '💡 提示：Neko Studio / Windows Terminal 立即生效；Antigravity / VS Code / Cursor 等 IDE 首次使用需在扩展商店安装 Background (shalldie.background) 扩展并重载一次，之后换图均可直接一键同步喵~',
+    wpReceiptNativeTip: '🐾 背景已生效！切换回对应终端或面板即可看到你的自定义角色壁纸喵~',
+    wpActiveBadge: '已生效',
     railHint: '点击切换预览',
     stage1Guide: '选好喜欢的猫娘性格，下一步自定义称呼与萌度',
     btnNextStep2: '下一步：校准语气',
@@ -105,6 +139,40 @@ const I18N = {
     navStep1: 'Archetype',
     navStep2: 'Calibrate',
     navStep3: 'Deploy',
+    navWallpaper: 'Wallpaper',
+    wpTitle: 'Custom Client Background',
+    wpBtnUpload: '+ Upload Image',
+    wpDropTitle: 'Drop or click to upload your custom wallpaper (anime characters, art, etc.)',
+    wpDropSub: 'PNG / JPG / WEBP / GIF · Up to 15 MB · Stored locally only',
+    wpGalleryLabel: 'Uploaded Wallpapers',
+    wpGalleryEmpty: 'No images uploaded yet — click above to add your favorite character wallpaper, nya~',
+    wpFitLabel: 'Layout & Framing',
+    wpFitCover: 'Cover Full',
+    wpFitRight: 'Corner Character',
+    wpFitContain: 'Center Fit',
+    wpOpacityLabel: 'Visibility (Opacity)',
+    wpBlurLabel: 'Soft Blur',
+    wpTargetsLabel: 'Apply to Clients',
+    wpCopyExt: 'Copy IDE Extension ID',
+    wpCopiedExt: 'Copied "shalldie.background" — install it from your IDE Extensions Marketplace, nya~',
+    wpMoreTargets: (n) => `Show ${n} more supported IDEs & terminals`,
+    wpBtnBack: 'Back to Persona Setup',
+    wpBtnRevert: 'Revert Default',
+    wpApplyNoImg: 'Upload & select an image first',
+    wpApplyNoTarget: 'Select at least 1 client',
+    wpApplyReady: (n) => `Apply to ${n} Client${n === 1 ? '' : 's'}`,
+    wpApplyDry: (n) => `Dry Run (${n} Client${n === 1 ? '' : 's'})`,
+    wpUploaded: 'Wallpaper uploaded, nya!',
+    wpDeleted: 'Wallpaper deleted, nya~',
+    wpApplied: 'Custom background applied, nya! ✨',
+    wpReverted: 'Reverted to default background, nya~',
+    wpReceiptAppliedTitle: 'Background Applied',
+    wpReceiptDryTitle: 'Dry-Run Plan (No Files Written)',
+    wpReceiptRevertedTitle: 'Background Reverted',
+    wpReceiptIdeTip:
+      '💡 Tip: Neko Studio & Windows Terminal update instantly; for Antigravity / VS Code / Cursor, install the "Background" (shalldie.background) extension once and reload — future changes sync in one click!',
+    wpReceiptNativeTip: '🐾 Applied! Switch to your terminal or studio to see your custom background, nya~',
+    wpActiveBadge: 'Active',
     railHint: 'Click to preview',
     stage1Guide: 'Pick your favorite catgirl archetype, then tune voice & nickname next',
     btnNextStep2: 'Next: Calibrate Voice',
@@ -233,6 +301,7 @@ const QUICK_CHIPS = {
 
 const state = {
   step: 1,
+  view: 'persona', // 'persona' | 'wallpaper'
   uiLang: 'zh',
   theme: 'dark',
   surfaceFilter: 'all',
@@ -240,8 +309,18 @@ const state = {
   commsScenario: 'coding',
   advancedOpen: false,
   moreAgentsOpen: false,
+  wpMoreTargetsOpen: false,
   serverData: null,
+  wallpaperData: null,
   selectedAgents: new Set(),
+  selectedWpTargets: new Set(),
+  wpForm: {
+    wallpaperId: null,
+    opacity: 0.24,
+    blur: 0,
+    fit: 'cover',
+    dryRun: false,
+  },
   latestSample: null,
   latestPrompt: '',
   form: {
@@ -319,7 +398,10 @@ function applyAccentColor() {
 }
 
 function goToStep(nextStep) {
+  state.view = 'persona';
   state.step = Math.max(1, Math.min(3, nextStep));
+  document.getElementById('stageWallpaper').classList.add('hidden');
+  document.getElementById('navWallpaperBtn').classList.remove('active');
   for (const s of [1, 2, 3]) {
     document.getElementById(`stage${s}`).classList.toggle('hidden', state.step !== s);
     const nav = document.getElementById(`navStep${s}`);
@@ -328,6 +410,52 @@ function goToStep(nextStep) {
   }
   updateStepperSummaries();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function openWallpaperView() {
+  state.view = 'wallpaper';
+  for (const s of [1, 2, 3]) {
+    document.getElementById(`stage${s}`).classList.add('hidden');
+    const nav = document.getElementById(`navStep${s}`);
+    nav.classList.remove('active');
+  }
+  document.getElementById('stageWallpaper').classList.remove('hidden');
+  document.getElementById('navWallpaperBtn').classList.add('active');
+
+  if (!state.wallpaperData) {
+    await loadWallpaperState();
+  } else {
+    renderWallpaperView();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function applyStudioWallpaperLayer(studioConfig) {
+  const layer = document.getElementById('studioWallpaperLayer');
+  const navBtn = document.getElementById('navWallpaperBtn');
+  if (!layer) return;
+
+  if (!studioConfig || !studioConfig.url) {
+    layer.classList.add('hidden');
+    layer.style.backgroundImage = '';
+    if (navBtn) navBtn.classList.remove('has-wp');
+    return;
+  }
+
+  const fitMap =
+    studioConfig.fit === 'character-right'
+      ? { size: 'contain', pos: 'right bottom' }
+      : studioConfig.fit === 'contain'
+        ? { size: 'contain', pos: 'center' }
+        : { size: 'cover', pos: 'center' };
+
+  layer.style.backgroundImage = `url("${studioConfig.url}")`;
+  layer.style.backgroundSize = fitMap.size;
+  layer.style.backgroundPosition = fitMap.pos;
+  layer.style.opacity = String(studioConfig.opacity ?? 0.24);
+  layer.style.filter = studioConfig.blur > 0 ? `blur(${studioConfig.blur}px)` : 'none';
+  layer.classList.remove('hidden');
+  if (navBtn) navBtn.classList.add('has-wp');
 }
 
 function updateStepperSummaries() {
@@ -1046,7 +1174,360 @@ async function loadState(customCwd = null, preserveSelection = false) {
   renderAgents();
   updateApplyButton();
   updateStepperSummaries();
+  applyStudioWallpaperLayer(data.studioWallpaper || null);
   await fetchPreview();
+}
+
+/* ── WALLPAPER STUDIO CONTROLLER ─────────────────────────────────────────── */
+async function loadWallpaperState(preserveTargetSelection = false) {
+  const res = await fetch('/api/wallpapers');
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error);
+
+  state.wallpaperData = data;
+  applyStudioWallpaperLayer(data.studio);
+
+  if (data.studio && !state.wpForm.wallpaperId) {
+    state.wpForm.wallpaperId = data.studio.wallpaperId;
+    state.wpForm.opacity = data.studio.opacity ?? 0.24;
+    state.wpForm.blur = data.studio.blur ?? 0;
+    state.wpForm.fit = data.studio.fit || 'cover';
+  } else if (!state.wpForm.wallpaperId && data.wallpapers.length > 0) {
+    state.wpForm.wallpaperId = data.wallpapers[0].id;
+  } else if (
+    state.wpForm.wallpaperId &&
+    !data.wallpapers.some((w) => w.id === state.wpForm.wallpaperId)
+  ) {
+    state.wpForm.wallpaperId = data.wallpapers[0]?.id || null;
+  }
+
+  if (!preserveTargetSelection) {
+    const detected = data.targets.filter((tg) => tg.detected).map((tg) => tg.id);
+    state.selectedWpTargets = new Set(detected.length > 0 ? detected : ['neko-studio']);
+  }
+
+  document.getElementById('wpOpacityRange').value = String(Math.round(state.wpForm.opacity * 100));
+  document.getElementById('wpOpacityVal').textContent = `${Math.round(state.wpForm.opacity * 100)}%`;
+  document.getElementById('wpBlurRange').value = String(state.wpForm.blur);
+  document.getElementById('wpBlurVal').textContent = `${state.wpForm.blur}px`;
+
+  renderWallpaperView();
+}
+
+function renderWallpaperFitSegmented() {
+  const el = document.getElementById('wpFitSegmented');
+  const modes = [
+    { id: 'cover', label: t('wpFitCover') },
+    { id: 'character-right', label: t('wpFitRight') },
+    { id: 'contain', label: t('wpFitContain') },
+  ];
+  el.innerHTML = modes
+    .map(
+      (m) => `
+      <button type="button" class="seg-btn${state.wpForm.fit === m.id ? ' active' : ''}" role="radio" aria-checked="${state.wpForm.fit === m.id}" data-wp-fit="${m.id}">
+        ${escapeHtml(m.label)}
+      </button>
+    `,
+    )
+    .join('');
+
+  for (const btn of el.querySelectorAll('.seg-btn')) {
+    btn.addEventListener('click', () => {
+      state.wpForm.fit = btn.dataset.wpFit;
+      renderWallpaperFitSegmented();
+      updateWallpaperLivePreview();
+    });
+  }
+}
+
+function updateWallpaperLivePreview() {
+  const bg = document.getElementById('wpPreviewBg');
+  const emptyPrompt = document.getElementById('wpEmptyPrompt');
+  const mockCode = document.getElementById('wpMockCode');
+  const selected = state.wallpaperData?.wallpapers?.find((w) => w.id === state.wpForm.wallpaperId);
+
+  if (!selected) {
+    bg.style.backgroundImage = '';
+    emptyPrompt.classList.remove('hidden');
+    mockCode.classList.add('hidden');
+    return;
+  }
+
+  const fitMap =
+    state.wpForm.fit === 'character-right'
+      ? { size: 'contain', pos: 'right bottom' }
+      : state.wpForm.fit === 'contain'
+        ? { size: 'contain', pos: 'center' }
+        : { size: 'cover', pos: 'center' };
+
+  bg.style.backgroundImage = `url("${selected.url}")`;
+  bg.style.backgroundSize = fitMap.size;
+  bg.style.backgroundPosition = fitMap.pos;
+  bg.style.opacity = String(state.wpForm.opacity);
+  bg.style.filter = state.wpForm.blur > 0 ? `blur(${state.wpForm.blur}px)` : 'none';
+
+  emptyPrompt.classList.add('hidden');
+  mockCode.classList.remove('hidden');
+}
+
+function renderWallpaperGallery() {
+  const strip = document.getElementById('wpGalleryStrip');
+  const list = state.wallpaperData?.wallpapers || [];
+  document.getElementById('wpGalleryCount').textContent = `${list.length} IMAGE${list.length === 1 ? '' : 'S'}`;
+
+  if (list.length === 0) {
+    strip.innerHTML = `<span class="wp-gallery-empty">${escapeHtml(t('wpGalleryEmpty'))}</span>`;
+    return;
+  }
+
+  strip.innerHTML = list
+    .map(
+      (w) => `
+      <div class="wp-thumb${w.id === state.wpForm.wallpaperId ? ' selected' : ''}" data-wp-id="${w.id}" title="${escapeHtml(w.label)}">
+        <img src="${w.url}" alt="${escapeHtml(w.label)}" />
+        <button type="button" class="wp-thumb-del" data-wp-del="${w.id}" title="Delete">✕</button>
+      </div>
+    `,
+    )
+    .join('');
+
+  for (const item of strip.querySelectorAll('.wp-thumb')) {
+    item.addEventListener('click', (e) => {
+      if (e.target.closest('.wp-thumb-del')) return;
+      state.wpForm.wallpaperId = item.dataset.wpId;
+      renderWallpaperGallery();
+      updateWallpaperLivePreview();
+      updateWallpaperApplyBtn();
+    });
+  }
+
+  for (const delBtn of strip.querySelectorAll('.wp-thumb-del')) {
+    delBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        const res = await fetch(`/api/wallpapers/${encodeURIComponent(delBtn.dataset.wpDel)}`, {
+          method: 'DELETE',
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        state.wallpaperData = data;
+        applyStudioWallpaperLayer(data.studio);
+        if (state.wpForm.wallpaperId === delBtn.dataset.wpDel) {
+          state.wpForm.wallpaperId = data.wallpapers[0]?.id || null;
+        }
+        renderWallpaperView();
+        showToast(t('wpDeleted'));
+      } catch (err) {
+        showToast(err.message || 'Delete failed', true);
+      }
+    });
+  }
+}
+
+function buildWpTargetHtml(tg) {
+  const selected = state.selectedWpTargets.has(tg.id);
+  const modeText = tg.modeLabel?.[state.uiLang] || tg.modeLabel?.en || '';
+  const activeTag = tg.active
+    ? `<span class="node-active-tag">${escapeHtml(t('wpActiveBadge'))}</span>`
+    : '';
+  return `
+    <div class="wp-target-item${selected ? ' selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" data-wp-target="${tg.id}">
+      <div class="wp-target-left">
+        <div class="node-check">${selected ? '✓' : ''}</div>
+        <div class="wp-target-meta">
+          <div class="wp-target-name">
+            <span>${escapeHtml(tg.name)}</span>
+            <span class="wp-mode-tag${tg.mode === 'extension' ? ' ext' : ''}">${escapeHtml(modeText)}</span>
+            ${activeTag}
+          </div>
+          <div class="wp-target-sub">${escapeHtml(tg.displayPath || '')}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindWpTargetEvents(container) {
+  for (const row of container.querySelectorAll('.wp-target-item')) {
+    const toggle = () => {
+      const id = row.dataset.wpTarget;
+      if (state.selectedWpTargets.has(id)) state.selectedWpTargets.delete(id);
+      else state.selectedWpTargets.add(id);
+      renderWallpaperTargets();
+      updateWallpaperApplyBtn();
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  }
+}
+
+function renderWallpaperTargets() {
+  const targets = state.wallpaperData?.targets || [];
+  const primary = targets.filter((tg) => tg.detected || tg.active);
+  const secondary = targets.filter((tg) => !primary.includes(tg));
+
+  const mainList = document.getElementById('wpTargetList');
+  mainList.innerHTML = (primary.length > 0 ? primary : targets).map(buildWpTargetHtml).join('');
+  bindWpTargetEvents(mainList);
+
+  const moreDrawer = document.getElementById('wpMoreTargetsDrawer');
+  if (primary.length === 0 || secondary.length === 0) {
+    moreDrawer.classList.add('hidden');
+  } else {
+    moreDrawer.classList.remove('hidden');
+    document.getElementById('wpMoreTargetsTitle').textContent = t('wpMoreTargets')(secondary.length);
+    const selectedMore = secondary.filter((tg) => state.selectedWpTargets.has(tg.id)).length;
+    const badge = document.getElementById('wpMoreTargetsBadge');
+    badge.textContent = selectedMore > 0 ? `+${selectedMore}` : String(secondary.length);
+    badge.classList.toggle('has-custom', selectedMore > 0);
+
+    const otherList = document.getElementById('wpOtherTargetList');
+    otherList.innerHTML = secondary.map(buildWpTargetHtml).join('');
+    bindWpTargetEvents(otherList);
+  }
+}
+
+function updateWallpaperApplyBtn() {
+  const btn = document.getElementById('wpApplyBtn');
+  const text = document.getElementById('wpApplyBtnText');
+  const count = state.selectedWpTargets.size;
+  if (!state.wpForm.wallpaperId) {
+    btn.disabled = true;
+    text.textContent = t('wpApplyNoImg');
+  } else if (count === 0) {
+    btn.disabled = true;
+    text.textContent = t('wpApplyNoTarget');
+  } else {
+    btn.disabled = false;
+    text.textContent = state.wpForm.dryRun ? t('wpApplyDry')(count) : t('wpApplyReady')(count);
+  }
+}
+
+function renderWallpaperView() {
+  renderWallpaperFitSegmented();
+  renderWallpaperGallery();
+  updateWallpaperLivePreview();
+  renderWallpaperTargets();
+  updateWallpaperApplyBtn();
+}
+
+async function uploadWallpaperFile(file) {
+  if (!file) return;
+  try {
+    const res = await fetch('/api/wallpapers/upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': file.type || 'application/octet-stream',
+        'X-Filename': encodeURIComponent(file.name || 'wallpaper.png'),
+      },
+      body: file,
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+
+    state.wallpaperData = data;
+    state.wpForm.wallpaperId = data.wallpaper.id;
+    renderWallpaperView();
+    showToast(t('wpUploaded'));
+  } catch (err) {
+    showToast(err.message || 'Upload failed', true);
+  }
+}
+
+function renderWallpaperReceipt({ mode, outcome }) {
+  const card = document.getElementById('wpReceiptCard');
+  const title = document.getElementById('wpReceiptTitle');
+  const list = document.getElementById('wpReceiptList');
+  const tip = document.getElementById('wpReceiptTip');
+
+  if (mode === 'apply') {
+    title.textContent = outcome.dryRun ? t('wpReceiptDryTitle') : t('wpReceiptAppliedTitle');
+    const touchedIde = (outcome.results || []).some((r) => r.mode === 'extension');
+    tip.textContent = outcome.dryRun
+      ? ''
+      : touchedIde
+        ? t('wpReceiptIdeTip')
+        : t('wpReceiptNativeTip');
+  } else {
+    title.textContent = outcome.dryRun ? t('wpReceiptDryTitle') : t('wpReceiptRevertedTitle');
+    tip.textContent = '';
+  }
+
+  const rows = (outcome.results || []).map(
+    (r) => `
+      <div class="receipt-row">
+        <div>
+          <strong>${escapeHtml(r.name)}</strong>
+          <span class="receipt-path"> · ${escapeHtml(r.displayPath || '')}</span>
+        </div>
+        <span class="node-active-tag">${escapeHtml(String(r.action || '').toUpperCase())}</span>
+      </div>
+    `,
+  );
+
+  list.innerHTML = rows.length > 0 ? rows.join('') : `<div class="receipt-row">${escapeHtml(t('receiptNoChange'))}</div>`;
+  card.classList.remove('hidden');
+}
+
+async function runApplyWallpaper() {
+  if (!state.wpForm.wallpaperId || state.selectedWpTargets.size === 0) return;
+  const btn = document.getElementById('wpApplyBtn');
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/wallpapers/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wallpaperId: state.wpForm.wallpaperId,
+        targetIds: Array.from(state.selectedWpTargets),
+        opacity: state.wpForm.opacity,
+        blur: state.wpForm.blur,
+        fit: state.wpForm.fit,
+        dryRun: state.wpForm.dryRun,
+      }),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+
+    state.wallpaperData = data;
+    applyStudioWallpaperLayer(data.studio);
+    renderWallpaperTargets();
+    renderWallpaperReceipt({ mode: 'apply', outcome: data.outcome });
+    showToast(data.outcome.dryRun ? t('applyDryDone') : t('wpApplied'));
+  } catch (err) {
+    showToast(err.message || 'Apply wallpaper failed', true);
+  } finally {
+    updateWallpaperApplyBtn();
+  }
+}
+
+async function runRevertWallpaper() {
+  try {
+    const res = await fetch('/api/wallpapers/revert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        targetIds: Array.from(state.selectedWpTargets),
+        dryRun: state.wpForm.dryRun,
+      }),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+
+    state.wallpaperData = data;
+    applyStudioWallpaperLayer(data.studio);
+    renderWallpaperTargets();
+    renderWallpaperReceipt({ mode: 'revert', outcome: data.outcome });
+    showToast(data.outcome.dryRun ? t('applyDryDone') : t('wpReverted'));
+  } catch (err) {
+    showToast(err.message || 'Revert wallpaper failed', true);
+  }
 }
 
 function bindEvents() {
@@ -1060,6 +1541,64 @@ function bindEvents() {
   document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
   document.getElementById('editConfigBtn').addEventListener('click', () => goToStep(2));
   document.getElementById('activeSummaryPill').addEventListener('click', () => goToStep(3));
+  document.getElementById('navWallpaperBtn').addEventListener('click', () => {
+    if (state.view === 'wallpaper') goToStep(state.step);
+    else openWallpaperView().catch((err) => showToast(err.message, true));
+  });
+  document.getElementById('wpBackBtn').addEventListener('click', () => goToStep(state.step));
+
+  // Wallpaper upload & drag-drop
+  const wpFileInput = document.getElementById('wpFileInput');
+  const wpDropZone = document.getElementById('wpDropZone');
+  document.getElementById('wpUploadBtn').addEventListener('click', () => wpFileInput.click());
+  wpDropZone.addEventListener('click', () => wpFileInput.click());
+  wpFileInput.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (file) await uploadWallpaperFile(file);
+    wpFileInput.value = '';
+  });
+  wpDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    wpDropZone.classList.add('drag-over');
+  });
+  wpDropZone.addEventListener('dragleave', () => wpDropZone.classList.remove('drag-over'));
+  wpDropZone.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    wpDropZone.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) await uploadWallpaperFile(file);
+  });
+
+  document.getElementById('wpOpacityRange').addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    state.wpForm.opacity = Number((pct / 100).toFixed(2));
+    document.getElementById('wpOpacityVal').textContent = `${pct}%`;
+    updateWallpaperLivePreview();
+  });
+  document.getElementById('wpBlurRange').addEventListener('input', (e) => {
+    const px = Number(e.target.value);
+    state.wpForm.blur = px;
+    document.getElementById('wpBlurVal').textContent = `${px}px`;
+    updateWallpaperLivePreview();
+  });
+  document.getElementById('wpDryRunToggle').addEventListener('change', (e) => {
+    state.wpForm.dryRun = e.target.checked;
+    updateWallpaperApplyBtn();
+  });
+  document.getElementById('wpMoreTargetsBtn').addEventListener('click', () => {
+    state.wpMoreTargetsOpen = !state.wpMoreTargetsOpen;
+    document.getElementById('wpMoreTargetsDrawer').classList.toggle('open', state.wpMoreTargetsOpen);
+    document.getElementById('wpMoreTargetsBody').classList.toggle('hidden', !state.wpMoreTargetsOpen);
+    document.getElementById('wpMoreTargetsBtn').setAttribute('aria-expanded', String(state.wpMoreTargetsOpen));
+  });
+  document.getElementById('wpCopyExtBtn').addEventListener('click', () => {
+    copyText('shalldie.background', t('wpCopiedExt'));
+  });
+  document.getElementById('wpApplyBtn').addEventListener('click', runApplyWallpaper);
+  document.getElementById('wpRevertBtn').addEventListener('click', runRevertWallpaper);
+  document.getElementById('wpCloseReceiptBtn').addEventListener('click', () => {
+    document.getElementById('wpReceiptCard').classList.add('hidden');
+  });
 
   document.getElementById('langSwitchBtn').addEventListener('click', () => {
     state.uiLang = state.uiLang === 'zh' ? 'en' : 'zh';
@@ -1071,6 +1610,7 @@ function bindEvents() {
     renderAgents();
     updateApplyButton();
     updateStepperSummaries();
+    if (state.wallpaperData) renderWallpaperView();
     schedulePreview();
   });
 

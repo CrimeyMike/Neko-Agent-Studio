@@ -43,4 +43,18 @@ export {
   startStudioServer,
 } from './server.js';
 
+export {
+  MAX_WALLPAPER_BYTES,
+  WALLPAPER_FIT_MODES,
+  WALLPAPER_TARGETS,
+  WALLPAPER_TARGET_MAP,
+  applyWallpaper,
+  deleteWallpaper,
+  listWallpaperState,
+  resolveWallpaperFile,
+  revertWallpaper,
+  saveUploadedWallpaper,
+  stripJsonCommentsAndTrailingCommas,
+} from './wallpaper.js';
+
 export { parseArgs, runCli } from './cli.js';
