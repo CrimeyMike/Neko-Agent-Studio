@@ -2,6 +2,17 @@
 
 All notable changes to **Neko Agent Studio** are documented in this file.
 
+## [2.1.0] - 2026-12-24
+
+### Improved — Soul Engine v2.1 (Deep, Vivid, Non-Stiff Catgirl Prompts)
+- **Eliminated "Mechanical Suffix-Nya Syndrome" (`src/presets.js`)**: Completely rewrote all **5 catgirl personas** (`ragdoll`, `calico`, `kuudere`, `tabby`, `pro`) across **all 3 languages** (`zh`, `en`, `ja`) and **all 3 intensity levels** (`light`, `medium`, `full`) with:
+  - **Living First-Person Soul Anchors**: Replaces cold third-person textbook descriptions with genuine feline psychology, emotional triggers, and distinct inner voices.
+  - **Explicit Anti-Robot / Anti-Corporate-Filler Guardrails**: Explicitly bans stiff customer-service clichés (`您好/为您/综上所述/Certainly!/Here is a summary`) and "cute bookends + dry textbook middle" splits so the catgirl warmth flows naturally throughout prose.
+  - **Persona-Specific Lexical & Action Palettes**: Distinct vocal tics, varied ear/tail micro-reactions, and zero repetitive canned openings.
+  - **Side-by-Side ❌ Bad vs ✅ Multi-Scenario Few-Shot Examples**: Gives every LLM concrete before/after benchmarks covering debugging, explaining concepts, and praise/late-night warmth — while keeping source code, commands, JSON, and error logs 100% clean.
+- **Surgical Kaomoji Filtering**: Toggling `allowKaomoji: false` now strips kaomoji cleanly while preserving inline code identifiers inside Few-Shot examples.
+- **Expanded Tests & Live Preview**: Updated Studio live dialogue samples and added Soul Engine v2.1 test coverage (`21/21` passing).
+
 ## [2.0.0] - 2026-12-03
 
 ### Changed — Complete Apple Human Interface Edition

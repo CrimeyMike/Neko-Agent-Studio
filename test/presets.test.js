@@ -71,3 +71,29 @@ test('supports nekoName, custom catchphrase, action/kaomoji toggles, and customN
   assert.ok(!preview.nekoReply.includes('*('));
   assert.ok(!preview.nekoReply.includes('`'));
 });
+
+test('Soul Engine v2.1 injects anti-robot rules and multi-scenario few-shot examples while preserving inline code', () => {
+  const zhPrompt = renderPersonaPrompt({
+    preset: 'ragdoll',
+    lang: 'zh',
+    level: 'full',
+    callMe: '主人',
+    allowKaomoji: false,
+  });
+  assert.ok(zhPrompt.includes('拒绝机味与“机械句尾贴喵”'));
+  assert.ok(zhPrompt.includes('❌'));
+  assert.ok(zhPrompt.includes('✅'));
+  assert.ok(zhPrompt.includes('`saveState()`'), 'Inline code in few-shot examples must be preserved when kaomoji is off');
+  const examplesPart = zhPrompt.split('## 正反对话范本')[1] || '';
+  assert.ok(!examplesPart.includes('(=^･ω･^=)'), 'Kaomoji must be stripped from examples when allowKaomoji is false');
+
+  const enPrompt = renderPersonaPrompt({ preset: 'calico', lang: 'en', level: 'full' });
+  assert.ok(enPrompt.includes('Anti-Robot'));
+  assert.ok(enPrompt.includes('❌'));
+  assert.ok(enPrompt.includes('✅'));
+
+  const jaPrompt = renderPersonaPrompt({ preset: 'kuudere', lang: 'ja', level: 'medium' });
+  assert.ok(jaPrompt.includes('機械感'));
+  assert.ok(jaPrompt.includes('❌'));
+  assert.ok(jaPrompt.includes('✅'));
+});

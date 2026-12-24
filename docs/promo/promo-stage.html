@@ -1,0 +1,2049 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+    <title>Neko Agent Studio v2.0 — Apple Keynote Promo Stage</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+          'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        user-select: none;
+      }
+
+      :root {
+        --mono: 'SF Mono', 'Cascadia Mono', ui-monospace, Menlo, Consolas, monospace;
+        --apple-blue: #0071e3;
+        --apple-blue-dark: #0a84ff;
+        --apple-green: #34c759;
+        --ink: #1d1d1f;
+        --ink-sub: #6e6e73;
+        --canvas: #f5f5f7;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000000;
+      }
+
+      .act {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      /* ── SHARED APPLE ELEMENTS ─────────────────────────────────────── */
+      .apple-light-bg {
+        background: #f5f5f7;
+      }
+
+      .studio-orb {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .traffic-lights {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .traffic-lights i {
+        display: block;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+      }
+      .traffic-lights .r { background: #ff5f57; }
+      .traffic-lights .y { background: #febc2e; }
+      .traffic-lights .g { background: #28c840; }
+
+      .mac-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        border-radius: 28px;
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.04),
+          0 28px 72px rgba(0, 0, 0, 0.09),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #ff2d55;
+      }
+
+      .top-nav-mock {
+        position: absolute;
+        top: 38px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding: 10px 18px 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: saturate(180%) blur(24px);
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        z-index: 30;
+      }
+
+      .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .nav-pill-track {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(118, 118, 128, 0.11);
+      }
+
+      .nav-pill-thumb {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        height: 36px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-pill-tab {
+        position: relative;
+        z-index: 2;
+        height: 36px;
+        padding: 0 20px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 15px;
+        font-weight: 500;
+        color: #6e6e73;
+        white-space: nowrap;
+      }
+
+      .nav-pill-tab.active {
+        color: #1d1d1f;
+        font-weight: 600;
+      }
+
+      /* ── ACT 01 : COLD OLED OPENING (0.0s - 7.2s) ──────────────────── */
+      #act1 {
+        background: #000000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 96px;
+      }
+
+      .a1-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 42%, rgba(45, 58, 92, 0.22) 0%, #000000 68%);
+      }
+
+      .a1-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+      }
+
+      .a1-headline-wrap {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .a1-line1 {
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #f5f5f7;
+      }
+
+      .a1-line2 {
+        font-size: 46px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #8e8e93;
+      }
+
+      .a1-line2 strong {
+        color: #d1d1d6;
+        font-weight: 600;
+      }
+
+      .a1-terminal {
+        width: 880px;
+        border-radius: 20px;
+        background: rgba(24, 24, 27, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .a1-term-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .a1-term-title {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: #8e8e93;
+      }
+
+      .a1-term-body {
+        padding: 28px 30px 32px;
+        font-family: var(--mono);
+        font-size: 20px;
+        line-height: 1.75;
+        color: #d1d1d6;
+        min-height: 208px;
+      }
+
+      .a1-err { color: #ff6961; }
+      .a1-dim { color: #6e6e73; }
+      .a1-cursor {
+        display: inline-block;
+        width: 11px;
+        height: 22px;
+        background: #a1a1a6;
+        vertical-align: -4px;
+        margin-left: 4px;
+      }
+
+      .a1-bloom {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2600px;
+        height: 2600px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: radial-gradient(
+          circle,
+          #ffffff 0%,
+          #f5f5f7 42%,
+          rgba(255, 210, 224, 0.85) 62%,
+          rgba(0, 113, 227, 0.45) 78%,
+          transparent 100%
+        );
+        z-index: 10;
+      }
+
+      /* ── ACT 02 : PRODUCT REVEAL (7.2s - 15.2s) ────────────────────── */
+      #act2 {
+        background: #f5f5f7;
+        overflow: hidden;
+      }
+
+      .a2-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url('/assets/hero-banner.jpg') center/cover no-repeat;
+        opacity: 0;
+        filter: saturate(1.05);
+      }
+
+      .a2-hero-veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(245, 245, 247, 0.88) 0%,
+          rgba(245, 245, 247, 0.72) 45%,
+          rgba(245, 245, 247, 0.94) 100%
+        );
+      }
+
+      .a2-intro-lockup {
+        position: absolute;
+        inset: 0;
+        padding-bottom: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        z-index: 4;
+      }
+
+      .a2-app-icon {
+        width: 132px;
+        height: 132px;
+        border-radius: 32px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      }
+
+      .a2-until {
+        font-size: 32px;
+        font-weight: 600;
+        color: #6e6e73;
+        letter-spacing: -0.02em;
+      }
+
+      .a2-brand {
+        font-size: 76px;
+        font-weight: 700;
+        letter-spacing: -0.036em;
+        color: #1d1d1f;
+        line-height: 1.05;
+      }
+
+      .a2-pill {
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: rgba(0, 113, 227, 0.1);
+        color: #0071e3;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .a2-showcase {
+        position: absolute;
+        inset: 0;
+        padding: 46px 80px 104px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        z-index: 5;
+        perspective: 1800px;
+      }
+
+      .a2-caption {
+        text-align: center;
+      }
+
+      .a2-caption h2 {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.028em;
+        color: #1d1d1f;
+      }
+
+      .a2-caption h2 span {
+        color: #6e6e73;
+        font-weight: 600;
+      }
+
+      .a2-frame {
+        width: 1240px;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.06),
+          0 42px 110px rgba(0, 0, 0, 0.16);
+        background: #ffffff;
+        transform-origin: center bottom;
+      }
+
+      .a2-frame img {
+        width: 100%;
+        display: block;
+      }
+
+      /* ── ACT 03 : 5 PERSONAS + LIGHT/DARK WIPE (15.2s - 26.2s) ─────── */
+      #act3 {
+        background: #f5f5f7;
+        overflow: hidden;
+      }
+
+      .a3-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 112px 110px 108px;
+      }
+
+      .a3-light-layer {
+        background: #f5f5f7;
+      }
+
+      .a3-ambient {
+        position: absolute;
+        width: 1200px;
+        height: 900px;
+        top: -280px;
+        left: 16%;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .a3-head {
+        width: 1360px;
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .a3-head h2 {
+        margin-top: 6px;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.028em;
+        color: #1d1d1f;
+      }
+
+      .a3-head h2 span {
+        color: #6e6e73;
+        font-weight: 600;
+      }
+
+      .a3-grid {
+        width: 1360px;
+        display: grid;
+        grid-template-columns: 1.38fr 1fr;
+        gap: 26px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .a3-spot {
+        padding: 38px 40px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 550px;
+      }
+
+      .a3-spot-glow {
+        position: absolute;
+        top: -120px;
+        right: -100px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+      }
+
+      .a3-spot-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .a3-medallion {
+        width: 80px;
+        height: 80px;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 14px 32px rgba(0, 0, 0, 0.16);
+      }
+
+      .a3-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .a3-badge i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .a3-title {
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #1d1d1f;
+        position: relative;
+      }
+
+      .a3-desc {
+        font-size: 21px;
+        line-height: 1.55;
+        color: #6e6e73;
+        margin-top: 8px;
+        position: relative;
+      }
+
+      .a3-traits {
+        display: flex;
+        gap: 10px;
+        position: relative;
+      }
+
+      .a3-trait {
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(118, 118, 128, 0.09);
+        font-size: 15px;
+        font-weight: 500;
+        color: #1d1d1f;
+      }
+
+      .a3-voice {
+        padding: 20px 24px;
+        border-radius: 20px;
+        background: rgba(118, 118, 128, 0.075);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .a3-voice-bubble {
+        padding: 16px 20px;
+        border-radius: 20px 20px 20px 6px;
+        background: #ffffff;
+        font-size: 19px;
+        line-height: 1.6;
+        color: #1d1d1f;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      }
+
+      .a3-picker {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .a3-picker-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 4px;
+      }
+
+      .a3-opt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(0, 0, 0, 0.07);
+        background: #ffffff;
+      }
+
+      .a3-opt.active {
+        border-color: #0071e3;
+        background: rgba(0, 113, 227, 0.05);
+        box-shadow: 0 0 0 1px rgba(0, 113, 227, 0.16);
+      }
+
+      .a3-opt-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .a3-opt-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.14);
+      }
+
+      .a3-opt-name {
+        font-size: 19px;
+        font-weight: 600;
+        color: #1d1d1f;
+      }
+
+      .a3-opt-sub {
+        font-size: 14px;
+        color: #6e6e73;
+        margin-top: 2px;
+      }
+
+      .check-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.8px solid rgba(0, 0, 0, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+      }
+
+      .check-circle.on {
+        background: #0071e3;
+        border-color: #0071e3;
+      }
+
+      /* Obsidian Dark Reveal Wipe Layer */
+      .a3-dark-layer {
+        background: #000000;
+        clip-path: inset(0 0 0 100%);
+        z-index: 15;
+      }
+
+      .a3-dark-frame {
+        width: 1380px;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 36px 110px rgba(0, 0, 0, 0.85);
+      }
+
+      .a3-dark-frame img {
+        width: 100%;
+        display: block;
+      }
+
+      .a3-dark-badge {
+        position: absolute;
+        top: 52px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: rgba(28, 28, 30, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #f5f5f7;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+      }
+
+      .a3-wipe-beam {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+        box-shadow: 0 0 32px 6px rgba(10, 132, 255, 0.55);
+        z-index: 20;
+        opacity: 0;
+      }
+
+      /* ── ACT 04 : IMESSAGE CONTRAST + GUARDRAIL (26.2s - 36.5s) ────── */
+      #act4 {
+        background: #f5f5f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 106px 100px 104px;
+      }
+
+      .a4-wrap {
+        width: 1220px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .a4-window {
+        width: 1120px;
+        overflow: hidden;
+      }
+
+      .a4-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 26px;
+        background: rgba(245, 245, 247, 0.72);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .a4-tb-mid {
+        text-align: center;
+      }
+
+      .a4-tb-mid strong {
+        display: block;
+        font-size: 18px;
+        color: #1d1d1f;
+      }
+
+      .a4-tb-mid span {
+        font-size: 14px;
+        color: #86868b;
+      }
+
+      .a4-tb-pill {
+        padding: 6px 14px;
+        border-radius: 10px;
+        background: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1d1d1f;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .a4-body {
+        padding: 34px 40px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .imsg-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+      }
+
+      .imsg-row.user {
+        justify-content: flex-end;
+      }
+
+      .imsg-bubble-user {
+        padding: 17px 24px;
+        border-radius: 26px 26px 8px 26px;
+        background: #0071e3;
+        color: #ffffff;
+        font-size: 22px;
+        line-height: 1.5;
+        box-shadow: 0 6px 20px rgba(0, 113, 227, 0.28);
+      }
+
+      .imsg-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff6482, #ff2d55);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 6px 16px rgba(255, 45, 85, 0.28);
+      }
+
+      .imsg-bubble-neko {
+        max-width: 820px;
+        padding: 18px 24px;
+        border-radius: 26px 26px 26px 8px;
+        background: #e9e9eb;
+        color: #1d1d1f;
+        font-size: 22px;
+        line-height: 1.58;
+      }
+
+      .imsg-act {
+        color: #ff2d55;
+        font-style: italic;
+      }
+
+      .imsg-kao {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: #ffffff;
+        font-family: var(--mono);
+        font-size: 17px;
+        color: #6e6e73;
+      }
+
+      .a4-proof-row {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+        width: 1120px;
+      }
+
+      .a4-guardrail {
+        padding: 22px 26px;
+        border-radius: 22px;
+        background: rgba(52, 199, 89, 0.14);
+        border: 1px solid rgba(52, 199, 89, 0.34);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: #1a7f37;
+      }
+
+      .a4-shield {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        background: #34c759;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(52, 199, 89, 0.32);
+      }
+
+      .a4-guardrail strong {
+        display: block;
+        font-size: 21px;
+        color: #146c2e;
+      }
+
+      .a4-guardrail span {
+        display: block;
+        font-size: 16px;
+        margin-top: 4px;
+        color: #1a7f37;
+      }
+
+      .a4-code-card {
+        padding: 18px 22px;
+        border-radius: 22px;
+        background: #16171a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: var(--mono);
+        font-size: 15px;
+        line-height: 1.65;
+        color: #f5f5f7;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+      }
+
+      .ck { color: #ff7ab2; }
+      .cf { color: #66d9ef; }
+      .cs { color: #fc6a5d; }
+      .cg { color: #30d158; }
+      .cc { color: #8e98a8; }
+
+      /* ── ACT 05 : 14 CLIENTS ONE-CLICK DEPLOY (36.5s - 44.5s) ──────── */
+      #act5 {
+        background: #f5f5f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 112px 100px 104px;
+      }
+
+      .a5-sheet {
+        width: 1280px;
+        padding: 34px 38px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .a5-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .a5-top h2 {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #1d1d1f;
+      }
+
+      .a5-top p {
+        font-size: 17px;
+        color: #6e6e73;
+        margin-top: 4px;
+      }
+
+      .a5-count-pill {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(0, 113, 227, 0.1);
+        color: #0071e3;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .a5-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .a5-client {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(0, 0, 0, 0.08);
+        background: #ffffff;
+      }
+
+      .a5-client.checked {
+        border-color: rgba(0, 113, 227, 0.42);
+        background: rgba(0, 113, 227, 0.045);
+      }
+
+      .a5-cname {
+        font-size: 19px;
+        font-weight: 600;
+        color: #1d1d1f;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .a5-tag {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(118, 118, 128, 0.1);
+        font-size: 13px;
+        font-weight: 500;
+        color: #6e6e73;
+      }
+
+      .a5-path {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: #86868b;
+        margin-top: 3px;
+      }
+
+      .a5-more-ribbon {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        border-radius: 18px;
+        background: rgba(118, 118, 128, 0.07);
+      }
+
+      .a5-mini-pill {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        font-size: 15px;
+        font-weight: 500;
+        color: #1d1d1f;
+      }
+
+      .a5-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 4px;
+      }
+
+      .a5-safe-note {
+        font-size: 17px;
+        color: #6e6e73;
+      }
+
+      .a5-cta {
+        padding: 14px 32px;
+        border-radius: 999px;
+        background: #0071e3;
+        color: #ffffff;
+        font-size: 19px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 113, 227, 0.34);
+      }
+
+      .a5-hud {
+        position: absolute;
+        top: 112px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: saturate(180%) blur(24px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.14);
+        font-size: 18px;
+        font-weight: 600;
+        color: #1d1d1f;
+        z-index: 40;
+      }
+
+      .a5-hud i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #34c759;
+        display: block;
+      }
+
+      /* ── ACT 06 : CUSTOM ANIME WALLPAPER STUDIO (44.5s - 53.2s) ────── */
+      #act6 {
+        background: #f5f5f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 112px 100px 104px;
+        overflow: hidden;
+      }
+
+      .a6-full-wp {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(245, 245, 247, 0.92) 0%, rgba(245, 245, 247, 0.55) 55%, rgba(245, 245, 247, 0.15) 100%),
+          url('/promo/sylphy-artist-4.jpg') 88% 18% / auto 96% no-repeat;
+        opacity: 0;
+      }
+
+      .a6-artist-credit {
+        position: absolute;
+        right: 44px;
+        bottom: 112px;
+        z-index: 25;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(29, 29, 31, 0.72);
+        backdrop-filter: saturate(180%) blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #f5f5f7;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        opacity: 0;
+      }
+
+      .a6-ide-credit {
+        position: absolute;
+        right: 14px;
+        bottom: 12px;
+        z-index: 4;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(18, 19, 22, 0.76);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: rgba(245, 245, 247, 0.92);
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0;
+      }
+
+      .a6-grid {
+        position: relative;
+        z-index: 4;
+        width: 1360px;
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 24px;
+      }
+
+      .a6-card {
+        padding: 28px 30px;
+        background: rgba(255, 255, 255, 0.84);
+        backdrop-filter: saturate(180%) blur(26px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 26px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .a6-ide {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #16171a;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
+        height: 410px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .a6-ide-bg {
+        position: absolute;
+        inset: 0;
+        background: url('/promo/sylphy-artist-4.jpg') 94% 12% / contain no-repeat;
+        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+        mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+        opacity: 0;
+      }
+
+      .a6-ide-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: rgba(24, 25, 29, 0.84);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .a6-ide-code {
+        position: relative;
+        z-index: 2;
+        padding: 36px 34px;
+        font-family: var(--mono);
+        font-size: 19px;
+        line-height: 1.9;
+        color: #f5f5f7;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.82);
+        white-space: pre-wrap;
+      }
+
+      .a6-drag-card {
+        position: absolute;
+        width: 176px;
+        height: 228px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2.5px solid #0071e3;
+        background: #ffffff;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+        z-index: 10;
+        top: 86px;
+        left: 260px;
+        opacity: 0;
+      }
+
+      .a6-drag-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .a6-seg {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 4px;
+        border-radius: 14px;
+        background: rgba(118, 118, 128, 0.12);
+      }
+
+      .a6-seg-thumb {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: calc(33.333% - 3px);
+        height: calc(100% - 8px);
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .a6-seg span {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1d1d1f;
+      }
+
+      .a6-slider-track {
+        position: relative;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(118, 118, 128, 0.18);
+        margin-top: 10px;
+      }
+
+      .a6-slider-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 999px;
+        background: #0071e3;
+      }
+
+      .a6-slider-knob {
+        position: absolute;
+        top: 50%;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 0.5px solid rgba(0, 0, 0, 0.14);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+        transform: translate(-50%, -50%);
+      }
+
+      .a6-targets {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .a6-target {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 16px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(0, 113, 227, 0.3);
+        font-size: 16px;
+        font-weight: 600;
+        color: #1d1d1f;
+      }
+
+      .a6-target small {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(52, 199, 89, 0.15);
+        color: #1a7f37;
+      }
+
+      /* ── ACT 07 : APPLE KEYNOTE FINALE CTA (53.2s - 60.0s) ─────────── */
+      #act7 {
+        background: #f5f5f7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 92px;
+      }
+
+      .a7-content {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .a7-title {
+        font-size: 74px;
+        font-weight: 700;
+        letter-spacing: -0.036em;
+        color: #1d1d1f;
+        line-height: 1.06;
+      }
+
+      .a7-pills {
+        display: flex;
+        gap: 14px;
+      }
+
+      .a7-pill {
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        font-size: 19px;
+        font-weight: 600;
+        color: #1d1d1f;
+      }
+
+      .a7-cmd {
+        padding: 16px 32px;
+        border-radius: 999px;
+        background: #1d1d1f;
+        color: #f5f5f7;
+        font-family: var(--mono);
+        font-size: 21px;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18);
+      }
+
+      .a7-url {
+        font-size: 21px;
+        font-weight: 600;
+        color: #0071e3;
+        letter-spacing: -0.01em;
+      }
+
+      .a7-closing {
+        margin-top: 10px;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #1d1d1f;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .a7-nya {
+        color: #ff2d55;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <!-- TOP PERSISTENT LIQUID GLASS NAV (ACTIVE IN ACTS 4, 5, 6) -->
+      <div class="top-nav-mock" id="globalNav" style="opacity: 0">
+        <div class="nav-brand">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="#1c1c1e" />
+            <path d="M18 33 C18 27 19.5 19.5 22 17 C24.2 15.2 27.6 19.8 29.2 22.5 C31 22.1 33 22.1 34.8 22.5 C36.4 19.8 39.8 15.2 42 17 C44.5 19.5 46 27 46 33 C46 42.5 39.8 48 32 48 C24.2 48 18 42.5 18 33 Z" fill="#ffffff" />
+            <circle cx="26.2" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <circle cx="37.8" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <path d="M29.4 39.4 Q32 41.6 34.6 39.4" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Neko Studio</span>
+        </div>
+        <div class="nav-pill-track" id="globalNavTrack">
+          <div class="nav-pill-thumb" id="globalNavThumb"></div>
+          <span class="nav-pill-tab" data-tab="0">选择人格</span>
+          <span class="nav-pill-tab" data-tab="1">调校语气</span>
+          <span class="nav-pill-tab" data-tab="2">部署到客户端</span>
+          <span class="nav-pill-tab" data-tab="3">自定义背景</span>
+        </div>
+      </div>
+
+      <!-- ACT 01 : COLD OLED OPENING -->
+      <section class="act" id="act1">
+        <div class="a1-vignette"></div>
+        <div class="a1-content" id="a1Content">
+          <div class="a1-headline-wrap">
+            <div class="a1-line1" id="a1Line1">你每天和 AI，写下成百上千行代码。</div>
+            <div class="a1-line2" id="a1Line2">但它回应你的，永远只有同一种……<strong>冰冷的语气。</strong></div>
+          </div>
+          <div class="a1-terminal" id="a1Terminal">
+            <div class="a1-term-bar">
+              <span class="traffic-lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+              <span class="a1-term-title">zsh — ai-agent-session</span>
+              <span style="width: 48px"></span>
+            </div>
+            <div class="a1-term-body" id="a1TermBody"></div>
+          </div>
+        </div>
+        <div class="a1-bloom" id="a1Bloom"></div>
+      </section>
+
+      <!-- ACT 02 : PRODUCT REVEAL -->
+      <section class="act" id="act2">
+        <div class="a2-hero-bg" id="a2HeroBg"></div>
+        <div class="a2-hero-veil"></div>
+        <div class="a2-intro-lockup" id="a2Intro">
+          <div class="a2-until" id="a2Until">直到现在。</div>
+          <svg class="a2-app-icon" id="a2Icon" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="a2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#323236" />
+                <stop offset="100%" stop-color="#111113" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#a2bg)" />
+            <path d="M18 33 C18 27 19.5 19.5 22 17 C24.2 15.2 27.6 19.8 29.2 22.5 C31 22.1 33 22.1 34.8 22.5 C36.4 19.8 39.8 15.2 42 17 C44.5 19.5 46 27 46 33 C46 42.5 39.8 48 32 48 C24.2 48 18 42.5 18 33 Z" fill="#ffffff" />
+            <circle cx="26.2" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <circle cx="37.8" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <path d="M29.4 39.4 Q32 41.6 34.6 39.4" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="a2-brand" id="a2Brand">Neko Agent Studio</div>
+          <div class="a2-pill" id="a2Pill">v2.0 · Apple Human Interface Edition</div>
+        </div>
+
+        <div class="a2-showcase" id="a2Showcase">
+          <div class="a2-caption" id="a2Caption">
+            <h2>完整 Apple 设计语言。<span>一键 AI 猫娘化控制台。</span></h2>
+          </div>
+          <div class="a2-frame" id="a2Frame">
+            <img src="/assets/studio-light.png" alt="Neko Agent Studio Light" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 03 : 5 PERSONAS + LIGHT/DARK WIPE -->
+      <section class="act" id="act3">
+        <div class="a3-layer a3-light-layer">
+          <div class="a3-ambient" id="a3Ambient"></div>
+          <div class="a3-head">
+            <span class="eyebrow" id="a3Eyebrow">第一步 · 五种鲜明性格</span>
+            <h2>挑一只合拍的猫娘。<span>同样可靠的工程水准。</span></h2>
+          </div>
+          <div class="a3-grid">
+            <div class="mac-card a3-spot">
+              <div class="a3-spot-glow" id="a3SpotGlow"></div>
+              <div class="a3-spot-top">
+                <div class="a3-medallion" id="a3Medallion"></div>
+                <span class="a3-badge" id="a3Badge"><i></i><span></span></span>
+              </div>
+              <div>
+                <div class="a3-title" id="a3Title"></div>
+                <div class="a3-desc" id="a3Desc"></div>
+              </div>
+              <div class="a3-traits" id="a3Traits"></div>
+              <div class="a3-voice">
+                <div class="a3-voice-bubble" id="a3Quote"></div>
+              </div>
+            </div>
+            <div class="mac-card a3-picker">
+              <div class="a3-picker-title">五种性格预设</div>
+              <div id="a3List" style="display: flex; flex-direction: column; gap: 11px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="a3-layer a3-dark-layer" id="a3DarkLayer">
+          <div class="a3-dark-badge">Apple Studio Light · Obsidian Dark 曜石黑双外观</div>
+          <div class="a3-dark-frame">
+            <img src="/assets/studio-dark.png" alt="Neko Agent Studio Dark" />
+          </div>
+        </div>
+        <div class="a3-wipe-beam" id="a3Beam"></div>
+      </section>
+
+      <!-- ACT 04 : IMESSAGE CONTRAST + GUARDRAIL -->
+      <section class="act" id="act4">
+        <div class="studio-orb" style="width:1000px;height:750px;top:-280px;left:14%;background:radial-gradient(circle,rgba(255,45,85,0.11),transparent 70%)"></div>
+        <div class="studio-orb" style="width:900px;height:700px;bottom:-260px;right:8%;background:radial-gradient(circle,rgba(52,199,89,0.11),transparent 70%)"></div>
+        <div class="a4-wrap" id="a4Wrap">
+          <div class="mac-card a4-window">
+            <div class="a4-titlebar">
+              <span class="traffic-lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+              <div class="a4-tb-mid">
+                <strong>软萌布偶猫娘</strong>
+                <span>中文 · 标准 · 称呼「主人」</span>
+              </div>
+              <span class="a4-tb-pill">实时对话</span>
+            </div>
+            <div class="a4-body">
+              <div class="imsg-row user" id="a4MsgUser">
+                <div class="imsg-bubble-user">帮我排查一下刚刚那个异步报错，然后跑一下测试！</div>
+              </div>
+              <div class="imsg-row" id="a4MsgNeko">
+                <div class="imsg-avatar" id="a4Avatar"></div>
+                <div class="imsg-bubble-neko">
+                  <span class="imsg-act">*(轻轻晃着毛茸茸的尾巴凑过来)*</span>
+                  主人辛苦啦喵~ 这个报错我已经找到原因了，让我帮你温柔地修好它吧！
+                  <span class="imsg-kao">(=^･ω･^=)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a4-proof-row" id="a4ProofRow">
+            <div class="a4-guardrail" id="a4Guardrail">
+              <div class="a4-shield">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3L4.5 6v5.5c0 5 3.3 8.5 7.5 10 4.2-1.5 7.5-5 7.5-10V6L12 3z" />
+                  <path d="M8.8 12.2l2.2 2.2 4.5-4.5" />
+                </svg>
+              </div>
+              <div>
+                <strong>内置工程护栏 · 零代码污染</strong>
+                <span>源码、终端命令、JSON 与报错原文始终 100% 纯净专业</span>
+              </div>
+            </div>
+            <div class="a4-code-card" id="a4CodeCard"><span class="ck">export async function</span> <span class="cf">fixRace</span>() {
+  <span class="ck">await</span> mutex.<span class="cf">runExclusive</span>(syncState);
+  <span class="cg">✔ 20 / 20 tests passed (0 errors)</span>
+}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 05 : 14 CLIENTS DEPLOY -->
+      <section class="act" id="act5">
+        <div class="studio-orb" style="width:1000px;height:780px;top:-260px;right:12%;background:radial-gradient(circle,rgba(0,113,227,0.11),transparent 70%)"></div>
+        <div class="a5-hud" id="a5Hud"><i></i><span>已成功同步到 5 款客户端 · 原有规则完整保留，随时无损还原</span></div>
+        <div class="mac-card a5-sheet" id="a5Sheet">
+          <div class="a5-top">
+            <div>
+              <h2>一键同步，处处默契。</h2>
+              <p>自动识别桌面端与 CLI 工具 · 全局与项目双模式支持</p>
+            </div>
+            <span class="a5-count-pill">覆盖主流 14 款 AI 客户端</span>
+          </div>
+          <div class="a5-grid" id="a5Grid"></div>
+          <div class="a5-more-ribbon" id="a5Ribbon"></div>
+          <div class="a5-footer">
+            <span class="a5-safe-note">安全标记区块写入 · 绝不覆盖原有配置 · 一键无损还原</span>
+            <div class="a5-cta" id="a5Cta">一键部署到 5 款客户端</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 06 : CUSTOM ANIME WALLPAPER STUDIO -->
+      <section class="act" id="act6">
+        <div class="a6-full-wp" id="a6FullWp"></div>
+        <div class="a6-artist-credit" id="a6ArtistCredit">壁纸画师：4.</div>
+        <div class="a6-grid" id="a6Grid">
+          <div class="a6-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:24px;font-weight:700;color:#1d1d1f">自定义 AI 客户端背景</div>
+                <div style="font-size:15px;color:#6e6e73;margin-top:2px">上传本地二次元角色立绘（希露菲 · 画师：4.）· 代码叠加实时预览</div>
+              </div>
+              <span style="padding:7px 16px;border-radius:999px;background:rgba(0,113,227,0.1);color:#0071e3;font-size:15px;font-weight:600">100% 本地保存</span>
+            </div>
+            <div class="a6-ide">
+              <div class="a6-ide-bg" id="a6IdeBg"></div>
+              <div class="a6-ide-credit" id="a6IdeCredit">画师：4.</div>
+              <div class="a6-ide-bar">
+                <span class="traffic-lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+                <span style="font-family:var(--mono);font-size:14px;color:rgba(245,245,247,0.75)">Antigravity IDE — agent-session.ts</span>
+                <span style="padding:3px 10px;border-radius:999px;background:rgba(48,209,88,0.2);color:#30d158;font-size:13px;font-weight:600">实时预览</span>
+              </div>
+              <pre class="a6-ide-code"><span class="ck">async function</span> <span class="cf">connectCompanion</span>(client: AgentClient) {
+  <span class="ck">const</span> persona = <span class="ck">await</span> client.loadPersona(<span class="cs">"ragdoll"</span>);
+  <span class="cc">// 希露菲 (画师：4.) · 实时叠加在代码后方</span>
+  <span class="ck">return</span> persona.greet(<span class="cs">"主人，今天的测试全部通过啦喵~"</span>);
+}</pre>
+              <div class="a6-drag-card" id="a6DragCard">
+                <img src="/promo/sylphy-artist-4.jpg" alt="希露菲（画师：4.）" />
+              </div>
+            </div>
+          </div>
+
+          <div class="a6-card">
+            <div>
+              <div style="font-size:16px;font-weight:600;color:#1d1d1f;margin-bottom:10px">构图与角色定位</div>
+              <div class="a6-seg">
+                <div class="a6-seg-thumb" id="a6SegThumb"></div>
+                <span>全屏铺满</span>
+                <span>右下立绘</span>
+                <span>居中适应</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:600">
+                <span style="color:#1d1d1f">背景可见度</span>
+                <span style="color:#0071e3" id="a6OpacityReadout">18%</span>
+              </div>
+              <div class="a6-slider-track">
+                <div class="a6-slider-fill" id="a6SliderFill" style="width:22%"></div>
+                <div class="a6-slider-knob" id="a6SliderKnob" style="left:22%"></div>
+              </div>
+            </div>
+            <div class="a6-targets">
+              <div class="a6-target"><span>Neko Agent Studio</span><small>Liquid Glass 即刻生效</small></div>
+              <div class="a6-target"><span>Antigravity IDE</span><small>官方 settings.json</small></div>
+              <div class="a6-target"><span>VS Code / Cursor</span><small>自动备份 · 无损还原</small></div>
+              <div class="a6-target"><span>Windows Terminal / Kitty</span><small>原生立绘背景</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 07 : APPLE KEYNOTE FINALE CTA -->
+      <section class="act" id="act7">
+        <div class="studio-orb" style="width:1100px;height:800px;top:-260px;left:12%;background:radial-gradient(circle,rgba(255,45,85,0.12),transparent 70%)"></div>
+        <div class="studio-orb" style="width:1000px;height:780px;bottom:-260px;right:10%;background:radial-gradient(circle,rgba(0,113,227,0.12),transparent 70%)"></div>
+        <div class="a7-content">
+          <svg id="a7Icon" viewBox="0 0 64 64" width="108" height="108" style="border-radius:26px;box-shadow:0 20px 54px rgba(0,0,0,0.2)">
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="#1c1c1e" />
+            <path d="M18 33 C18 27 19.5 19.5 22 17 C24.2 15.2 27.6 19.8 29.2 22.5 C31 22.1 33 22.1 34.8 22.5 C36.4 19.8 39.8 15.2 42 17 C44.5 19.5 46 27 46 33 C46 42.5 39.8 48 32 48 C24.2 48 18 42.5 18 33 Z" fill="#ffffff" />
+            <circle cx="26.2" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <circle cx="37.8" cy="34.5" r="2.3" fill="#1d1d1f" />
+            <path d="M29.4 39.4 Q32 41.6 34.6 39.4" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="a7-title" id="a7Title">Neko Agent Studio</div>
+          <div class="a7-pills" id="a7Pills">
+            <span class="a7-pill">免费开源</span>
+            <span class="a7-pill">零外部依赖</span>
+            <span class="a7-pill">Win · macOS · Linux 双击即用</span>
+          </div>
+          <div class="a7-cmd" id="a7Cmd">npx github:CrimeyMike/Neko-Agent-Studio</div>
+          <div class="a7-url" id="a7Url">github.com/CrimeyMike/Neko-Agent-Studio</div>
+          <div class="a7-closing" id="a7Closing">
+            <span>今天起，给你的 AI 换一种陪伴方式。</span>
+            <span class="a7-nya" id="a7Nya">……喵~</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      /* ── MATH & APPLE SPRING PHYSICS HELPERS ───────────────────────── */
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const invLerp = (a, b, v) => clamp01((v - a) / (b - a));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutQuint = (t) => 1 - Math.pow(1 - clamp01(t), 5);
+      const easeInOutCubic = (t) => {
+        t = clamp01(t);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+      // Exact analytical Apple SwiftUI damped spring (k=420, c=31, zeta=0.756)
+      function appleSpring(t) {
+        t = clamp01(t);
+        if (t === 0 || t === 1) return t;
+        const w0 = 20.5;
+        const zeta = 0.78;
+        const wd = w0 * Math.sqrt(1 - zeta * zeta);
+        const s = t * 0.55;
+        return 1 - Math.exp(-zeta * w0 * s) * (Math.cos(wd * s) + (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * s));
+      }
+
+      const PERSONA_SVGS = {
+        ragdoll: `<svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor"><circle cx="7.2" cy="9.2" r="2.1"/><circle cx="11.2" cy="6.6" r="2.1"/><circle cx="15.4" cy="7.4" r="2.0"/><circle cx="18.2" cy="10.8" r="1.9"/><path d="M12.2 11.4c-3.1 0-5.7 2.4-5.7 5 0 1.8 1.3 2.9 3 2.9 1.1 0 1.8-.4 2.7-.4s1.6.4 2.7.4c1.7 0 3-1.1 3-2.9 0-2.6-2.6-5-5.7-5z"/></svg>`,
+        calico: `<svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor"><path d="M12 3.2l1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9-4.9-1.8 4.9-1.8L12 3.2z"/><path d="M18.2 14.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z" opacity="0.88"/></svg>`,
+        kuudere: `<svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor"><path d="M19.2 14.6A7.6 7.6 0 0 1 9.4 4.8a8.2 8.2 0 1 0 9.8 9.8z"/><path d="M16.8 5.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" opacity="0.9"/></svg>`,
+        tabby: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>`,
+        pro: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.2 6.5l-2.4 11"/></svg>`,
+      };
+
+      const PERSONAS = [
+        {
+          id: 'ragdoll',
+          name: '软萌布偶猫娘',
+          badge: '治愈系',
+          color: '#ff2d55',
+          grad: 'linear-gradient(145deg, #ff6482, #ff2d55)',
+          desc: '温柔粘人、治愈撒娇，最喜欢贴贴和帮主人把事情办得妥妥帖帖',
+          traits: ['语气温软治愈', '耐心循循善诱', '零代码污染'],
+          quote: `<span style="color:#ff2d55;font-style:italic">*(轻轻晃着毛茸茸的尾巴凑过来)*</span> 主人辛苦啦喵~ 这个报错我已经找到原因了，让我帮你温柔地修好它吧！`,
+        },
+        {
+          id: 'calico',
+          name: '傲娇三花猫娘',
+          badge: '傲娇系',
+          color: '#ff5e3a',
+          grad: 'linear-gradient(145deg, #ff8f6b, #ff5e3a)',
+          desc: '嘴硬心软、别扭可爱，嘴上嫌弃麻烦却默默把代码写得比谁都漂亮',
+          traits: ['嘴硬心软反差萌', '极致代码洁癖', '零代码污染'],
+          quote: `<span style="color:#ff5e3a;font-style:italic">*(抱起双臂偏过头，耳朵却偷偷红了)*</span> 哼、才不是特意为了主人修这个 Bug 的呢喵！拿去运行测试吧！`,
+        },
+        {
+          id: 'kuudere',
+          name: '高冷黑猫娘',
+          badge: '高冷系',
+          color: '#5856d6',
+          grad: 'linear-gradient(145deg, #8785ff, #5856d6)',
+          desc: '淡定优雅、言简意赅，冷静排障中偶尔藏着一丝不易察觉的温柔',
+          traits: ['淡定优雅克制', '一针见血排障', '零代码污染'],
+          quote: `<span style="color:#5856d6;font-style:italic">*(优雅地甩了一下尾巴尖)*</span> ……问题很明显，主人。竞态条件已处理完毕，测试全绿。别熬太晚了，喵。`,
+        },
+        {
+          id: 'tabby',
+          name: '元气橘猫娘',
+          badge: '元气系',
+          color: '#ff9500',
+          grad: 'linear-gradient(145deg, #ffbd4a, #ff9500)',
+          desc: '活力满满、热情开朗的小太阳，写代码也能充满干劲与欢笑',
+          traits: ['元气热情小太阳', '主动覆盖边界', '零代码污染'],
+          quote: `<span style="color:#ff9500;font-style:italic">*(开心地原地蹦了一下)*</span> 好耶！主人，新功能全部跑通啦喵！边界条件也测完了零报错！`,
+        },
+        {
+          id: 'pro',
+          name: '职场轻猫娘',
+          badge: '专业系',
+          color: '#0071e3',
+          grad: 'linear-gradient(145deg, #42a1ff, #0071e3)',
+          desc: '极简干练、效率拉满，只在细节处悄悄藏一点点可爱的猫娘小尾巴',
+          traits: ['资深工程师效率', '极简轻点缀', '零代码污染'],
+          quote: `主人，已定位到内存泄漏源头并完成修复，20 项测试全部通过。需要我顺便补一个回归测试吗喵？`,
+        },
+      ];
+
+      const PRIMARY_CLIENTS = [
+        { name: 'Antigravity', tags: ['桌面端', 'CLI'], path: '~/.gemini/config/rules/neko-agent.md' },
+        { name: 'Claude (Desktop & CLI)', tags: ['桌面端', 'CLI'], path: '~/.claude/CLAUDE.md' },
+        { name: 'Cursor', tags: ['桌面端'], path: '~/.cursor/rules/neko-agent.mdc' },
+        { name: 'VS Code / Copilot', tags: ['桌面端'], path: '%APPDATA%/Code/User/prompts/neko-agent.instructions.md' },
+        { name: 'Gemini CLI', tags: ['CLI'], path: '~/.gemini/GEMINI.md' },
+      ];
+
+      const MORE_CLIENTS = ['Codex App & CLI', 'Windsurf', 'Trae IDE', 'Kiro IDE', 'Zed', 'Cline', 'Roo Code', 'OpenCode CLI', 'Qwen Code CLI'];
+
+      /* ── INITIALIZE STATIC DOM STRUCTURES ──────────────────────────── */
+      document.getElementById('a4Avatar').innerHTML = PERSONA_SVGS.ragdoll.replaceAll('38', '24');
+
+      document.getElementById('a3List').innerHTML = PERSONAS.map(
+        (p, idx) => `
+        <div class="a3-opt" id="a3Opt${idx}">
+          <div class="a3-opt-left">
+            <div class="a3-opt-icon" style="background:${p.grad}">${PERSONA_SVGS[p.id].replaceAll('38', '22')}</div>
+            <div>
+              <div class="a3-opt-name">${p.name}</div>
+              <div class="a3-opt-sub">${p.badge}</div>
+            </div>
+          </div>
+          <div class="check-circle" id="a3Chk${idx}">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path d="M4.8 10.4l3.4 3.4 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>`,
+      ).join('');
+
+      document.getElementById('a5Grid').innerHTML = PRIMARY_CLIENTS.map(
+        (c, idx) => `
+        <div class="a5-client" id="a5Client${idx}">
+          <div class="check-circle" id="a5Chk${idx}">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path id="a5Path${idx}" d="M4.8 10.4l3.4 3.4 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22" stroke-dashoffset="22"/></svg>
+          </div>
+          <div>
+            <div class="a5-cname">${c.name} ${c.tags.map((t) => `<span class="a5-tag">${t}</span>`).join('')}</div>
+            <div class="a5-path">${c.path}</div>
+          </div>
+        </div>`,
+      ).join('');
+
+      document.getElementById('a5Ribbon').innerHTML = MORE_CLIENTS.map(
+        (m, idx) => `<span class="a5-mini-pill" id="a5More${idx}">${m}</span>`,
+      ).join('');
+
+      let lastPersonaIdx = -1;
+      function applyAct3Persona(idx) {
+        if (idx === lastPersonaIdx) return;
+        lastPersonaIdx = idx;
+        const p = PERSONAS[idx];
+        document.getElementById('a3Eyebrow').style.color = p.color;
+        document.getElementById('a3Ambient').style.background = `radial-gradient(circle, ${p.color}22 0%, transparent 68%)`;
+        document.getElementById('a3SpotGlow').style.background = `radial-gradient(circle, ${p.color}28 0%, transparent 68%)`;
+        const med = document.getElementById('a3Medallion');
+        med.style.background = p.grad;
+        med.innerHTML = PERSONA_SVGS[p.id];
+        const badge = document.getElementById('a3Badge');
+        badge.style.background = `${p.color}18`;
+        badge.style.color = p.color;
+        badge.querySelector('i').style.background = p.color;
+        badge.querySelector('span').textContent = p.badge;
+        document.getElementById('a3Title').textContent = p.name;
+        document.getElementById('a3Desc').textContent = p.desc;
+        document.getElementById('a3Traits').innerHTML = p.traits.map((tr) => `<span class="a3-trait">${tr}</span>`).join('');
+        document.getElementById('a3Quote').innerHTML = p.quote;
+        PERSONAS.forEach((_, i) => {
+          document.getElementById(`a3Opt${i}`).classList.toggle('active', i === idx);
+          document.getElementById(`a3Chk${i}`).classList.toggle('on', i === idx);
+        });
+      }
+      applyAct3Persona(0);
+
+      function positionGlobalNav(activeIndexFloat) {
+        const tabs = Array.from(document.querySelectorAll('#globalNavTrack .nav-pill-tab'));
+        const i0 = Math.max(0, Math.min(3, Math.floor(activeIndexFloat)));
+        const i1 = Math.max(0, Math.min(3, Math.ceil(activeIndexFloat)));
+        const frac = activeIndexFloat - i0;
+        const t0 = tabs[i0];
+        const t1 = tabs[i1];
+        const x = lerp(t0.offsetLeft, t1.offsetLeft, frac);
+        const w = lerp(t0.offsetWidth, t1.offsetWidth, frac);
+        const thumb = document.getElementById('globalNavThumb');
+        thumb.style.left = `${x}px`;
+        thumb.style.width = `${w}px`;
+        const nearest = Math.round(activeIndexFloat);
+        tabs.forEach((tab, idx) => tab.classList.toggle('active', idx === nearest));
+      }
+
+      /* ── MASTER DETERMINISTIC TIMELINE SEEK (t in seconds, 0..60) ─── */
+      window.seekTo = function seekTo(t) {
+        const acts = [1, 2, 3, 4, 5, 6, 7].map((n) => document.getElementById(`act${n}`));
+        acts.forEach((el) => {
+          el.style.opacity = '0';
+          el.style.zIndex = '1';
+        });
+
+        // Persistent Liquid Glass Top Nav visible in Acts 4, 5, 6 (26.2s - 53.2s)
+        const nav = document.getElementById('globalNav');
+        const navIn = easeOutQuint(invLerp(26.2, 26.9, t));
+        const navOut = 1 - easeInOutCubic(invLerp(52.8, 53.4, t));
+        const navOp = navIn * navOut;
+        nav.style.opacity = String(navOp);
+        nav.style.transform = `translateX(-50%) translateY(${lerp(-18, 0, navIn)}px)`;
+        if (navOp > 0.01) {
+          let tabPos = 0;
+          if (t < 36.5) tabPos = lerp(0, 1, appleSpring(invLerp(26.3, 27.1, t)));
+          else if (t < 44.5) tabPos = lerp(1, 2, appleSpring(invLerp(36.5, 37.3, t)));
+          else tabPos = lerp(2, 3, appleSpring(invLerp(44.5, 45.3, t)));
+          positionGlobalNav(tabPos);
+        }
+
+        /* ── ACT 01 : 0.0s - 7.3s ───────────────────────────────────── */
+        if (t <= 7.4) {
+          const a1 = acts[0];
+          a1.style.opacity = String(1 - invLerp(7.0, 7.4, t));
+          a1.style.zIndex = '5';
+          const push = lerp(1.0, 1.045, invLerp(0, 7.0, t));
+          document.getElementById('a1Content').style.transform = `scale(${push})`;
+
+          const l1 = easeOutQuint(invLerp(0.35, 1.25, t));
+          const l1El = document.getElementById('a1Line1');
+          l1El.style.opacity = String(l1);
+          l1El.style.transform = `translateY(${lerp(24, 0, l1)}px)`;
+
+          const l2 = easeOutQuint(invLerp(3.2, 4.1, t));
+          const l2El = document.getElementById('a1Line2');
+          l2El.style.opacity = String(l2);
+          l2El.style.transform = `translateY(${lerp(20, 0, l2)}px)`;
+
+          const termP = easeOutQuint(invLerp(0.9, 1.8, t));
+          const termEl = document.getElementById('a1Terminal');
+          termEl.style.opacity = String(termP);
+          termEl.style.transform = `translateY(${lerp(32, 0, termP)}px)`;
+
+          const cmdFull = '$ npm test -- --watch=false';
+          const typedCount = Math.floor(lerp(0, cmdFull.length, invLerp(1.1, 2.2, t)));
+          const showErr = t >= 2.55;
+          const showReply = t >= 4.05;
+          const blink = Math.floor(t * 2.2) % 2 === 0;
+          let html = `<div><span class="a1-dim">~/workspace</span> ${cmdFull.slice(0, typedCount)}${!showErr && blink ? '<span class="a1-cursor"></span>' : ''}</div>`;
+          if (showErr) {
+            html += `<div class="a1-err" style="margin-top:8px">✖ Error: Race condition detected in worker.ts:142</div>`;
+          }
+          if (showReply) {
+            html += `<div class="a1-dim" style="margin-top:12px">AI: Detected a race condition. Please review line 142.${blink ? '<span class="a1-cursor"></span>' : ''}</div>`;
+          }
+          document.getElementById('a1TermBody').innerHTML = html;
+
+          const bloomP = easeInOutCubic(invLerp(6.35, 7.25, t));
+          document.getElementById('a1Bloom').style.transform = `translate(-50%, -50%) scale(${bloomP * 1.15})`;
+        }
+
+        /* ── ACT 02 : 7.0s - 15.5s ──────────────────────────────────── */
+        if (t >= 7.0 && t <= 15.6) {
+          const a2 = acts[1];
+          const fadeIn = invLerp(7.0, 7.45, t);
+          const fadeOut = 1 - easeInOutCubic(invLerp(14.9, 15.5, t));
+          a2.style.opacity = String(fadeIn * fadeOut);
+          a2.style.zIndex = '6';
+
+          // Lockup phase (7.2s - 10.6s)
+          const untilIn = easeOutQuint(invLerp(7.2, 7.9, t));
+          const iconIn = appleSpring(invLerp(7.8, 8.7, t));
+          const brandIn = easeOutQuint(invLerp(8.3, 9.2, t));
+          const pillIn = easeOutQuint(invLerp(8.7, 9.5, t));
+          const lockupOut = 1 - easeInOutCubic(invLerp(10.0, 10.8, t));
+
+          const intro = document.getElementById('a2Intro');
+          intro.style.opacity = String(lockupOut);
+          intro.style.transform = `translateY(${lerp(0, -40, 1 - lockupOut)}px) scale(${lerp(1, 0.94, 1 - lockupOut)})`;
+          document.getElementById('a2Until').style.opacity = String(untilIn);
+          document.getElementById('a2Icon').style.opacity = String(clamp01(iconIn * 1.4));
+          document.getElementById('a2Icon').style.transform = `scale(${lerp(0.65, 1, iconIn)})`;
+          document.getElementById('a2Brand').style.opacity = String(brandIn);
+          document.getElementById('a2Brand').style.transform = `translateY(${lerp(24, 0, brandIn)}px)`;
+          document.getElementById('a2Pill').style.opacity = String(pillIn);
+
+          // Studio reveal phase (10.5s - 15.2s)
+          const showIn = easeOutQuint(invLerp(10.5, 11.7, t));
+          const slowZoom = lerp(1.0, 1.038, invLerp(11.4, 15.2, t));
+          document.getElementById('a2HeroBg').style.opacity = String(showIn * 0.34);
+          const sc = document.getElementById('a2Showcase');
+          sc.style.opacity = String(showIn);
+          document.getElementById('a2Caption').style.transform = `translateY(${lerp(20, 0, showIn)}px)`;
+          const rotX = lerp(10, 0, showIn);
+          const ty = lerp(55, 0, showIn);
+          document.getElementById('a2Frame').style.transform = `rotateX(${rotX}deg) translateY(${ty}px) scale(${slowZoom})`;
+        }
+
+        /* ── ACT 03 : 15.0s - 26.6s ─────────────────────────────────── */
+        if (t >= 15.0 && t <= 26.6) {
+          const a3 = acts[2];
+          const fadeIn = easeOutQuint(invLerp(15.0, 15.6, t));
+          const fadeOut = 1 - easeInOutCubic(invLerp(26.0, 26.5, t));
+          a3.style.opacity = String(fadeIn * fadeOut);
+          a3.style.zIndex = '7';
+
+          let pIdx = 0;
+          if (t >= 21.1) pIdx = 4;
+          else if (t >= 19.7) pIdx = 3;
+          else if (t >= 18.3) pIdx = 2;
+          else if (t >= 16.9) pIdx = 1;
+          applyAct3Persona(pIdx);
+
+          // Diagonal Obsidian Dark View Transition Wipe (22.2s - 23.6s)
+          const wipe = easeInOutCubic(invLerp(22.2, 23.5, t));
+          const insetLeft = lerp(100, 0, wipe);
+          document.getElementById('a3DarkLayer').style.clipPath = `inset(0 0 0 ${insetLeft}%)`;
+          const beam = document.getElementById('a3Beam');
+          beam.style.left = `${insetLeft}%`;
+          beam.style.opacity = wipe > 0.01 && wipe < 0.99 ? '1' : '0';
+        }
+
+        /* ── ACT 04 : 26.1s - 36.8s ─────────────────────────────────── */
+        if (t >= 26.1 && t <= 36.8) {
+          const a4 = acts[3];
+          const inP = easeOutQuint(invLerp(26.1, 26.75, t));
+          const outP = 1 - easeInOutCubic(invLerp(36.2, 36.7, t));
+          a4.style.opacity = String(inP * outP);
+          a4.style.zIndex = '8';
+
+          const zoom = lerp(0.96, 1.03, invLerp(26.5, 36.2, t));
+          document.getElementById('a4Wrap').style.transform = `translateX(${lerp(36, 0, inP)}px) scale(${zoom})`;
+
+          const uIn = appleSpring(invLerp(26.7, 27.4, t));
+          const uEl = document.getElementById('a4MsgUser');
+          uEl.style.opacity = String(clamp01(uIn * 1.4));
+          uEl.style.transform = `translateY(${lerp(18, 0, uIn)}px) scale(${lerp(0.94, 1, uIn)})`;
+
+          const nIn = appleSpring(invLerp(27.8, 28.6, t));
+          const nEl = document.getElementById('a4MsgNeko');
+          nEl.style.opacity = String(clamp01(nIn * 1.4));
+          nEl.style.transform = `translateY(${lerp(20, 0, nIn)}px) scale(${lerp(0.94, 1, nIn)})`;
+
+          const gIn = easeOutQuint(invLerp(29.8, 30.8, t));
+          const pr = document.getElementById('a4ProofRow');
+          pr.style.opacity = String(gIn);
+          pr.style.transform = `translateY(${lerp(28, 0, gIn)}px)`;
+        }
+
+        /* ── ACT 05 : 36.3s - 44.8s ─────────────────────────────────── */
+        if (t >= 36.3 && t <= 44.8) {
+          const a5 = acts[4];
+          const inP = easeOutQuint(invLerp(36.3, 37.0, t));
+          const outP = 1 - easeInOutCubic(invLerp(44.2, 44.7, t));
+          a5.style.opacity = String(inP * outP);
+          a5.style.zIndex = '9';
+          document.getElementById('a5Sheet').style.transform = `translateX(${lerp(38, 0, inP)}px)`;
+
+          // Staggered Apple Blue SVG checkmarks wave
+          PRIMARY_CLIENTS.forEach((_, idx) => {
+            const p = easeOutQuint(invLerp(37.2 + idx * 0.22, 37.65 + idx * 0.22, t));
+            const card = document.getElementById(`a5Client${idx}`);
+            const chk = document.getElementById(`a5Chk${idx}`);
+            const path = document.getElementById(`a5Path${idx}`);
+            card.classList.toggle('checked', p > 0.2);
+            chk.classList.toggle('on', p > 0.2);
+            path.style.strokeDashoffset = String(lerp(22, 0, p));
+          });
+
+          MORE_CLIENTS.forEach((_, idx) => {
+            const mp = easeOutQuint(invLerp(38.6 + idx * 0.08, 39.0 + idx * 0.08, t));
+            const el = document.getElementById(`a5More${idx}`);
+            el.style.opacity = String(mp);
+            el.style.transform = `translateY(${lerp(10, 0, mp)}px)`;
+          });
+
+          // CTA tactile press at 40.5s -> HUD Toast drops at 40.9s
+          const press = t >= 40.45 && t <= 40.7 ? 0.955 : 1;
+          document.getElementById('a5Cta').style.transform = `scale(${press})`;
+
+          const hudIn = appleSpring(invLerp(40.85, 41.55, t));
+          const hudEl = document.getElementById('a5Hud');
+          hudEl.style.opacity = String(clamp01(hudIn * 1.4));
+          hudEl.style.transform = `translateX(-50%) translateY(${lerp(-24, 0, hudIn)}px) scale(${lerp(0.92, 1, hudIn)})`;
+        }
+
+        /* ── ACT 06 : 44.3s - 53.5s ─────────────────────────────────── */
+        if (t >= 44.3 && t <= 53.5) {
+          const a6 = acts[5];
+          const inP = easeOutQuint(invLerp(44.3, 45.0, t));
+          const outP = 1 - easeInOutCubic(invLerp(52.9, 53.45, t));
+          a6.style.opacity = String(inP * outP);
+          a6.style.zIndex = '10';
+          document.getElementById('a6Grid').style.transform = `translateX(${lerp(38, 0, inP)}px)`;
+
+          // Drag character thumbnail card into IDE (45.2s - 46.5s)
+          const dragP = easeInOutCubic(invLerp(45.2, 46.4, t));
+          const dragCard = document.getElementById('a6DragCard');
+          if (t >= 45.15 && t <= 46.55) {
+            dragCard.style.opacity = String(Math.sin(dragP * Math.PI));
+            dragCard.style.transform = `translate(${lerp(-180, 60, dragP)}px, ${lerp(-90, 20, dragP)}px) scale(${lerp(1.08, 0.72, dragP)})`;
+          } else {
+            dragCard.style.opacity = '0';
+          }
+
+          // Opacity slider glides from 22% to 56% so Sylphy portrait shines crisply over dark IDE (46.8s - 49.4s)
+          const slideP = easeInOutCubic(invLerp(46.8, 49.4, t));
+          const opPct = Math.round(lerp(22, 56, slideP));
+          const trackPct = lerp(24, 68, slideP);
+          document.getElementById('a6OpacityReadout').textContent = `${opPct}%`;
+          document.getElementById('a6SliderFill').style.width = `${trackPct}%`;
+          document.getElementById('a6SliderKnob').style.left = `${trackPct}%`;
+
+          // Segmented fit switch (starts at 全屏铺满 -> glides to 右下立绘 at 47.6s and holds so portrait shines cleanly!)
+          const fitP = appleSpring(invLerp(47.4, 48.2, t));
+          document.getElementById('a6SegThumb').style.transform = `translateX(${fitP * 100}%)`;
+
+          // IDE wallpaper fades in after drop with artist credit
+          const wpAppear = easeOutQuint(invLerp(46.2, 46.8, t));
+          const ideBg = document.getElementById('a6IdeBg');
+          ideBg.style.opacity = String(wpAppear * (opPct / 100));
+          ideBg.style.backgroundSize = fitP > 0.45 ? 'auto 96%' : 'cover';
+          ideBg.style.backgroundPosition = fitP > 0.45 ? '96% 18%' : '62% 16%';
+          document.getElementById('a6IdeCredit').style.opacity = String(wpAppear);
+
+          // Full-screen Liquid Glass Studio wallpaper blooms at 50.3s!
+          const fullBloom = easeOutQuint(invLerp(50.3, 51.6, t));
+          document.getElementById('a6FullWp').style.opacity = String(fullBloom * 0.46);
+          document.getElementById('a6ArtistCredit').style.opacity = String(wpAppear);
+        }
+
+        /* ── ACT 07 : 53.0s - 60.0s ─────────────────────────────────── */
+        if (t >= 53.0) {
+          const a7 = acts[6];
+          const inP = easeOutQuint(invLerp(53.0, 53.8, t));
+          const endFade = 1 - easeInOutCubic(invLerp(59.4, 60.0, t));
+          a7.style.opacity = String(inP * endFade);
+          a7.style.zIndex = '11';
+
+          const iconP = appleSpring(invLerp(53.2, 54.0, t));
+          const titleP = easeOutQuint(invLerp(53.5, 54.3, t));
+          const pillsP = easeOutQuint(invLerp(54.1, 54.9, t));
+          const cmdP = easeOutQuint(invLerp(54.8, 55.6, t));
+          const closeP = easeOutQuint(invLerp(56.2, 57.1, t));
+          const nyaP = appleSpring(invLerp(58.2, 58.9, t));
+
+          document.getElementById('a7Icon').style.transform = `scale(${lerp(0.75, 1, iconP)})`;
+          document.getElementById('a7Title').style.opacity = String(titleP);
+          document.getElementById('a7Title').style.transform = `translateY(${lerp(20, 0, titleP)}px)`;
+          document.getElementById('a7Pills').style.opacity = String(pillsP);
+          document.getElementById('a7Pills').style.transform = `translateY(${lerp(18, 0, pillsP)}px)`;
+          document.getElementById('a7Cmd').style.opacity = String(cmdP);
+          document.getElementById('a7Cmd').style.transform = `translateY(${lerp(16, 0, cmdP)}px)`;
+          document.getElementById('a7Url').style.opacity = String(cmdP);
+          document.getElementById('a7Closing').style.opacity = String(closeP);
+          document.getElementById('a7Closing').style.transform = `translateY(${lerp(16, 0, closeP)}px)`;
+          document.getElementById('a7Nya').style.opacity = String(clamp01(nyaP * 1.4));
+          document.getElementById('a7Nya').style.transform = `scale(${lerp(0.82, 1, nyaP)})`;
+        }
+      };
+
+      window.seekTo(0);
+    </script>
+  </body>
+</html>
